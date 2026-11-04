@@ -429,7 +429,7 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                    )}
 
                                    {/* LOGO */}
-                                   <Link href="/" className="flex items-center">
+                                   <Link href="/" prefetch={false} className="flex items-center">
                                         {hasLogoImage ? (
                                              <OptimizedImage
                                                   src={navbarData.logo.image.trim()}
@@ -500,7 +500,7 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                                                                      </div>
                                                                                      <div className="divide-y divide-zinc-100">
                                                                                           {searchResults.map((course) => (
-                                                                                               <Link
+                                                                                               <Link prefetch={false}
                                                                                                     key={course._id || course.slug}
                                                                                                     href={`/courses/${course.slug || course._id}`}
                                                                                                     onClick={() => setSearchQuery("")}
@@ -541,7 +541,7 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                                                                      </div>
                                                                                      <div className="divide-y divide-zinc-100">
                                                                                           {suggestedResults.slice(0, 4).map((course) => (
-                                                                                               <Link
+                                                                                               <Link prefetch={false}
                                                                                                     key={course._id || course.slug}
                                                                                                     href={`/courses/${course.slug || course._id}`}
                                                                                                     onClick={() => setSearchQuery("")}
@@ -613,7 +613,7 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                                   { label: "Blogs", href: "/blog" },
                                                   { label: "Contact Us", href: "/contact-us" },
                                              ].map(({ label, href }) => (
-                                                  <Link
+                                                  <Link prefetch={false}
                                                        key={href}
                                                        href={href}
                                                        className={`whitespace-nowrap text-sm font-medium transition-colors duration-300 hover:font-semibold ${
@@ -652,12 +652,12 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                                        {moreItemsDropdownList && moreItemsDropdownList.length > 0 ? (
                                                             moreItemsDropdownList.map((cat, catIdx) => (
                                                                  <div key={catIdx} className="flex flex-col min-w-0">
-                                                                      <h3 className="text-[14px] font-bold uppercase tracking-wider text-neutral border-b border-zinc-100 pb-2 mb-3 truncate">
+                                                                      <span className="text-[14px] font-bold uppercase tracking-wider text-neutral border-b border-zinc-100 pb-2 mb-3 truncate">
                                                                            {cat.title}
-                                                                      </h3>
+                                                                      </span>
                                                                       <div className="flex flex-col gap-2.5">
                                                                            {cat.items && cat.items.map((subItem, subIdx) => (
-                                                                                <Link
+                                                                                <Link prefetch={false}
                                                                                      key={subIdx}
                                                                                      href="/coming-soon"
                                                                                      className="text-[15px] text-zinc-600 hover:text-official transition-colors font-medium leading-snug"
@@ -669,7 +669,7 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                                                  </div>
                                                             ))
                                                        ) : (
-                                                            <Link
+                                                            <Link prefetch={false}
                                                                  href="/courses"
                                                                  className="col-span-full flex items-center justify-center h-12 text-sm text-neutral font-semibold hover:text-official/80 transition"
                                                             >
@@ -705,7 +705,7 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                                        </div>
                                                        {!isCompleteProfile && (
                                                             !isDashboard ? (
-                                                                 <Link
+                                                                 <Link prefetch={false}
                                                                       href="/dashboard"
                                                                       onClick={() => setIsUserDropdownOpen(false)}
                                                                       className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 rounded-lg transition"
@@ -713,7 +713,7 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                                                       Student Dashboard
                                                                  </Link>
                                                             ) : (
-                                                                 <Link
+                                                                 <Link prefetch={false}
                                                                       href="/"
                                                                       onClick={() => setIsUserDropdownOpen(false)}
                                                                       className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 rounded-lg transition"
@@ -799,7 +799,7 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                                                       </div>
                                                                       <div className="divide-y divide-zinc-900">
                                                                            {searchResults.map((course) => (
-                                                                                <Link
+                                                                                <Link prefetch={false}
                                                                                      key={course._id || course.slug}
                                                                                      href={`/courses/${course.slug || course._id}`}
                                                                                      onClick={() => {
@@ -841,7 +841,7 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                                                       </div>
                                                                       <div className="divide-y divide-zinc-900">
                                                                            {suggestedResults.slice(0, 3).map((course) => (
-                                                                                <Link
+                                                                                <Link prefetch={false}
                                                                                      key={course._id || course.slug}
                                                                                      href={`/courses/${course.slug || course._id}`}
                                                                                      onClick={() => {
@@ -940,7 +940,7 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                                             {cat.title}
                                                        </span>
                                                        {cat.items && cat.items.map((subItem, subIdx) => (
-                                                            <Link
+                                                            <Link prefetch={false}
                                                                  key={subIdx}
                                                                  href="/coming-soon"
                                                                  className="text-sm text-zinc-300 hover:text-official/80 transition pl-2"

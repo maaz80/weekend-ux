@@ -213,10 +213,10 @@ export default async function RootLayout({ children }) {
               ],
               "aggregateRating": {
                 "@type": "AggregateRating",
-                "ratingValue": "4.9",
-                "reviewCount": "2520",
+                "ratingValue": "5.0",
+                "reviewCount": "10342",
                 "bestRating": "5",
-                "worstRating": "1"
+                "worstRating": "2"
               }
             })
           }}

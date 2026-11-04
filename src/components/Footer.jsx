@@ -109,7 +109,8 @@ const DEFAULT_SETTINGS = {
           { itemname: "Disclaimer", itempath: "/disclaimer" },
           { itemname: "Privacy Policy", itempath: "/privacy-policy" },
           { itemname: "Terms & Conditions", itempath: "/terms-and-conditions-enrolment" },
-          { itemname: "Contact us", itempath: "/contact-us" }
+          { itemname: "Contact us", itempath: "/contact-us" },
+          { itemname: "Sitemap", itempath: "/sitemap.html" }
      ]
 };
 
@@ -137,6 +138,7 @@ export default function Footer({
      bannerTitleColor = "text-neutral"
 }) {
      const pathname = usePathname();
+     const { footerGlobalData, footerColumnsData, navbarData, locationsData, faqVisibility } = useHomeData();
      if (
           pathname && (
                pathname === "/dashboard" ||
@@ -149,8 +151,6 @@ export default function Footer({
      ) {
           return null;
      }
-
-     const { footerGlobalData, footerColumnsData, navbarData, locationsData, faqVisibility } = useHomeData();
      const faqPageSlug = pathname === "/"
           ? "home"
           : pathname === "/blog"
@@ -172,6 +172,7 @@ export default function Footer({
                     { label: "Terms & Conditions", path: "/terms-and-conditions-enrolment" },
                     { label: "Contact us", path: "/contact-us" },
                     { label: "Blogs", path: "/blog" },
+                    { label: "Sitemap", path: "/sitemap.html" },
                ]
           },
           {
@@ -225,7 +226,7 @@ export default function Footer({
                     <div className={`font-playfair text-lg sm:text-2xl md:text-3xl lg:text-4xl xl:text-[46px] max-w-xs sm:max-w-md md:max-w-xl lg:max-w-2xl relative z-50 leading-snug md:leading-tight lg:leading-tight font-medium ${bannerTitleColor}`} >
                          {cardTitle}
                     </div>
-                    <Link href="/contact-us">
+                    <Link href="/contact-us" prefetch={false}>
                          <Button variant="dark" className="mt-5 sm:mt-3 md:mt-5 lg:mt-7 hover:scale-105 relative z-50">
                               {cardButtonName}
                          </Button>
@@ -243,7 +244,7 @@ export default function Footer({
         ">
                           {/* Brand Logo & Social Icons */}
                           <div className="order-1 md:order-3 2xl:order-1 flex flex-col items-start md:items-center gap-5">
-                               <Link href="/" className="inline-block">
+                               <Link href="/" prefetch={false} className="inline-block">
                                     {hasLogoImage ? (
                                          <OptimizedImage
                                               src={navbarData.logo.image.trim()}
@@ -391,7 +392,8 @@ export default function Footer({
                                              { to: '/disclaimer', title: 'Disclaimer' },
                                              { to: '/privacy-policy', title: 'Privacy Policy' },
                                              { to: '/terms-and-conditions-enrolment', title: 'Terms & Conditions' },
-                                             { to: '/contact-us', title: 'Contact us' }
+                                             { to: '/contact-us', title: 'Contact us' },
+                                             { to: '/sitemap.html', title: 'Sitemap' }
                                         ]
                               }
                          />
@@ -410,7 +412,7 @@ function FooterColumn({ title, links }) {
                <h3 className="text-[20px] mb-5">{title}</h3>
                <div className="space-y-3 text-[14px] text-white/70 leading-none flex flex-col">
                     {links.map((link, index) => (
-                         <Link href={link.key} key={index} className="hover:text-white transition cursor-pointer">
+                         <Link href={link.key} key={index} prefetch={false} className="hover:text-white transition cursor-pointer">
                               {link.value}
                          </Link>
                     ))}
@@ -456,7 +458,7 @@ function FooterTextBlock({ title, slug, items }) {
                                    className="flex items-center gap-2"
                               >
 
-                                   <Link
+                                   <Link prefetch={false}
                                         href={itemSlug ? `/location/${itemSlug}` : "#"}
                                         className="text-[13px] text-white/70 leading-8 hover:text-white transition-colors"
                                    >
@@ -484,7 +486,7 @@ function FooterNav({ title, items }) {
                <div className="flex justify-start items-center gap-3 text-[14px] text-white/70 flex-wrap">
                     {items?.map((item, index) => (
                          <div key={index} className="flex items-center gap-3">
-                              <Link href={item.to} className="hover:text-white transition-all duration-300 ease-in-out">
+                              <Link href={item.to} prefetch={false} className="hover:text-white transition-all duration-300 ease-in-out">
                                    {item.title}
                               </Link>
                               {index !== items.length - 1 && (

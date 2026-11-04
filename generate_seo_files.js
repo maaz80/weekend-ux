@@ -40,13 +40,17 @@ async function generateAllSeoFiles() {
         fs.writeFileSync(
             path.join(publicDir, 'robots.txt'),
             `User-agent: *\nAllow: /\n\n` +
+            `User-agent: AhrefsBot\nDisallow: /\n` +
+            `User-agent: SemrushBot\nDisallow: /\n` +
+            `User-agent: DotBot\nDisallow: /\n\n` +
             `User-agent: GPTBot\nAllow: /\n` +
             `User-agent: ChatGPT-User\nAllow: /\n` +
             `User-agent: ClaudeBot\nAllow: /\n` +
             `User-agent: PerplexityBot\nAllow: /\n\n` +
-            `Sitemap: ${buildCanonicalUrl('/sitemap.xml')}\n`
+            `Sitemap: ${buildCanonicalUrl('/sitemap.xml')}\n` +
+            `Sitemap: ${buildCanonicalUrl('/ror.xml')}\n`
         );
-        console.log('Node deployment: robots.txt prepared; sitemap.xml and llms.txt are served dynamically.');
+        console.log('Node deployment: robots.txt prepared; sitemap.xml, llms.txt, ror.xml and urllist.txt are served dynamically.');
         return;
     }
 

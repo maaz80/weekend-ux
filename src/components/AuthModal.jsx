@@ -294,9 +294,9 @@ const AuthModal = ({
                          {/* RIGHT PANEL - FORM */}
                          <div className="w-full md:w-1/2 flex flex-col justify-start md:justify-center px-3 md:px-10 py-4 md:py-2 overflow-y-auto max-h-[80vh] md:max-h-145">
 
-                              <h3 className={`${titleTextSize} font-bold ${titleColor} mb-4 md:mb-5`}>
+                              <span className={`${titleTextSize} font-bold ${titleColor} mb-4 md:mb-5`}>
                                    {authMode === "signup" ? "Create Account" : "Welcome Back"}
-                              </h3>
+                              </span>
 
                               <form className="space-y-4" onSubmit={handleSubmit}>
 

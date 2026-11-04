@@ -203,7 +203,7 @@ const Testimonials = ({ data }) => {
      }, [maxIndex]);
 
      return (
-          <div className='button-neutral relative min-h-185 md:min-h-200.25 mx-auto w-full px-4 sm:px-6 lg:px-10 pt-10 lg:pt-16 pb-8 overflow-hidden'>
+          <div className='button-neutral relative min-h-185 md:min-h-200.25 mx-auto w-full px-4 sm:px-6 lg:px-17 pt-10 lg:pt-16 pb-8 overflow-hidden'>
                <Image src={Map} alt="weekend-ux-testimonials-bg" loading="lazy" decoding="async" className='absolute top-0 inset-0 w-full min-h-[124vh] md:h-[110vh] z-10 object-cover' />
 
                {/* Heading */}
@@ -226,7 +226,7 @@ const Testimonials = ({ data }) => {
                     {/* Slider */}
                     <div
                          ref={sliderRef}
-                         className="flex gap-4 md:gap-11 overflow-x-auto scroll-smooth hide-scrollbar pt-8 md:pt-20 pl-0 md:pl-9"
+                         className="flex gap-4 md:gap-7 overflow-x-auto scroll-smooth hide-scrollbar pt-8 md:pt-20 pl-0 md:pl-9"
                     >
                          {testimonialsList.map((item, i) => (
                               <div

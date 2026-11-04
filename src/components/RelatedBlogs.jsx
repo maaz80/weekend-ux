@@ -6,6 +6,38 @@ import { usePathname } from "next/navigation";
 import { IoIosArrowForward } from "react-icons/io";
 import Link from "next/link";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { getApiUrl } from "@/utils/api";
+
+const RELATED_BLOGS_CONFIG_TTL_MS = 30 * 1000;
+let relatedBlogsConfigCache = null;
+let relatedBlogsConfigFetchedAt = 0;
+let relatedBlogsConfigRequest = null;
+
+function fetchLatestRelatedBlogsConfig() {
+     if (relatedBlogsConfigCache && Date.now() - relatedBlogsConfigFetchedAt < RELATED_BLOGS_CONFIG_TTL_MS) {
+          return Promise.resolve(relatedBlogsConfigCache);
+     }
+     if (relatedBlogsConfigRequest) return relatedBlogsConfigRequest;
+
+     relatedBlogsConfigRequest = fetch(getApiUrl("/home"), { cache: "no-store" })
+          .then((response) => {
+               if (!response.ok) throw new Error(`Home config request failed: ${response.status}`);
+               return response.json();
+          })
+          .then((homeData) => {
+               const config = homeData?.relatedBlogs;
+               if (config && typeof config === "object") {
+                    relatedBlogsConfigCache = config;
+                    relatedBlogsConfigFetchedAt = Date.now();
+               }
+               return config || null;
+          })
+          .finally(() => {
+               relatedBlogsConfigRequest = null;
+          });
+
+     return relatedBlogsConfigRequest;
+}
 
 const relevanceStopWords = new Set([
      "about", "after", "also", "and", "are", "because", "been", "being", "but",
@@ -79,8 +111,26 @@ export default function RelatedBlogs({
      arrowColor = "text-neutral"
 }) {
      const { homeData, blogsData } = useHomeData();
+     const [latestHomeRelatedBlogs, setLatestHomeRelatedBlogs] = useState(null);
 
-     const config = data || homeData?.relatedBlogs;
+     useEffect(() => {
+          if (data) return undefined;
+
+          let cancelled = false;
+          fetchLatestRelatedBlogsConfig()
+               .then((config) => {
+                    if (!cancelled && config) setLatestHomeRelatedBlogs(config);
+               })
+               .catch((error) => {
+                    console.warn("[RelatedBlogs] Could not refresh Home heading config:", error.message);
+               });
+
+          return () => {
+               cancelled = true;
+          };
+     }, [data]);
+
+     const config = data || latestHomeRelatedBlogs || homeData?.relatedBlogs;
      const pathname = usePathname();
      const isBlogDetailsPage = pathname?.startsWith("/blog/");
 
@@ -135,7 +185,7 @@ export default function RelatedBlogs({
                <div className={`absolute inset-0 ${overlayColor}`} />
 
                {/* Content */}
-               <div className={`relative z-10 mx-auto max-w-360 px-5 md:px-8 xl:px-12 ${isBlogDetailsPage
+               <div className={`relative z-10 mx-auto max-w-322 px-5 md:px-8 xl:px-12 ${isBlogDetailsPage
                     ? "pt-10 pb-[120px] md:pt-20 md:pb-[240px] xl:pt-24 xl:pb-[288px]"
                     : "py-10 md:py-20 xl:py-24"
                     }`}>
@@ -174,7 +224,7 @@ export default function RelatedBlogs({
                                              <OptimizedImage
                                                   src={imageSrc}
                                                   alt={blog.alt && blog.alt.trim() !== blog.title?.trim() ? blog.alt : ""}
-                                                  className="h-55.5 w-full object-fill transition duration-700 group-hover:scale-105 md:h-70"
+                                                  className="h-55.5 w-full object-fill transition duration-700 group-hover:scale-105 md:h-60"
                                                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
                                                   width={380}
                                                   height={222}

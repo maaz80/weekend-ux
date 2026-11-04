@@ -19,11 +19,11 @@ export default function WhoShouldEnroll() {
       title: "CAREER SWITCHERS",
       description: "Planning to switch to a better role or domain."
     },
-    {
-      icon: Calculator,
-      title: "ACCOUNTING PROFESSIONALS",
-      description: "Who want to enhance their expertise and stay competitive."
-    }
+    // {
+    //   icon: Calculator,
+    //   title: "ACCOUNTING PROFESSIONALS",
+    //   description: "Who want to enhance their expertise and stay competitive."
+    // }
   ];
 
   return (
@@ -40,14 +40,14 @@ export default function WhoShouldEnroll() {
           </p>
         </div>
 
-        {/* 4 Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        {/* Match the Course Benefits card grid: 3 equal-width cards per desktop row */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {cards.map((card, idx) => {
             const Icon = card.icon;
             return (
               <div
                 key={idx}
-                className="bg-[#ffffff] text-[#18181b] rounded-2xl p-6 sm:p-8 flex flex-col items-start md:items-center text-left md:text-center shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group min-h-60"
+                className="w-full bg-[#ffffff] text-[#18181b] rounded-2xl p-6 sm:p-8 flex flex-col items-start md:items-center text-left md:text-center shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group min-h-60"
               >
                 {/* Icon Container */}
                 <div className="w-16 h-16 rounded-full bg-amber-500/10 border border-amber-500/25 text-[#18181b] flex items-center justify-center mb-5 shrink-0 group-hover:scale-110 group-hover:bg-amber-500/20 transition-all duration-300 shadow-2xs">

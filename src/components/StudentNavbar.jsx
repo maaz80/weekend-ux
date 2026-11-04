@@ -38,7 +38,7 @@ export default function StudentNavbar() {
           <header className="sticky top-0 z-999 bg-zinc-950 border-b border-zinc-800/80 shadow-md font-urbanist text-white">
                <div className="custom-width px-4 sm:px-6 lg:px-10 h-16 md:h-18 flex items-center justify-between">
                     {/* LEFT SIDE - LOGO */}
-                    <Link href="/" className="flex items-center gap-3 group">
+                    <Link prefetch={false} href="/" className="flex items-center gap-3 group">
                          {hasLogoImage ? (
                               <OptimizedImage
                                    src={navbarData.logo.image.trim()}
@@ -91,13 +91,13 @@ export default function StudentNavbar() {
                                                   <p className="text-[11px] text-zinc-400 truncate mt-0.5">{user.email || user.mobileNumber || "Student Account"}</p>
                                              </div>
 
-                                             <Link
+                                             <Link prefetch={false}
                                                   href="/"
                                                   className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 rounded-lg transition"
                                              >
                                                   <FiHome size={14} /> Main Homepage
                                              </Link>
-                                             <Link
+                                             <Link prefetch={false}
                                                   href="/courses"
                                                   className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 rounded-lg transition"
                                              >
@@ -114,7 +114,7 @@ export default function StudentNavbar() {
                                    )}
                               </div>
                          ) : (
-                              <Link
+                              <Link prefetch={false}
                                    href="/courses"
                                    className="px-4 py-2 bg-official text-neutral font-bold rounded-xl text-xs hover:opacity-90 transition"
                               >

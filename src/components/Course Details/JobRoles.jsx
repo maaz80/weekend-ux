@@ -105,7 +105,7 @@ export default function JobRoles({ data }) {
                               return (
                                    <div
                                         key={idx}
-                                        className="group relative bg-white rounded-2xl p-5 sm:p-8 border border-zinc-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden border-l-4 border-l-amber-400 hover:border-amber-400"
+                                        className="group relative bg-white rounded-2xl p-5 sm:p-8 border border-zinc-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden"
                                    >
                                         <div>
                                              {/* Top Row: Icon Badge & Step Number */}

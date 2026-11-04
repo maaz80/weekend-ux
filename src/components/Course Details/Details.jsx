@@ -7,7 +7,6 @@ import { useUserAuth } from "@/context/UserAuthContext";
 import Link from "next/link";
 import CardBg from '@/app/assets/weekend-ux-course-details-call-card-bg.webp';
 import OptimizedImage from "@/components/ui/OptimizedImage";
-import { downloadAndOpenBrochure } from "@/utils/brochureDownload";
 import Form from "./Form";
 import CallCard from "./CallCard";
 import Curriculum from "./Curriculum";
@@ -71,6 +70,8 @@ export default function Details({ data }) {
      const [sliderIndex, setSliderIndex] = useState(0);
      const [caseStudyIndex, setCaseStudyIndex] = useState(0);
      const [visibleCards, setVisibleCards] = useState(3);
+     const [caseStudyViewportWidth, setCaseStudyViewportWidth] = useState(0);
+     const caseStudyViewportRef = useRef(null);
      const [shareUrl, setShareUrl] = useState("");
      const [selectedVideo, setSelectedVideo] = useState(null);
 
@@ -91,11 +92,17 @@ export default function Details({ data }) {
                } else {
                     setVisibleCards(3);
                }
+               setCaseStudyViewportWidth(caseStudyViewportRef.current?.getBoundingClientRect().width || 0);
           };
           handleResize();
           window.addEventListener("resize", handleResize);
           return () => window.removeEventListener("resize", handleResize);
      }, []);
+
+     const caseStudyGap = visibleCards === 3 ? 32 : 24;
+     const caseStudyCardWidth = caseStudyViewportWidth > 0
+          ? (caseStudyViewportWidth - caseStudyGap * (visibleCards - 1)) / visibleCards
+          : null;
 
      useEffect(() => {
           if (typeof window !== "undefined" && data?._id) {
@@ -604,7 +611,6 @@ export default function Details({ data }) {
                               <div className="shrink-0 w-full md:w-auto">
                                    <button
                                         onClick={() => {
-                                             downloadAndOpenBrochure();
                                              window.dispatchEvent(new CustomEvent("openLeadModal", {
                                                   detail: {
                                                        courseId: data?._id,
@@ -745,7 +751,7 @@ export default function Details({ data }) {
 
                {/* Fourth Section: Student Case Studies Slider Section */}
                <section className="bg-[#FAF9F5] py-8 md:py-24 font-urbanist w-full button-neutral">
-                    <div className="custom-width pl-2 md:pr-0 mx-auto sm:px-6 lg:px-16 overflow-hidden">
+                    <div className="custom-width px-4 sm:px-6 lg:px-16 mx-auto overflow-hidden">
                          <div className="text-left md:text-center space-y-4 mb-5 md:mb-12">
                               <h2 className="h2-section-title font-playfair text-neutral">
                                    {displayCaseStudiesTitle}
@@ -756,20 +762,25 @@ export default function Details({ data }) {
                          </div>
 
                          {/* Case Studies Carousel Layout */}
-                         <div className="overflow-hidden relative w-full px-0 md:px-2">
+                         <div ref={caseStudyViewportRef} className="overflow-hidden relative w-full">
                               <div
                                    className="flex transition-transform duration-500 ease-in-out min-h-50 md:min-h-100"
-                                   style={{ transform: `translateX(-${caseStudyIndex * (100 / visibleCards)}%)` }}
+                                   style={{
+                                        columnGap: `${caseStudyGap}px`,
+                                        transform: caseStudyCardWidth
+                                             ? `translateX(-${caseStudyIndex * (caseStudyCardWidth + caseStudyGap)}px)`
+                                             : `translateX(-${caseStudyIndex * (100 / visibleCards)}%)`,
+                                   }}
                               >
                                    {caseStudiesItems.map((study, idx) => (
                                         <div
                                              key={idx}
                                              className="shrink-0  transition-all duration-300"
-                                             style={{ width: `${100 / visibleCards}%` }}
+                                             style={{ width: caseStudyCardWidth ? `${caseStudyCardWidth}px` : `${100 / visibleCards}%` }}
                                         >
                                              <Link
                                                   href={study.link || "#"}
-                                                  className="w-85 group block bg-white rounded-2xl overflow-hidden border border-zinc-200 hover:border-official shadow-sm hover:shadow-lg transition-all duration-300 transform hover:scale-[1.01]"
+                                                  className="w-full group block bg-white rounded-2xl overflow-hidden border border-zinc-200 hover:border-official shadow-sm hover:shadow-lg transition-all duration-300 transform hover:scale-[1.01]"
                                              >
                                                   <div className="aspect-4/3 bg-zinc-100 overflow-hidden relative">
                                                        {study.image ? (

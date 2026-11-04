@@ -25,10 +25,9 @@ const nextConfig = {
     ],
   },
   experimental: {
-    // Don't reuse prefetched static page payloads for minutes in the browser;
-    // admin-triggered ISR should be visible on the next client navigation.
     staleTimes: {
-      static: 0,
+      dynamic: 30,
+      static: 180,
     },
     optimizePackageImports: [
       'react-icons',

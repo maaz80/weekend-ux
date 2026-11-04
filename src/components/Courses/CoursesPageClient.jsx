@@ -232,7 +232,7 @@ export default function CoursesPageClient({ coursesData }) {
                </section>
 
                <section className="py-7 md:py-14 bg-[#FCFBF7] bg-cover bg-center border-b border-zinc-100 button-neutral">
-                    <div className="custom-width px-4 sm:px-6 lg:px-10">
+                    <div className="custom-width px-4 sm:px-6 lg:px-16">
 
                          {/* Logged-in User Dashboard Banner */}
                          {isLoggedIn && (
@@ -308,12 +308,12 @@ export default function CoursesPageClient({ coursesData }) {
                          {/* Course Cards Grid */}
                          {displayedCourses.length > 0 ? (
                               <div>
-                                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
+                                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                                         {displayedCourses.map((course, idx) => (
-                                             <div key={course._id} className="w-full max-w-85 text-neutral">
+                                             <div key={course._id} className="w-full min-w-0 text-neutral">
                                                   <CourseCard
                                                        course={course}
-                                                       widthClass="w-auto md:w-full"
+                                                       widthClass="w-full"
                                                        priority={idx < 3 && currentPage === 1}
                                                        fetchPriority={idx === 0 && currentPage === 1 ? "high" : undefined}
                                                   />

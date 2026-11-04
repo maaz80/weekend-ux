@@ -23,6 +23,7 @@ export default function HorizontalCourseCard({ course, unlocked }) {
           <>
                <Link
                     href={targetHref}
+                    prefetch={false}
                     className={`w-full rounded-2xl border transition-all duration-300 flex flex-col md:flex-row overflow-hidden cursor-pointer group bg-white shadow-sm hover:shadow-md block ${unlocked ? "border-emerald-200 hover:border-emerald-400" : "border-zinc-200/90 hover:border-zinc-300"
                          }`}
                >

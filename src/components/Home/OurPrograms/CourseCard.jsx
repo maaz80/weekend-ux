@@ -20,7 +20,7 @@ export default function CourseCard({ course, setIsModal = false, priority = fals
      const imageSrc = course?.image || CourseImage;
 
      return (
-          <Link
+          <Link prefetch={false}
                href={targetHref}
                onClick={handleClick}
                className={`${widthClass} rounded-2xl min-h-90 md:min-h-114 bg-white shadow-md transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex flex-col cursor-pointer group relative block ${className}`}

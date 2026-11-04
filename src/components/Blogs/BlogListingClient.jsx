@@ -49,7 +49,7 @@ export default function BlogListingClient({ blogsList, featuredStart, featuredEn
                               <BlogCard
                                    key={blog._id || blog.id || idx}
                                    blog={blog}
-                                   height="h-52.5 md:h-65 lg:h-70"
+                                   height="h-52.5 md:h-55 lg:h-60"
                                    priority={idx < 3}
                                    fetchPriority={idx === 0 ? "high" : undefined}
                               />

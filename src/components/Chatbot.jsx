@@ -589,7 +589,7 @@ export default function Chatbot({
                                         /* Regular Message Bubble */
                                         <div
                                              className={`p-3 rounded-lg text-[13px] leading-relaxed font-bold max-w-[85%] text-left ${m.isBot
-                                                  ? `${botBubbleClass} shadow-xs`
+                                                  ? `${botBubbleClass} font-bold text-zinc-950 shadow-xs`
                                                   : `${userBubbleClass} shadow-xs self-end ml-auto`
                                                   }`}
                                              style={{ whiteSpace: "pre-line" }}
@@ -606,7 +606,7 @@ export default function Chatbot({
                                                        key={oIdx}
                                                        type="button"
                                                        onClick={() => handleOptionClick(m.questionId, opt, m.isWelcomeCard)}
-                                                       className={`${quickQuestionClass} transition-all duration-200 text-[11px] font-semibold px-3 py-1.5 rounded-full text-left cursor-pointer shadow-xs border inline-flex items-center gap-1 hover:scale-[1.02] hover:bg-linear-to-r hover:from-zinc-800 hover:to-zinc-900 hover:text-white hover:border-zinc-800`}
+                                                       className={`${quickQuestionClass} transition-all duration-200 text-[11px] font-bold px-3 py-1.5 rounded-full text-left cursor-pointer shadow-xs border inline-flex items-center gap-1 hover:scale-[1.02] hover:bg-linear-to-r hover:from-zinc-800 hover:to-zinc-900 hover:text-white hover:border-zinc-800`}
                                                   >
                                                        <span>{opt}</span>
                                                   </button>
@@ -624,7 +624,7 @@ export default function Chatbot({
                                                             key={oIdx}
                                                             type="button"
                                                             onClick={() => handleMultiOptionToggle(opt)}
-                                                            className={`transition-all duration-200 text-[11px] font-semibold px-3 py-1.5 rounded-full cursor-pointer shadow-xs border inline-flex items-center gap-1 hover:scale-[1.02] ${isSelected
+                                                            className={`transition-all duration-200 text-[11px] font-bold px-3 py-1.5 rounded-full cursor-pointer shadow-xs border inline-flex items-center gap-1 hover:scale-[1.02] ${isSelected
                                                                  ? "bg-linear-to-r from-zinc-800 to-zinc-900 text-white border-zinc-800"
                                                                  : "bg-white text-neutral border-zinc-200 hover:bg-linear-to-r hover:from-zinc-800 hover:to-zinc-900 hover:text-white hover:border-zinc-800"
                                                                  }`}
