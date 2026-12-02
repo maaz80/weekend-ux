@@ -88,10 +88,10 @@ export default function FeatureStrip({
      return (
           <section className={`relative overflow-hidden ${bgColor} px-4 button-neutral`}>
 
-               <div className="mx-auto max-w-95 md:max-w-310 min-h-137.5 md:min-h-104 flex flex-col items-start justify-center">
+               <div className="mx-auto max-w-95 md:max-w-300 min-h-137.5 md:min-h-104 flex flex-col items-start justify-center">
                     {/* Intro Text */}
                     <div className="max-w-212.5 md:max-w-7xl">
-                         <p className={`font-urbanist text-[22px] leading-[1.55] md:text-[26px] lg:text-[32px] font-medium ${textColor}`}>
+                         <p className={`font-Barlow text-[22px] leading-[1.55] md:text-[26px] lg:text-[32px] font-medium ${textColor}`}>
                               {introText}
                          </p>
                     </div>
@@ -107,12 +107,12 @@ export default function FeatureStrip({
                                         {item.icon}
                                    </div>
                                    <div>
-                                        <h2 className={`font-urbanist text-[20px] leading-tight lg:text-[28px] font-medium ${textColor}`}>
+                                        <h2 className={`font-Barlow text-[20px] leading-tight lg:text-[28px] font-medium ${textColor}`}>
                                              {item.title}
                                         </h2>
 
                                         {item.subtitle && (
-                                             <p className={`font-urbanist text-[22px] leading-tight lg:text-[28px] font-medium ${textColor}`}>
+                                             <p className={`font-Barlow text-[22px] leading-tight lg:text-[28px] font-medium ${textColor}`}>
                                                   {item.subtitle}
                                              </p>
                                         )}

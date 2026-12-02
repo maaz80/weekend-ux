@@ -21,9 +21,70 @@ import { useHomeData } from "@/context/HomeDataContext";
 import { useUserAuth } from "@/context/UserAuthContext";
 import { getCurrentUser, logoutUser, getUserToken } from "@/utils/auth.js";
 import ObfuscatedEmail from "@/components/ui/ObfuscatedEmail";
-import { FaEnvelope, FaInstagram, FaLinkedinIn, FaPhoneAlt } from "react-icons/fa";
-import { SiFacebook, SiYoutube } from "react-icons/si";
-import { FaXTwitter } from "react-icons/fa6";
+import DynamicReactIcon from "@/components/ui/DynamicReactIcon";
+import { FaEnvelope, FaPhoneAlt } from "react-icons/fa";
+
+const DEFAULT_TOP_BAR = {
+     phone: "+91 9599272764",
+     email: "info@weekendux.in",
+     socials: [
+          { icon: "SiFacebook", platform: "facebook", path: "https://www.facebook.com/weekendux/" },
+          { icon: "FaInstagram", platform: "instagram", path: "https://www.instagram.com/weekendux1/" },
+          { icon: "FaLinkedinIn", platform: "linkedin", path: "https://www.linkedin.com/in/weekend-ux-7b03212a8/" },
+          { icon: "SiYoutube", platform: "youtube", path: "https://www.youtube.com/" },
+          { icon: "FaXTwitter", platform: "x", path: "https://x.com/" }
+     ]
+};
+const DEFAULT_MAIN_LINKS = [
+     { label: "Home", href: "/" },
+     { label: "About Us", href: "/about-us" },
+     { label: "Blogs", href: "/blog" },
+     { label: "Contact Us", href: "/contact-us" }
+];
+const LEGACY_TOP_BAR_ICONS = {
+     facebook: "SiFacebook",
+     instagram: "FaInstagram",
+     linkedin: "FaLinkedinIn",
+     youtube: "SiYoutube",
+     x: "FaXTwitter",
+     tiktok: "FaTiktok",
+     whatsapp: "FaWhatsapp",
+     pinterest: "FaPinterest",
+     telegram: "FaTelegram",
+     threads: "FaThreads"
+};
+function TopBarSocialLink({ social }) {
+     const name = social.iconName;
+
+     return (
+          <a
+               href={social.path}
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label={`${name} social link`}
+               className="hover:opacity-80 hover:-translate-y-0.5 transition-all duration-200"
+          >
+               <DynamicReactIcon iconName={name} size={14} className="md:w-4 md:h-4" aria-hidden="true" />
+          </a>
+     );
+}
+
+function NavbarDestinationLink({ href, className, onClick, children }) {
+     const destination = typeof href === "string" && href.trim() ? href.trim() : "/coming-soon";
+     if (/^https?:\/\//i.test(destination)) {
+          return (
+               <a href={destination} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick}>
+                    {children}
+               </a>
+          );
+     }
+
+     return (
+          <Link href={destination} prefetch={false} className={className} onClick={onClick}>
+               {children}
+          </Link>
+     );
+}
 
 const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
      const { navbarData, coursesData } = useHomeData();
@@ -198,6 +259,29 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
 
      const moreTitle = navbarData?.moreItems?.title || "More";
      const moreItemsDropdownList = navbarData?.moreItems?.dropdown_items || [];
+     const topBarSettings = { ...DEFAULT_TOP_BAR, ...(navbarData?.topBar || {}) };
+     const topBarSocials = (Array.isArray(topBarSettings.socials) ? topBarSettings.socials : DEFAULT_TOP_BAR.socials)
+          .filter((social) => social && typeof social.path === "string" && social.path.trim())
+          .map((social) => ({
+               ...social,
+               iconName: typeof social.icon === "string" && social.icon.trim()
+                    ? social.icon.trim()
+                    : LEGACY_TOP_BAR_ICONS[social.platform] || (typeof social.platform === "string" ? social.platform : "")
+          }))
+          .filter((social) => social.iconName);
+     const mainLinks = Array.isArray(navbarData?.mainLinks)
+          ? navbarData.mainLinks.filter((link) => link && typeof link.label === "string" && link.label.trim() && typeof link.href === "string" && link.href.trim())
+          : DEFAULT_MAIN_LINKS;
+
+     const normalizedPathname = pathname ? (pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname) : "/";
+     const isLinkActive = (href) => {
+          if (!href) return false;
+          const normalizedHref = href.length > 1 ? href.replace(/\/$/, "") : href;
+          if (normalizedHref === "/") {
+               return normalizedPathname === "/";
+          }
+          return normalizedPathname === normalizedHref || normalizedPathname.startsWith(`${normalizedHref}/`);
+     };
 
      useEffect(() => {
           const isDarkThemePage = pathname === "/coming-soon" || pathname === "/studio";
@@ -365,41 +449,29 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
 
      return (
           <>
-               <div className="font-urbanist fixed w-full top-0 z-99999">
+               <div className="font-Barlow fixed w-full top-0 z-99999">
                     {/* Top Bar - Hidden on Dashboard */}
-                    {!isDashboard && !isCompleteProfile && (
+                    {!isDashboard && !isCompleteProfile && topBarSettings.enabled !== false && (
                          <div className="w-full bg-official text-neutral py-1.5 md:py-2 text-[11px] md:text-[13px] font-semibold border-b border-zinc-950/10 relative z-50">
                               <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 flex-row max-md:flex-col px-3 md:px-6 pb-0.5 md:pb-0">
                                    <div className="flex items-center gap-4 md:gap-6">
-                                        <a href="tel:+919599272764" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-                                             <FaPhoneAlt size={12} className="md:w-3.5 md:h-3.5" aria-hidden="true" />
-                                             <span>+91 9599272764</span>
-                                        </a>
-                                        <ObfuscatedEmail email="info@weekendux.in" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-                                             <FaEnvelope size={12} className="md:w-3.5 md:h-3.5" aria-hidden="true" />
-                                             <span>info@weekendux.in</span>
-                                        </ObfuscatedEmail>
+                                        {topBarSettings.phone?.trim() && (
+                                             <a href={`tel:${topBarSettings.phone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                                                  <FaPhoneAlt size={12} className="md:w-3.5 md:h-3.5" aria-hidden="true" />
+                                                  <span>{topBarSettings.phone}</span>
+                                             </a>
+                                        )}
+                                        {topBarSettings.email?.trim() && (
+                                             <ObfuscatedEmail email={topBarSettings.email} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                                                  <FaEnvelope size={12} className="md:w-3.5 md:h-3.5" aria-hidden="true" />
+                                                  <span>{topBarSettings.email}</span>
+                                             </ObfuscatedEmail>
+                                        )}
                                    </div>
                                    <div className="flex items-center gap-4 md:gap-5">
-                                        <a href="https://www.facebook.com/weekendux/" target="_blank" rel="noopener noreferrer"
-                                             aria-label="Facebook"
-                                             className="hover:opacity-80 hover:-translate-y-0.5 transition-all duration-200">
-                                             <SiFacebook size={14} className="md:w-4 md:h-4" aria-hidden="true" />
-                                        </a>
-                                        <a href="https://www.instagram.com/weekendux1/" target="_blank" rel="noopener noreferrer"
-                                             aria-label="Instagram"
-                                             className="hover:opacity-80 hover:-translate-y-0.5 transition-all duration-200">
-                                             <FaInstagram size={14} className="md:w-4 md:h-4" aria-hidden="true" />
-                                        </a>
-                                        <a href="https://www.linkedin.com/in/weekend-ux-7b03212a8/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:opacity-80 hover:-translate-y-0.5 transition-all duration-200">
-                                             <FaLinkedinIn size={14} className="md:w-4 md:h-4" aria-hidden="true" />
-                                        </a>
-                                        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="hover:opacity-80 hover:-translate-y-0.5 transition-all duration-200">
-                                             <SiYoutube size={14} className="md:w-4 md:h-4" aria-hidden="true" />
-                                        </a>
-                                        <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="hover:opacity-80 hover:-translate-y-0.5 transition-all duration-200">
-                                             <FaXTwitter size={14} className="md:w-4 md:h-4" aria-hidden="true" />
-                                        </a>
+                                        {topBarSocials.map((social, index) => (
+                                             <TopBarSocialLink key={`${social.iconName}-${index}`} social={social} />
+                                        ))}
                                    </div>
                               </div>
                          </div>
@@ -607,22 +679,20 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
 
                                    {!isDashboard && !isCompleteProfile && (
                                         <div className="hidden lg:flex items-center gap-12">
-                                             {[
-                                                  { label: "Home", href: "/" },
-                                                  { label: "About Us", href: "/about-us" },
-                                                  { label: "Blogs", href: "/blog" },
-                                                  { label: "Contact Us", href: "/contact-us" },
-                                             ].map(({ label, href }) => (
-                                                  <Link prefetch={false}
-                                                       key={href}
-                                                       href={href}
-                                                       className={`whitespace-nowrap text-sm font-medium transition-colors duration-300 hover:font-semibold ${
-                                                            isMoreButtonLight ? "text-white" : "text-neutral"
-                                                       }`}
-                                                  >
-                                                       {label}
-                                                  </Link>
-                                             ))}
+                                             {mainLinks.map(({ label, href }, index) => {
+                                                  const isActive = isLinkActive(href);
+                                                  return (
+                                                       <Link prefetch={false}
+                                                            key={`${href}-${index}`}
+                                                            href={href}
+                                                            className={`whitespace-nowrap text-sm font-medium transition-all duration-200 ${
+                                                                 isMoreButtonLight ? "text-white" : "text-neutral"
+                                                            } ${isActive ? "underline decoration-2 underline-offset-8 decoration-official" : "no-underline"}`}
+                                                       >
+                                                            {label}
+                                                       </Link>
+                                                  );
+                                             })}
                                         </div>
                                    )}
 
@@ -657,13 +727,13 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                                                       </span>
                                                                       <div className="flex flex-col gap-2.5">
                                                                            {cat.items && cat.items.map((subItem, subIdx) => (
-                                                                                <Link prefetch={false}
+                                                                                <NavbarDestinationLink
                                                                                      key={subIdx}
-                                                                                     href="/coming-soon"
-                                                                                     className="text-[15px] text-zinc-600 hover:text-official transition-colors font-medium leading-snug"
+                                                                                     href={subItem.link}
+                                                                                     className="text-[15px] text-zinc-600 hover:text-[#000] transition-colors font-medium leading-snug"
                                                                                 >
                                                                                      {subItem.name}
-                                                                                </Link>
+                                                                                </NavbarDestinationLink>
                                                                            ))}
                                                                       </div>
                                                                  </div>
@@ -698,7 +768,7 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                                   <FiChevronDown className={`text-base transition-all duration-300 ${isUserDropdownOpen ? "rotate-180" : ""} ${!isCompleteProfile && isMoreButtonLight ? "text-white" : "text-neutral"}`} />
                                              </button>
                                              {isUserDropdownOpen && (
-                                                  <div className="absolute right-0 mt-2 w-52 rounded-xl bg-zinc-900 shadow-2xl p-2 border border-zinc-800 z-99999 flex flex-col font-urbanist animate-fadeIn">
+                                                  <div className="absolute right-0 mt-2 w-52 rounded-xl bg-zinc-900 shadow-2xl p-2 border border-zinc-800 z-99999 flex flex-col font-Barlow animate-fadeIn">
                                                        <div className="px-3.5 py-2 border-b border-zinc-800/80 mb-1">
                                                             <p className="text-xs font-bold text-white truncate">{currentUser.name}</p>
                                                             {currentUser.email && <p className="text-[11px] text-zinc-400 truncate mt-0.5">{currentUser.email}</p>}
@@ -928,6 +998,27 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                         )}
                                    </div>
 
+                                   {mainLinks.length > 0 && (
+                                        <nav aria-label="Main navigation" className="flex flex-col gap-2 border-t border-zinc-800 pt-4">
+                                             {mainLinks.map(({ label, href }, index) => {
+                                                  const isActive = isLinkActive(href);
+                                                  return (
+                                                       <Link
+                                                            key={`${href}-${index}`}
+                                                            href={href}
+                                                            prefetch={false}
+                                                            onClick={() => setIsMenuOpen(false)}
+                                                            className={`rounded-md px-3 py-2 text-sm font-medium text-white transition-colors ${
+                                                                 isActive ? "underline decoration-2 underline-offset-4 decoration-official" : "no-underline"
+                                                            }`}
+                                                       >
+                                                            {label}
+                                                       </Link>
+                                                  );
+                                             })}
+                                        </nav>
+                                   )}
+
                                    {/* MORE OPTIONS */}
                                    {moreItemsDropdownList && moreItemsDropdownList.length > 0 && (
                                         <div className="flex flex-col gap-4 text-left">
@@ -940,14 +1031,14 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                                             {cat.title}
                                                        </span>
                                                        {cat.items && cat.items.map((subItem, subIdx) => (
-                                                            <Link prefetch={false}
+                                                            <NavbarDestinationLink
                                                                  key={subIdx}
-                                                                 href="/coming-soon"
+                                                                 href={subItem.link}
                                                                  className="text-sm text-zinc-300 hover:text-official/80 transition pl-2"
                                                                  onClick={() => setIsMenuOpen(false)}
                                                             >
                                                                  {subItem.name}
-                                                            </Link>
+                                                            </NavbarDestinationLink>
                                                        ))}
                                                   </div>
                                              ))}

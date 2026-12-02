@@ -52,18 +52,18 @@ export default function CourseCard({ course, setIsModal = false, priority = fals
                <div className="px-3 md:px-4 pb-3 md:pb-4 pt-2 md:pt-4 flex flex-col grow justify-between">
                     <div>
                          {/* Title */}
-                         <h2 className="font-urbanist text-[20px] md:text-[24px] lg:text-[26px] font-bold leading-8 md:leading-9 text-zinc-900 min-h-10 md:min-h-14 flex items-center group-hover:text-official transition-colors">
+                         <h2 className="font-Barlow text-[19px] md:text-[23px] lg:text-[25px] font-medium leading-8 md:leading-9 text-zinc-900 min-h-10 md:min-h-14 flex items-center group-hover:text-[20px] md:group-hover:text-[24px] lg:group-hover:text-[26px] group-hover:font-semibold transition-all duration-300">
                               {course?.title}
                          </h2>
 
                          {/* Description */}
-                         <p className="mt-0 md:mt-2 para text-zinc-500 font-urbanist line-clamp-2">
+                         <p className="mt-0 md:mt-2 para text-zinc-500 font-Barlow line-clamp-2">
                               {course?.description || course?.overview || "AWS provides services for every domain such as computing, data storage, data analytics, robotics, and"}
                          </p>
                     </div>
 
                     {/* Metadata */}
-                    <div className="flex items-center justify-between text-[13px] md:text-[15px] text-zinc-800 font-bold font-urbanist  pt-2 border-t border-zinc-100">
+                    <div className="flex items-center justify-between text-[13px] md:text-[15px] text-zinc-800 font-bold font-Barlow  pt-2 border-t border-zinc-100">
                          <p>
                               <span className="text-zinc-500 font-normal">Starts:</span> {course?.startdate || course?.deadline || "10th Dec, 26"}
                          </p>

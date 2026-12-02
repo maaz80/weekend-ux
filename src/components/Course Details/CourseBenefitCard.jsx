@@ -5,11 +5,11 @@ export default function CourseBenefitCard({ icon: Icon, title, description }) {
         <div className="mb-6 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-amber-500/20 bg-amber-500/10 text-zinc-900 shadow-2xs transition-all duration-300 group-hover:border-zinc-900 group-hover:bg-zinc-950 group-hover:text-white group-hover:shadow-inner">
           <Icon size={24} className="shrink-0" />
         </div>
-        <h3 className="mb-2 font-urbanist text-xl font-extrabold leading-snug text-zinc-900 transition-colors group-hover:text-zinc-950">
+        <h3 className="mb-2 font-Barlow text-xl font-extrabold leading-snug text-zinc-900 transition-colors group-hover:text-zinc-950">
           {title}
         </h3>
         <div className="mb-3.5 h-0.5 w-8 rounded-full bg-official transition-all duration-300 group-hover:w-12 group-hover:bg-zinc-950" />
-        <p className="font-urbanist para">{description}</p>
+        <p className="font-Barlow para">{description}</p>
       </div>
     </article>
   );

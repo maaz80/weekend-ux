@@ -11,11 +11,24 @@ export default {
 export const Default = {
      args: {
           author: {
-               name: "Maaz Shakeel",
-               role: "Lead Designer",
+               name: "Rameshwar Yashwanth",
+               designation: "Senior SEO Manager",
                avatar: "/images/hero-bg.webp",
           },
-          date: "July 24, 2026",
-          readTime: "5 min read",
+     },
+};
+
+export const WithReviewer = {
+     args: {
+          author: {
+               name: "Rameshwar Yashwanth",
+               designation: "Senior SEO Manager",
+               avatar: "/images/hero-bg.webp",
+          },
+          reviewer: {
+               name: "CA Sandesh C H",
+               designation: "Faculty of ArivuPro",
+               avatar: "/images/hero-bg.webp",
+          },
      },
 };

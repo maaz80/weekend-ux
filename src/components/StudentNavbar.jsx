@@ -35,7 +35,7 @@ export default function StudentNavbar() {
      };
 
      return (
-          <header className="sticky top-0 z-999 bg-zinc-950 border-b border-zinc-800/80 shadow-md font-urbanist text-white">
+          <header className="sticky top-0 z-999 bg-zinc-950 border-b border-zinc-800/80 shadow-md font-Barlow text-white">
                <div className="custom-width px-4 sm:px-6 lg:px-10 h-16 md:h-18 flex items-center justify-between">
                     {/* LEFT SIDE - LOGO */}
                     <Link prefetch={false} href="/" className="flex items-center gap-3 group">
@@ -85,7 +85,7 @@ export default function StudentNavbar() {
 
                                    {/* Profile Dropdown */}
                                    {isDropdownOpen && (
-                                        <div className="absolute right-0 mt-2 w-60 rounded-xl bg-zinc-900 border border-zinc-800 shadow-2xl p-2 z-9999 font-urbanist animate-fadeIn">
+                                        <div className="absolute right-0 mt-2 w-60 rounded-xl bg-zinc-900 border border-zinc-800 shadow-2xl p-2 z-9999 font-Barlow animate-fadeIn">
                                              <div className="px-3.5 py-2.5 border-b border-zinc-800/80 mb-1">
                                                   <p className="text-xs font-bold text-white truncate">{user.name}</p>
                                                   <p className="text-[11px] text-zinc-400 truncate mt-0.5">{user.email || user.mobileNumber || "Student Account"}</p>

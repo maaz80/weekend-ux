@@ -23,7 +23,7 @@ export default function CorporateStatsBanner() {
       <div className="custom-width mx-auto">
         {/* Top Description Paragraph */}
         <div className="max-w-2xl">
-          <p className="font-urbanist text-lg sm:text-xl md:text-2xl font-medium leading-relaxed sm:leading-snug text-[#161616]">
+          <p className="font-Barlow text-lg sm:text-xl md:text-2xl font-medium leading-relaxed sm:leading-snug text-[#161616]">
             Give your workforce access to an AI-first learning platform, covering expert-led programs in AI, data, power skills, and industry-recognized certifications.
           </p>
         </div>
@@ -33,10 +33,10 @@ export default function CorporateStatsBanner() {
           {stats.map((stat, idx) => (
             <React.Fragment key={idx}>
               <div className="flex items-center gap-3.5 sm:gap-4">
-                <span className="font-playfair text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#161616]">
+                <span className="font-Oswald text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#161616]">
                   {stat.value}
                 </span>
-                <span className="font-urbanist text-xs sm:text-sm font-semibold text-[#161616]/85 leading-snug max-w-[140px]">
+                <span className="font-Barlow text-xs sm:text-sm font-semibold text-[#161616]/85 leading-snug max-w-[140px]">
                   {stat.label}
                 </span>
               </div>

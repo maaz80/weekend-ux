@@ -190,7 +190,7 @@ export default function LeadModal() {
           <>
                {/* Toast Notification */}
                {toast && (
-                    <div className="fixed top-20 right-4 md:right-8 z-9999999 flex items-center gap-3 bg-zinc-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-zinc-700 animate-in fade-in slide-in-from-top-4 duration-300 font-urbanist text-xs md:text-sm font-semibold max-w-sm">
+                    <div className="fixed top-20 right-4 md:right-8 z-9999999 flex items-center gap-3 bg-zinc-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-zinc-700 animate-in fade-in slide-in-from-top-4 duration-300 font-Barlow text-xs md:text-sm font-semibold max-w-sm">
                          <Send className="w-5 h-5 text-official shrink-0 animate-pulse" />
                          <span>{toast.message}</span>
                          <button onClick={() => setToast(null)} className="text-zinc-400 hover:text-white ml-auto cursor-pointer">
@@ -218,8 +218,8 @@ export default function LeadModal() {
                                         <div className="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-4 border border-emerald-200 animate-bounce">
                                              <CheckCircle2 size={28} />
                                         </div>
-                                        <h3 className="text-xl sm:text-2xl font-bold font-playfair text-zinc-900 mb-2">Syllabus Sent to Email!</h3>
-                                        <p className="text-xs sm:text-sm text-zinc-500 font-urbanist leading-relaxed">
+                                        <h3 className="text-xl sm:text-2xl font-bold font-Oswald text-zinc-900 mb-2">Syllabus Sent to Email!</h3>
+                                        <p className="text-xs sm:text-sm text-zinc-500 font-Barlow leading-relaxed">
                                              Thank you for sharing your details. The complete course syllabus and curriculum details have been sent to your email address.
                                         </p>
                                    </div>
@@ -230,56 +230,56 @@ export default function LeadModal() {
                                              <Lock size={20} />
                                         </div>
 
-                                        <h3 className="text-xl sm:text-2xl font-bold font-playfair text-zinc-900 mb-1">
+                                        <h3 className="text-xl sm:text-2xl font-bold font-Oswald text-zinc-900 mb-1">
                                              Unlock Curriculum
                                         </h3>
 
-                                        <p className="text-xs sm:text-sm text-zinc-500 font-urbanist mb-3 leading-snug">
+                                        <p className="text-xs sm:text-sm text-zinc-500 font-Barlow mb-3 leading-snug">
                                              Enter your details below to instantly unlock all chapters, lessons, and topics.
                                         </p>
 
                                         <form onSubmit={handleSubmit} className="text-left space-y-2.5">
                                              <div className="space-y-1">
-                                                  <label className="text-[11px] sm:text-xs font-semibold text-zinc-600 font-urbanist">Name</label>
+                                                  <label className="text-[11px] sm:text-xs font-semibold text-zinc-600 font-Barlow">Name</label>
                                                   <input
                                                        type="text"
                                                        value={name}
                                                        onChange={(e) => setName(e.target.value)}
                                                        placeholder="Enter your full name"
-                                                       className="w-full h-10 px-3.5 rounded-xl border border-zinc-200 focus:border-official focus:ring-1 focus:ring-official outline-none text-xs sm:text-sm transition font-urbanist bg-zinc-50/50"
+                                                       className="w-full h-10 px-3.5 rounded-xl border border-zinc-200 focus:border-official focus:ring-1 focus:ring-official outline-none text-xs sm:text-sm transition font-Barlow bg-zinc-50/50"
                                                   />
                                              </div>
 
                                              <div className="space-y-1">
-                                                  <label className="text-[11px] sm:text-xs font-semibold text-zinc-600 font-urbanist">Email Address</label>
+                                                  <label className="text-[11px] sm:text-xs font-semibold text-zinc-600 font-Barlow">Email Address</label>
                                                   <input
                                                        type="email"
                                                        value={email}
                                                        onChange={(e) => setEmail(e.target.value)}
                                                        placeholder="Enter your email address"
-                                                       className="w-full h-10 px-3.5 rounded-xl border border-zinc-200 focus:border-official focus:ring-1 focus:ring-official outline-none text-xs sm:text-sm transition font-urbanist bg-zinc-50/50"
+                                                       className="w-full h-10 px-3.5 rounded-xl border border-zinc-200 focus:border-official focus:ring-1 focus:ring-official outline-none text-xs sm:text-sm transition font-Barlow bg-zinc-50/50"
                                                   />
                                              </div>
 
                                              <div className="space-y-1">
-                                                  <label className="text-[11px] sm:text-xs font-semibold text-zinc-600 font-urbanist">Mobile Number</label>
+                                                  <label className="text-[11px] sm:text-xs font-semibold text-zinc-600 font-Barlow">Mobile Number</label>
                                                   <input
                                                        type="tel"
                                                        value={phone}
                                                        onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
                                                        placeholder="Enter 10-digit mobile number"
                                                        maxLength={10}
-                                                       className="w-full h-10 px-3.5 rounded-xl border border-zinc-200 focus:border-official focus:ring-1 focus:ring-official outline-none text-xs sm:text-sm transition font-urbanist bg-zinc-50/50"
+                                                       className="w-full h-10 px-3.5 rounded-xl border border-zinc-200 focus:border-official focus:ring-1 focus:ring-official outline-none text-xs sm:text-sm transition font-Barlow bg-zinc-50/50"
                                                   />
                                              </div>
 
                                              {error && (
-                                                  <p className="text-xs font-medium text-red-500 mt-1 bg-red-50 p-2 rounded-lg border border-red-100 font-urbanist">
+                                                  <p className="text-xs font-medium text-red-500 mt-1 bg-red-50 p-2 rounded-lg border border-red-100 font-Barlow">
                                                        {error}
                                                   </p>
                                              )}
 
-                                             <label className="flex items-start gap-2 text-[11px] sm:text-xs text-zinc-500 select-none font-urbanist pt-1">
+                                             <label className="flex items-start gap-2 text-[11px] sm:text-xs text-zinc-500 select-none font-Barlow pt-1">
                                                   <input
                                                        type="checkbox"
                                                        defaultChecked
@@ -293,7 +293,7 @@ export default function LeadModal() {
                                              <button
                                                   type="submit"
                                                   disabled={loading}
-                                                  className="w-full h-10.5 bg-official text-black rounded-xl text-sm font-bold cursor-pointer flex items-center justify-center gap-2 transition-all duration-300 font-urbanist mt-3 disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-90 shadow-xs"
+                                                  className="w-full h-10.5 bg-official text-black rounded-xl text-sm font-bold cursor-pointer flex items-center justify-center gap-2 transition-all duration-300 font-Barlow mt-3 disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-90 shadow-xs"
                                              >
                                                   {loading ? "Enquiring..." : "Enquire Now"}
                                              </button>

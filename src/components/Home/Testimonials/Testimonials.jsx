@@ -203,12 +203,12 @@ const Testimonials = ({ data }) => {
      }, [maxIndex]);
 
      return (
-          <div className='button-neutral relative min-h-185 md:min-h-200.25 mx-auto w-full px-4 sm:px-6 lg:px-17 pt-10 lg:pt-16 pb-8 overflow-hidden'>
+          <div className='button-neutral relative min-h-185 md:min-h-180.25 mx-auto w-full px-4 sm:px-6 lg:px-17 pt-10 lg:pt-16 pb-8 overflow-hidden'>
                <Image src={Map} alt="weekend-ux-testimonials-bg" loading="lazy" decoding="async" className='absolute top-0 inset-0 w-full min-h-[124vh] md:h-[110vh] z-10 object-cover' />
 
                {/* Heading */}
 
-               <h2 className="h2-section-title text-left md:text-center w-[99%] md:w-[60%] mx-auto z-20 relative font-playfair text-neutral">
+               <h2 className="h2-section-title text-left md:text-left w-[99%] md:w-full mx-auto z-20 relative font-Oswald text-neutral max-w-300">
                     {startTitle}{" "}
                     <span className="relative inline-block text-[#f36600] italic font-semibold">
                          {midTitle}
@@ -216,7 +216,7 @@ const Testimonials = ({ data }) => {
                     {endTitle}
                </h2>
                {/* Description */}
-               <p className={`text-neutral font-medium para text-left md:text-center ${isLocation ? 'max-w-3xl' : 'max-w-4xl'}  mx-auto mt-6 z-20 relative`}>
+               <p className={`text-neutral font-medium para text-left md:text-left ${isLocation ? 'max-w-3xl' : 'max-w-300'}  mx-auto mt-6 z-20 relative`}>
                     {isLocation ? "Our students have gone on to build successful careers with leading organizations across diverse industries, showcasing the skills, knowledge, and confidence they gained through our programs." : testimonialsDescription}
                </p>
 
@@ -226,34 +226,35 @@ const Testimonials = ({ data }) => {
                     {/* Slider */}
                     <div
                          ref={sliderRef}
-                         className="flex gap-4 md:gap-7 overflow-x-auto scroll-smooth hide-scrollbar pt-8 md:pt-20 pl-0 md:pl-9"
+                         className="flex gap-4 md:gap-7 overflow-x-auto scroll-smooth hide-scrollbar pt-8 md:pt-10 pl-0 md:pl-9"
                     >
                          {testimonialsList.map((item, i) => (
                               <div
                                    key={i}
-                                   className="relative w-[89vw] sm:w-85 md:w-100 shrink-0 rounded-2xl border border-[#D9D6CE] bg-white/10 p-5 md:p-7 backdrop-blur-sm shadow-2xs"
+                                   className="relative flex w-[89vw] shrink-0 flex-col justify-between rounded-2xl border border-[#D9D6CE] bg-white/10 p-5 backdrop-blur-sm shadow-2xs sm:w-85 md:w-100 md:p-7"
                               >
-                                   {/* Stars */}
-                                   <div className="flex items-center gap-1 mb-6">
-                                        {[...Array(5)].map((_, idx) => (
-                                             <span key={idx} className="text-official text-2xl">
-                                                  ★
-                                             </span>
-                                        ))}
+                                   <div>
+                                        {/* Stars */}
+                                        <div className="flex items-center gap-1 mb-6">
+                                             {[...Array(5)].map((_, idx) => (
+                                                  <span key={idx} className="text-official text-2xl">
+                                                       ★
+                                                  </span>
+                                             ))}
+                                        </div>
+
+                                        {/* Quote Icon */}
+                                        <Image
+                                             src={comma}
+                                             alt="weekend-ux-testimonials-decoratice-comma"
+                                             className="absolute top-6 right-6 w-18  -scale-x-100"
+                                        />
+
+                                        {/* Testimonial */}
+                                        <p className="para mb-8 max-w-[95%] font-semibold">
+                                             {item.text}
+                                        </p>
                                    </div>
-
-                                   {/* Quote Icon */}
-                                   <Image
-                                        src={comma}
-                                        alt="weekend-ux-testimonials-decoratice-comma"
-                                        className="absolute top-6 right-6 w-18  -scale-x-100"
-                                   />
-
-                                   {/* Testimonial */}
-                                   <p className="para mb-8 max-w-[95%] font-semibold">
-                                        {item.text}
-                                   </p>
-
                                    {/* User */}
                                    <div className="flex items-center gap-4">
                                         <div className="w-15 h-15 rounded-full bg-official text-neutral flex items-center justify-center font-bold text-lg border border-official/20 shrink-0 select-none overflow-hidden">
@@ -309,8 +310,8 @@ const Testimonials = ({ data }) => {
                                              className=" min-h-11 w-7 md:w-11 h-11 flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-110 p-0"
                                         >
                                              <span className={`block rounded-full transition-all duration-300 ${isActive
-                                                       ? "w-4 sm:w-5 md:w-6 h-1.5 md:h-2 bg-neutral"
-                                                       : "w-1.5 md:w-2 h-1.5 md:h-2 bg-zinc-300 hover:bg-zinc-500"
+                                                  ? "w-4 sm:w-5 md:w-6 h-1.5 md:h-2 bg-neutral"
+                                                  : "w-1.5 md:w-2 h-1.5 md:h-2 bg-zinc-300 hover:bg-zinc-500"
                                                   }`}
                                              />
                                         </button>

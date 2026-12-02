@@ -31,11 +31,11 @@ export default function TalkToExpert({
                <div className="relative z-10 mx-auto max-w-360 px-5 py-14 md:px-10 md:py-20 xl:px-16">
                     <div className="grid items-start gap-10 lg:grid-cols-[1fr_minmax(0,620px)] lg:gap-12">
                          <div className="relative">
-                              <p className={`mb-5 font-inter text-[10px] font-medium uppercase tracking-[0.45em] ${taglineColor}`}>
+                              <p className={`mb-5 font-Barlow text-[10px] font-medium uppercase tracking-[0.45em] ${taglineColor}`}>
                                    {title}
                               </p>
 
-                              <h2 className={`max-w-150 font-playfair text-[38px] leading-12 md:text-[56px] md:leading-16 ${titleColor}`}>
+                              <h2 className={`max-w-150 font-Oswald text-[38px] leading-10 md:text-[56px] md:leading-16 ${titleColor}`}>
                                    {startheading}{" "}
                                    {midheading && (
                                         <span className={`italic ${titleHighlightColor}`}>
@@ -47,7 +47,7 @@ export default function TalkToExpert({
                          </div>
 
                          <div className="rounded-xl bg-black/30 p-5 backdrop-blur-sm sm:p-7">
-                              <h3 className="mb-5 text-center font-playfair text-2xl text-white sm:text-[26px]">
+                              <h3 className="mb-5 text-center font-Oswald text-2xl text-white sm:text-[26px]">
                                    {formTitle}
                               </h3>
                               <CorporateInquiryForm
@@ -59,7 +59,7 @@ export default function TalkToExpert({
                                    placeholderColor="placeholder:text-white/55"
                                    buttonVariant="secondary"
                                    buttonClassName="!border-transparent !bg-white !text-neutral hover:!bg-zinc-100"
-                                   buttonSize="w-full h-11 rounded-md font-semibold text-sm"
+                                   buttonSize="w-full h-11 rounded-md font-bold text-sm"
                                    buttonLabel={buttonLabel}
                                    showTerms={false}
                               />

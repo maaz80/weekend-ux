@@ -94,7 +94,7 @@ export default function Details({
                                    {whyTitle}
                               </p> */}
 
-                              <h2 className={`max-w-150 font-playfair h2-section-title ${titleColor}`}>
+                              <h2 className={`max-w-150 font-Oswald h2-section-title ${titleColor}`}>
                                    {startheading}{" "}
                                    {midheading && <span className={`italic ${titleHighlightColor} font-semibold`}>{midheading}</span>}
                                    {endheading && <>{endheading.startsWith(" ") ? "" : " "}{endheading}</>}

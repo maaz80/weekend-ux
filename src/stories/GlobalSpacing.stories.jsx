@@ -77,7 +77,7 @@ const SpacingLayoutDoc = () => {
      ];
 
      return (
-          <div className="bg-[#F8F9FA] text-[#1C1C1C] min-h-screen p-4 sm:p-8 lg:p-12 text-left font-urbanist antialiased">
+          <div className="bg-[#F8F9FA] text-[#1C1C1C] min-h-screen p-4 sm:p-8 lg:p-12 text-left font-Barlow antialiased">
                <div className="max-w-7xl mx-auto space-y-10">
 
                     {/* HERO HEADER */}
@@ -92,7 +92,7 @@ const SpacingLayoutDoc = () => {
                                              Layout Architecture Specification
                                         </span>
                                    </div>
-                                   <h1 className="font-playfair text-3xl sm:text-5xl font-bold text-neutral tracking-tight mb-2">
+                                   <h1 className="font-Oswald text-3xl sm:text-5xl font-bold text-neutral tracking-tight mb-2">
                                         Spacing & Layout Architecture
                                    </h1>
                                    <p className="text-zinc-500 text-sm sm:text-base max-w-3xl leading-relaxed">

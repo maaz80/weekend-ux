@@ -37,35 +37,35 @@ export default function CorporateWhyUs({ data }) {
       className="bg-linear-to-b from-white/45 to-transparent rounded-2xl p-4 sm:p-5 backdrop-blur-md flex items-center gap-4 shadow-sm hover:bg-white/35 transition-all"
     >
       <div className="w-10 h-10 rounded-full bg-[#ffea79] shrink-0 shadow-inner" />
-      <p className="font-urbanist font-semibold text-[#1a1200] leading-snug">{point}</p>
+      <p className="font-Barlow font-semibold text-[#1a1200] leading-snug">{point}</p>
     </div>
   );
 
   return (
     <section
-      className="relative overflow-hidden bg-cover bg-center bg-no-repeat py-6 sm:py-10 lg:py-14 px-5 sm:px-8 text-[#1a1200]"
+      className="relative overflow-hidden bg-cover bg-center bg-no-repeat py-10 sm:py-10 lg:py-14 px-5 sm:px-8 text-[#1a1200]"
       style={{
         backgroundImage: `url('${content.backgroundImage}')`,
       }}
     >
       <div className="custom-width mx-auto">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          {/* <p className="font-inter font-semibold uppercase tracking-[0.45em] text-[#1a1200] mb-2">
+        <div className="text-start md:text-left max-w-300 mx-auto mb-4 sm:mb-8">
+          {/* <p className="font-Barlow font-semibold uppercase tracking-[0.45em] text-[#1a1200] mb-2">
             {content.eyebrow}
           </p> */}
-          <h2 className="font-playfair text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-medium leading-[1.15] text-[#1a1200]">
+          <h2 className="font-Oswald max-w-3xl text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-medium leading-[1.15] text-[#1a1200]">
             {content.headingStart}{" "}
-            <span className="italic font-playfair">{content.headingHighlight}</span>{" "}
+            <span className="italic font-Oswald text-white">{content.headingHighlight}</span>{" "}
             {content.headingEnd}
           </h2>
-          <p className="font-urbanist md:text-base text-[#1a1200] mt-4 leading-relaxed max-w-2xl mx-auto">
+          <p className="font-Barlow md:text-base text-[#1a1200] mt-4 leading-relaxed max-w-2xl">
             {content.description}
           </p>
         </div>
 
         {/* 2-Column Grid Layout matching image-1.png */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch px-3">
           {/* Row 1 Left: 3 Pills */}
           <div className="flex flex-col gap-4 justify-between">
             {leftPoints.map((point, index) => renderPoint(point, index))}

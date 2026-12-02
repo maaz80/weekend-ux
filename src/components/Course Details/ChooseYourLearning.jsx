@@ -90,12 +90,12 @@ export default function ChooseYourLearning({ data }) {
 
      return (
           <section
-               className="w-full py-10 sm:py-18 md:py-24 font-urbanist relative z-1 overflow-hidden"
+               className="w-full py-10 sm:py-18 md:py-24 font-Barlow relative z-1 overflow-hidden"
                style={{ backgroundColor: "#18181b", color: "#ffffff" }}
           >
                {/* Background Decorative Yellow Glows */}
-               <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full blur-3xl" style={{ backgroundColor: "rgba(255, 212, 0, 0.12)" }} />
-               <div className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full blur-3xl" style={{ backgroundColor: "rgba(255, 212, 0, 0.15)" }} />
+               <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full blur-3xl" style={{ backgroundColor: "rgba(247, 209, 10, 0.12)" }} />
+               <div className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full blur-3xl" style={{ backgroundColor: "rgba(247, 209, 10, 0.15)" }} />
 
                <div className="custom-width px-4 sm:px-6 lg:px-16 mx-auto relative z-10">
                     
@@ -103,14 +103,14 @@ export default function ChooseYourLearning({ data }) {
                     <div className="text-center space-y-3 max-w-3xl mx-auto mb-12 md:mb-16">
                          <span
                               className="inline-block text-xs sm:text-sm font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full backdrop-blur-xs mb-1"
-                              style={{ backgroundColor: "rgba(255, 212, 0, 0.15)", color: "#FFD400", border: "1px solid rgba(255, 212, 0, 0.3)" }}
+                              style={{ backgroundColor: "rgba(247, 209, 10, 0.15)", color: "#F7D10A", border: "1px solid rgba(247, 209, 10, 0.3)" }}
                          >
                               FLEXIBLE PATHWAYS
                          </span>
-                         <h2 className="font-urbanist text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight" style={{ color: "#ffffff" }}>
+                         <h2 className="font-Barlow text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight" style={{ color: "#ffffff" }}>
                               {sectionTitle}
                          </h2>
-                         <p className="font-urbanist text-base sm:text-lg font-medium max-w-2xl mx-auto leading-relaxed" style={{ color: "rgba(255, 255, 255, 0.85)" }}>
+                         <p className="font-Barlow text-base sm:text-lg font-medium max-w-2xl mx-auto leading-relaxed" style={{ color: "rgba(255, 255, 255, 0.85)" }}>
                               {sectionSubtitle}
                          </p>
                     </div>
@@ -126,10 +126,10 @@ export default function ChooseYourLearning({ data }) {
                                         <CreditCard className="w-5.5 h-5.5 text-zinc-900" />
                                    </div>
                                    <div>
-                                        <h3 className="font-urbanist font-black text-xl sm:text-2xl tracking-wide uppercase leading-tight text-zinc-900">
+                                        <h3 className="font-Barlow font-black text-xl sm:text-2xl tracking-wide uppercase leading-tight text-zinc-900">
                                              {emi.title}
                                         </h3>
-                                        <p className="font-urbanist text-xs sm:text-sm font-bold text-zinc-800/90 mt-0.5">
+                                        <p className="font-Barlow text-xs sm:text-sm font-bold text-zinc-800/90 mt-0.5">
                                              {emi.subtitle}
                                         </p>
                                    </div>
@@ -139,30 +139,30 @@ export default function ChooseYourLearning({ data }) {
                               <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4 text-left" style={{ backgroundColor: "#ffffff" }}>
                                    
                                    {/* Top Hero Highlight Box */}
-                                   <div className="rounded-2xl p-4 flex items-center gap-3.5 h-30 transition-colors" style={{ backgroundColor: "#FFFCEE", border: "1px solid #FFD400" }}>
-                                        <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 font-black shadow-xs" style={{ backgroundColor: "#FFD400", color: "#18181b" }}>
+                                   <div className="rounded-2xl p-4 flex items-center gap-3.5 h-30 transition-colors" style={{ backgroundColor: "#FFFCEE", border: "1px solid #F7D10A" }}>
+                                        <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 font-black shadow-xs" style={{ backgroundColor: "#F7D10A", color: "#18181b" }}>
                                              <Percent className="w-4.5 md:w-5.5 h-4.5 md:h-5.5 stroke-3" style={{ color: "#18181b" }} />
                                         </div>
                                         <div className="text-left flex-1">
-                                             <h4 className="font-urbanist font-black text-base sm:text-lg leading-tight" style={{ color: "#18181b" }}>
+                                             <h4 className="font-Barlow font-black text-base sm:text-lg leading-tight" style={{ color: "#18181b" }}>
                                                   {emi.bannerTitle}
                                              </h4>
-                                             <p className="font-urbanist text-xs sm:text-sm font-semibold mt-1 leading-normal" style={{ color: "rgba(24, 24, 27, 0.85)" }}>
+                                             <p className="font-Barlow text-xs sm:text-sm font-semibold mt-1 leading-normal" style={{ color: "rgba(24, 24, 27, 0.85)" }}>
                                                   {emi.bannerSubtitle}
                                              </p>
                                         </div>
                                    </div>
 
                                    {/* Secondary Feature Highlight Box */}
-                                   <div className="rounded-2xl p-3.5 flex items-center gap-3 h-30 transition-colors" style={{ backgroundColor: "#FFFCEE", border: "1px solid #FFD400" }}>
-                                        <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-xs" style={{ backgroundColor: "#FFD400", color: "#18181b" }}>
+                                   <div className="rounded-2xl p-3.5 flex items-center gap-3 h-30 transition-colors" style={{ backgroundColor: "#FFFCEE", border: "1px solid #F7D10A" }}>
+                                        <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-xs" style={{ backgroundColor: "#F7D10A", color: "#18181b" }}>
                                              <Award className="w-4.5 md:w-5.5 h-4.5 md:h-5.5 stroke-2.5" style={{ color: "#18181b" }} />
                                         </div>
                                         <div className="flex-1">
-                                             <h4 className="font-urbanist font-extrabold text-base sm:text-lg leading-tight" style={{ color: "#18181b" }}>
+                                             <h4 className="font-Barlow font-extrabold text-base sm:text-lg leading-tight" style={{ color: "#18181b" }}>
                                                   {emi.approvalTitle || "Instant Approval"}
                                              </h4>
-                                             <p className="font-urbanist text-xs sm:text-sm font-semibold mt-0.5 leading-normal" style={{ color: "rgba(24, 24, 27, 0.8)" }}>
+                                             <p className="font-Barlow text-xs sm:text-sm font-semibold mt-0.5 leading-normal" style={{ color: "rgba(24, 24, 27, 0.8)" }}>
                                                   {emi.approvalSubtitle || "Zero Preclosure Fees • 100% Digital"}
                                              </p>
                                         </div>
@@ -172,7 +172,7 @@ export default function ChooseYourLearning({ data }) {
                                    <ul className="space-y-3 pt-1 flex-1 flex flex-col justify-center">
                                         {emiPoints.map((point, idx) => (
                                              <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm font-bold" style={{ color: "#18181b" }}>
-                                                  <span className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 font-bold" style={{ backgroundColor: "#FFD400", color: "#18181b" }}>
+                                                  <span className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 font-bold" style={{ backgroundColor: "#F7D10A", color: "#18181b" }}>
                                                        <Check className="w-3.5 h-3.5 stroke-3" />
                                                   </span>
                                                   <span className="leading-relaxed flex-1" style={{ color: "#18181b" }}>{point}</span>
@@ -183,7 +183,7 @@ export default function ChooseYourLearning({ data }) {
                                    {/* CTA Action Button */}
                                    <button
                                         onClick={handleLeadModalOpen}
-                                        className="w-full py-3.5 px-4 bg-zinc-900 hover:bg-zinc-800 text-white font-urbanist font-extrabold text-xs sm:text-sm rounded-2xl transition-all duration-300 shadow-sm flex items-center justify-center gap-2 group-hover:bg-official group-hover:text-zinc-950 cursor-pointer mt-2"
+                                        className="w-full py-3.5 px-4 bg-zinc-900 hover:bg-zinc-800 text-white font-Barlow font-bold text-xs sm:text-sm rounded-2xl transition-all duration-300 shadow-sm flex items-center justify-center gap-2 group-hover:bg-official group-hover:text-zinc-950 cursor-pointer mt-2"
                                    >
                                         <span>Apply For EMI</span>
                                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -199,10 +199,10 @@ export default function ChooseYourLearning({ data }) {
                                         <GraduationCap className="w-4.5 md:w-5.5 h-4.5 md:h-5.5 text-zinc-900" />
                                    </div>
                                    <div>
-                                        <h3 className="font-urbanist font-black text-xl sm:text-2xl tracking-wide uppercase leading-tight text-zinc-900">
+                                        <h3 className="font-Barlow font-black text-xl sm:text-2xl tracking-wide uppercase leading-tight text-zinc-900">
                                              {scholarship.title}
                                         </h3>
-                                        <p className="font-urbanist text-xs sm:text-sm font-bold text-zinc-800/90 mt-0.5">
+                                        <p className="font-Barlow text-xs sm:text-sm font-bold text-zinc-800/90 mt-0.5">
                                              {scholarship.subtitle}
                                         </p>
                                    </div>
@@ -212,30 +212,30 @@ export default function ChooseYourLearning({ data }) {
                               <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4 text-left" style={{ backgroundColor: "#ffffff" }}>
                                    
                                    {/* Top Hero Highlight Box */}
-                                   <div className="rounded-2xl p-4 flex items-center gap-3.5 h-30 transition-colors" style={{ backgroundColor: "#FFFCEE", border: "1px solid #FFD400" }}>
-                                        <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 font-black shadow-xs" style={{ backgroundColor: "#FFD400", color: "#18181b" }}>
+                                   <div className="rounded-2xl p-4 flex items-center gap-3.5 h-30 transition-colors" style={{ backgroundColor: "#FFFCEE", border: "1px solid #F7D10A" }}>
+                                        <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 font-black shadow-xs" style={{ backgroundColor: "#F7D10A", color: "#18181b" }}>
                                              <GraduationCap className="w-4.5 md:w-5.5 h-4.5 md:h-5.5 stroke-2.5" style={{ color: "#18181b" }} />
                                         </div>
                                         <div className="text-left flex-1">
-                                             <h4 className="font-urbanist font-black text-base sm:text-lg leading-tight" style={{ color: "#18181b" }}>
+                                             <h4 className="font-Barlow font-black text-base sm:text-lg leading-tight" style={{ color: "#18181b" }}>
                                                   {scholarship.discountLabel || "GET UP TO"} {scholarship.discountAmount || "30%"} {scholarship.discountText || "OFF"}
                                              </h4>
-                                             <p className="font-urbanist text-xs sm:text-sm font-semibold mt-1 leading-normal" style={{ color: "rgba(24, 24, 27, 0.85)" }}>
+                                             <p className="font-Barlow text-xs sm:text-sm font-semibold mt-1 leading-normal" style={{ color: "rgba(24, 24, 27, 0.85)" }}>
                                                   {scholarship.discountSubtext || "Available on course fees for eligible candidates"}
                                              </p>
                                         </div>
                                    </div>
 
                                    {/* Secondary Feature Highlight Box */}
-                                   <div className="rounded-2xl p-3.5 flex items-center gap-3 h-30 transition-colors" style={{ backgroundColor: "#FFFCEE", border: "1px solid #FFD400" }}>
-                                        <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-xs" style={{ backgroundColor: "#FFD400", color: "#18181b" }}>
+                                   <div className="rounded-2xl p-3.5 flex items-center gap-3 h-30 transition-colors" style={{ backgroundColor: "#FFFCEE", border: "1px solid #F7D10A" }}>
+                                        <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-xs" style={{ backgroundColor: "#F7D10A", color: "#18181b" }}>
                                              <Award className="w-4.5 h-4.5 stroke-2.5" style={{ color: "#18181b" }} />
                                         </div>
                                         <div className="flex-1">
-                                             <h4 className="font-urbanist font-extrabold text-base sm:text-lg leading-tight" style={{ color: "#18181b" }}>
+                                             <h4 className="font-Barlow font-extrabold text-base sm:text-lg leading-tight" style={{ color: "#18181b" }}>
                                                   {scholarship.meritTitle || "Merit Scholarship"}
                                              </h4>
-                                             <p className="font-urbanist text-xs sm:text-sm font-semibold mt-0.5 leading-normal" style={{ color: "rgba(24, 24, 27, 0.8)" }}>
+                                             <p className="font-Barlow text-xs sm:text-sm font-semibold mt-0.5 leading-normal" style={{ color: "rgba(24, 24, 27, 0.8)" }}>
                                                   {scholarship.meritSubtitle || "For Eligible Candidates & Early Applicants"}
                                              </p>
                                         </div>
@@ -245,7 +245,7 @@ export default function ChooseYourLearning({ data }) {
                                    <ul className="space-y-3 pt-1 flex-1 flex flex-col justify-center">
                                         {scholarshipPoints.map((point, idx) => (
                                              <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm font-bold" style={{ color: "#18181b" }}>
-                                                  <span className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 font-bold" style={{ backgroundColor: "#FFD400", color: "#18181b" }}>
+                                                  <span className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 font-bold" style={{ backgroundColor: "#F7D10A", color: "#18181b" }}>
                                                        <Check className="w-3.5 h-3.5 stroke-3" />
                                                   </span>
                                                   <span className="leading-relaxed flex-1" style={{ color: "#18181b" }}>{point}</span>
@@ -256,7 +256,7 @@ export default function ChooseYourLearning({ data }) {
                                    {/* CTA Action Button */}
                                    <button
                                         onClick={handleLeadModalOpen}
-                                        className="w-full py-3.5 px-4 bg-zinc-900 hover:bg-zinc-800 text-white font-urbanist font-extrabold text-xs sm:text-sm rounded-2xl transition-all duration-300 shadow-sm flex items-center justify-center gap-2 group-hover:bg-official group-hover:text-zinc-950 cursor-pointer mt-2"
+                                        className="w-full py-3.5 px-4 bg-zinc-900 hover:bg-zinc-800 text-white font-Barlow font-bold text-xs sm:text-sm rounded-2xl transition-all duration-300 shadow-sm flex items-center justify-center gap-2 group-hover:bg-official group-hover:text-zinc-950 cursor-pointer mt-2"
                                    >
                                         <span>Check Eligibility</span>
                                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -272,10 +272,10 @@ export default function ChooseYourLearning({ data }) {
                                         <Calendar className="v text-zinc-900" />
                                    </div>
                                    <div>
-                                        <h3 className="font-urbanist font-black text-xl sm:text-2xl tracking-wide uppercase leading-tight text-zinc-900">
+                                        <h3 className="font-Barlow font-black text-xl sm:text-2xl tracking-wide uppercase leading-tight text-zinc-900">
                                              {batches.title}
                                         </h3>
-                                        <p className="font-urbanist text-xs sm:text-sm font-bold text-zinc-800/90 mt-0.5">
+                                        <p className="font-Barlow text-xs sm:text-sm font-bold text-zinc-800/90 mt-0.5">
                                              {batches.subtitle}
                                         </p>
                                    </div>
@@ -285,30 +285,30 @@ export default function ChooseYourLearning({ data }) {
                               <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4 text-left" style={{ backgroundColor: "#ffffff" }}>
                                    
                                    {/* Top Hero Highlight Box */}
-                                   <div className="rounded-2xl p-4 flex items-center gap-3.5 h-30 transition-colors" style={{ backgroundColor: "#FFFCEE", border: "1px solid #FFD400" }}>
-                                        <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 font-black shadow-xs" style={{ backgroundColor: "#FFD400", color: "#18181b" }}>
+                                   <div className="rounded-2xl p-4 flex items-center gap-3.5 h-30 transition-colors" style={{ backgroundColor: "#FFFCEE", border: "1px solid #F7D10A" }}>
+                                        <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 font-black shadow-xs" style={{ backgroundColor: "#F7D10A", color: "#18181b" }}>
                                              <Calendar className="w-4.5 md:w-5.5 h-4.5 md:h-5.5 stroke-2.5" style={{ color: "#18181b" }} />
                                         </div>
                                         <div className="text-left flex-1">
-                                             <h4 className="font-urbanist font-black text-base sm:text-lg leading-tight" style={{ color: "#18181b" }}>
+                                             <h4 className="font-Barlow font-black text-base sm:text-lg leading-tight" style={{ color: "#18181b" }}>
                                                   {batches.bannerTitle || "NEW BATCHES OPEN"}
                                              </h4>
-                                             <p className="font-urbanist text-xs sm:text-sm font-semibold mt-1 leading-normal" style={{ color: "rgba(24, 24, 27, 0.85)" }}>
+                                             <p className="font-Barlow text-xs sm:text-sm font-semibold mt-1 leading-normal" style={{ color: "rgba(24, 24, 27, 0.85)" }}>
                                                   {batches.bannerSubtitle || "Upcoming weekday, weekend & fast-track slots"}
                                              </p>
                                         </div>
                                    </div>
 
                                    {/* Secondary Feature Highlight Box */}
-                                   <div className="rounded-2xl p-3.5 flex items-center gap-3 h-30 transition-colors" style={{ backgroundColor: "#FFFCEE", border: "1px solid #FFD400" }}>
-                                        <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-xs" style={{ backgroundColor: "#FFD400", color: "#18181b" }}>
+                                   <div className="rounded-2xl p-3.5 flex items-center gap-3 h-30 transition-colors" style={{ backgroundColor: "#FFFCEE", border: "1px solid #F7D10A" }}>
+                                        <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-xs" style={{ backgroundColor: "#F7D10A", color: "#18181b" }}>
                                              <Award className="w-4.5 h-4.5 stroke-2.5" style={{ color: "#18181b" }} />
                                         </div>
                                         <div className="flex-1">
-                                             <h4 className="font-urbanist font-extrabold text-base sm:text-lg leading-tight" style={{ color: "#18181b" }}>
+                                             <h4 className="font-Barlow font-extrabold text-base sm:text-lg leading-tight" style={{ color: "#18181b" }}>
                                                   {batches.featureTitle || "Live & Interactive Sessions"}
                                              </h4>
-                                             <p className="font-urbanist text-xs sm:text-sm font-semibold mt-0.5 leading-normal" style={{ color: "rgba(24, 24, 27, 0.8)" }}>
+                                             <p className="font-Barlow text-xs sm:text-sm font-semibold mt-0.5 leading-normal" style={{ color: "rgba(24, 24, 27, 0.8)" }}>
                                                   {batches.featureSubtitle || "Small Batch Sizes • 1-on-1 Mentor Support"}
                                              </p>
                                         </div>
@@ -320,30 +320,30 @@ export default function ChooseYourLearning({ data }) {
                                              <div
                                                   key={idx}
                                                   className="rounded-2xl p-3 flex items-center justify-between gap-3 transition-colors"
-                                                  style={{ backgroundColor: "#FFFCEE", border: "1px solid #FFD400" }}
+                                                  style={{ backgroundColor: "#FFFCEE", border: "1px solid #F7D10A" }}
                                              >
                                                   {/* Date Pill */}
-                                                  <div className="rounded-xl px-2.5 py-1 text-center shrink-0 min-w-12" style={{ backgroundColor: "#FFD400", color: "#18181b" }}>
-                                                       <span className="block font-urbanist font-black text-xs sm:text-sm leading-none" style={{ color: "#18181b" }}>
+                                                  <div className="rounded-xl px-2.5 py-1 text-center shrink-0 min-w-12" style={{ backgroundColor: "#F7D10A", color: "#18181b" }}>
+                                                       <span className="block font-Barlow font-black text-xs sm:text-sm leading-none" style={{ color: "#18181b" }}>
                                                             {batch.dayDate || `0${idx + 1}`}
                                                        </span>
-                                                       <span className="block font-urbanist font-bold text-[6px] md:text-[8px] uppercase tracking-wider mt-0.5 leading-none" style={{ color: "#18181b" }}>
+                                                       <span className="block font-Barlow font-bold text-[6px] md:text-[8px] uppercase tracking-wider mt-0.5 leading-none" style={{ color: "#18181b" }}>
                                                             {batch.month || "JUN"}
                                                        </span>
                                                   </div>
 
                                                   {/* Batch Info */}
                                                   <div className="flex-1 min-w-0">
-                                                       <h4 className="font-urbanist font-extrabold text-xs sm:text-sm leading-tight" style={{ color: "#18181b" }}>
+                                                       <h4 className="font-Barlow font-extrabold text-xs sm:text-sm leading-tight" style={{ color: "#18181b" }}>
                                                             {batch.title}
                                                        </h4>
-                                                       <p className="font-urbanist text-xs sm:text-sm font-semibold mt-0.5 leading-normal" style={{ color: "rgba(24, 24, 27, 0.75)" }}>
+                                                       <p className="font-Barlow text-xs sm:text-sm font-semibold mt-0.5 leading-normal" style={{ color: "rgba(24, 24, 27, 0.75)" }}>
                                                             {batch.time}
                                                        </p>
                                                   </div>
 
                                                   {/* Status Badge Pill */}
-                                                  <span className="text-[9px] sm:text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider shrink-0" style={{ backgroundColor: "#FFD400", color: "#18181b" }}>
+                                                  <span className="text-[9px] sm:text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider shrink-0" style={{ backgroundColor: "#F7D10A", color: "#18181b" }}>
                                                        {batch.status || "Upcoming"}
                                                   </span>
                                              </div>
@@ -353,7 +353,7 @@ export default function ChooseYourLearning({ data }) {
                                    {/* CTA Action Button */}
                                    <button
                                         onClick={handleLeadModalOpen}
-                                        className="w-full py-3.5 px-4 bg-zinc-900 hover:bg-zinc-800 text-white font-urbanist font-extrabold text-xs sm:text-sm rounded-2xl transition-all duration-300 shadow-sm flex items-center justify-center gap-2 group-hover:bg-official group-hover:text-zinc-950 cursor-pointer mt-2"
+                                        className="w-full py-3.5 px-4 bg-zinc-900 hover:bg-zinc-800 text-white font-Barlow font-bold text-xs sm:text-sm rounded-2xl transition-all duration-300 shadow-sm flex items-center justify-center gap-2 group-hover:bg-official group-hover:text-zinc-950 cursor-pointer mt-2"
                                    >
                                         <span>Reserve Your Seat</span>
                                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

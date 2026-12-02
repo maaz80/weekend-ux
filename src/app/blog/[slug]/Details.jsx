@@ -119,7 +119,7 @@ export default function Details({ data }) {
        };
 
        return (
-            <section className="bg-[#F8F6EE] pt-10 pb-20 lg:pt-16 lg:pb-24">
+            <section id="blog-details-content" className="bg-[#F8F6EE] pt-10 pb-20 lg:pt-16 lg:pb-24">
                  <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-4">
 
                       <div className="grid grid-cols-1 lg:grid-cols-[350px_1fr] gap-8 lg:gap-10 px-1.5">
@@ -190,7 +190,7 @@ export default function Details({ data }) {
                                 {/* TOC */}
                                 {headingsList.length > 0 && (
                                      <div className="mt-10">
-                                          <h2 className="font-urbanist font-bold text-[22px] text-neutral uppercase">
+                                          <h2 className="font-Barlow font-bold text-[22px] text-neutral uppercase">
                                                Table Of Content
                                           </h2>
 
@@ -230,7 +230,7 @@ export default function Details({ data }) {
                                      <div className="absolute inset-0 p-4 flex flex-col justify-between">
 
                                           <div>
-                                               <h2 className="font-playfair text-white text-[34px] leading-[1.1]">
+                                               <h2 className="font-Oswald text-white text-[34px] leading-[1.1]">
                                                     Design is more than just being creative!
                                                </h2>
 
@@ -252,20 +252,22 @@ export default function Details({ data }) {
 
                            <div>
 
-                                {/* HERO COVER IMAGE */}
-                                <div className="overflow-hidden rounded-2xl bg-zinc-100">
-                                     <OptimizedImage
-                                          src={coverImage}
-                                          alt={data?.alt || data?.title || "Blog Cover"}
-                                          className="w-full h-60 md:h-112.5 lg:h-127.5 object-fill"
-                                          sizes="100vw"
-                                          priority={true}
-                                     />
-                                </div>
+                                {/* BLOG COVER IMAGE */}
+                                {data?.image && data.image.trim() && data.image !== data?.heroImage && data.image !== "/images/hero-bg.webp" && (
+                                     <div className="overflow-hidden rounded-2xl bg-zinc-100 mb-8">
+                                          <OptimizedImage
+                                               src={data.image}
+                                               alt={data?.alt || data?.title || "Blog Cover"}
+                                               className="w-full h-60 md:h-112.5 lg:h-127.5 object-fill"
+                                               sizes="100vw"
+                                               priority={false}
+                                          />
+                                     </div>
+                                )}
 
                                  {/* AUTHOR WRITTEN BY CARD */}
                                  <div className="mt-8">
-                                     <AuthorWrittenBy author={data?.author} date={data?.date} read={data?.read} />
+                                     <AuthorWrittenBy author={data?.author} reviewer={data?.reviewer} date={data?.date} read={data?.read} />
                                  </div>
 
                                 {/* BLOG CONTENT RENDERER */}
@@ -278,7 +280,7 @@ export default function Details({ data }) {
 
                                  {/* ABOUT THE AUTHOR CARD */}
                                  <div className="mt-10 mb-4">
-                                     <AuthorAbout author={data?.author} />
+                                     <AuthorAbout author={data?.author} reviewer={data?.reviewer} />
                                  </div>
 
                                 <FAQ

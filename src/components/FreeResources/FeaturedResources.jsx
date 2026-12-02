@@ -30,7 +30,7 @@ export default function FeaturedResources({ data, courses = [] }) {
       <div className="relative mx-auto max-w-305">
         <header className="mx-auto mb-8 flex max-w-305 flex-col items-start text-left sm:mb-10">
           {/* <p className="eyebrow-tagline mb-2">{content.eyebrow}</p> */}
-          <h2 className="font-playfair h2-section-title">
+          <h2 className="font-Oswald h2-section-title">
             {content.headingStart} <span className="italic text-[#f36600]">{content.headingHighlight}</span>
           </h2>
           <p className="para mt-2 text-neutral-600">
@@ -57,10 +57,10 @@ export default function FeaturedResources({ data, courses = [] }) {
                 />
                 <div className="flex min-w-0 flex-1 items-center justify-between gap-2 px-3 py-0 sm:px-4 sm:py-3">
                   <div className="min-w-0">
-                    <h3 className="font-urbanist text-[20px] font-bold leading-6 text-[#252525] md:text-[28px] md:leading-8 lg:text-[26px]">
+                    <h3 className="font-Barlow text-[20px] font-bold leading-6 text-[#252525] md:text-[28px] md:leading-8 lg:text-[26px]">
                       {course.title}
                     </h3>
-                    <p className="mt-2 font-urbanist para text-zinc-800">
+                    <p className="mt-2 font-Barlow para text-zinc-800">
                       Starts: {course.startdate || "Contact us for upcoming batches"}
                       <br />
                       Duration: {course.duration || "Flexible"}
@@ -87,7 +87,7 @@ export default function FeaturedResources({ data, courses = [] }) {
                   "url('/images/weekend-ux-training-options-card-bg.webp')",
               }}
             />
-            <h3 className="max-w-[240px] font-urbanist text-lg font-bold leading-snug text-white sm:text-2xl">
+            <h3 className="max-w-[240px] font-Barlow text-lg font-bold leading-snug text-white sm:text-2xl">
               {content.promoTitle}
             </h3>
             <p className="body-text mt-2 text-white/75">
@@ -95,7 +95,7 @@ export default function FeaturedResources({ data, courses = [] }) {
             </p>
             <Link
               href={content.promoButtonLink || "/contact-us"}
-              className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#ffd000] px-4 font-urbanist text-sm font-semibold text-[#191919] transition hover:bg-[#ffe05a]"
+              className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#ffd000] px-4 font-Barlow text-sm font-bold text-[#191919] transition hover:bg-[#ffe05a]"
             >
               {content.promoButtonText}
             </Link>

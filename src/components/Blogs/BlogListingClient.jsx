@@ -41,7 +41,7 @@ export default function BlogListingClient({ blogsList, featuredStart, featuredEn
           <>
                {/* Featured Blogs Section */}
                <div className="custom-width py-10 md:py-20 px-3 button-neutral">
-                    <h2 className="text-[28px] md:text-[36px] text-neutral font-medium font-playfair mb-6">
+                    <h2 className="text-[38px] leading-12 md:text-[56px] md:leading-16 text-neutral font-medium font-Oswald mb-6">
                          <span className="text-[#f36600] italic">{featuredStart}</span> {featuredEnd}
                     </h2>
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
@@ -59,7 +59,7 @@ export default function BlogListingClient({ blogsList, featuredStart, featuredEn
                          <div className="mt-12 flex justify-center">
                               <button
                                    onClick={() => setVisibleCount((count) => count + 9)}
-                                   className="rounded-xl bg-official px-7 py-3 text-sm font-semibold text-neutral transition-colors hover:bg-official/80"
+                                   className="rounded-xl bg-official px-7 py-3 text-sm font-bold text-neutral transition-colors hover:bg-official/80"
                               >
                                    Load More
                               </button>

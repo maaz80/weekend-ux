@@ -49,7 +49,7 @@ export default function PopularTutorials({ data }) {
       />
 
       <div className="mx-auto max-w-305">
-        <h2 className="mb-5 font-playfair h2-section-title sm:mb-7">
+        <h2 className="mb-5 font-Oswald h2-section-title sm:mb-7">
           <span className="italic text-white">{content.headingStart}</span> {content.headingHighlight}
         </h2>
 
@@ -70,7 +70,7 @@ export default function PopularTutorials({ data }) {
                   unoptimized
                 />
               </div>
-              <h3 className="h3-card-title mt-2">
+              <h3 className="mt-2 line-clamp-2 font-Barlow text-[22px] font-semibold leading-[1.35] text-[#17120a] md:text-[26px] lg:text-[30px]">
                 {tutorial.title}
               </h3>
             </Link>

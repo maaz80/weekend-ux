@@ -8,6 +8,7 @@ import { getApiUrl } from "@/utils/api";
 const faqCache = {};
 const FAQ = ({
      paddings,
+     bottomPadding = "pb-35 md:pb-70",
      faqData: initialFaqData,
      bgImage = "/images/weekend-ux-faq-bg.webp",
      bgColor = "bg-white",
@@ -16,7 +17,7 @@ const FAQ = ({
      titleHighlightColor = "text-[#f36600]",
      descriptionColor = "text-neutral/80",
      questionClosedColor = "text-neutral",
-     questionOpenColor = "text-[#f36600] font-bold",
+     questionOpenColor = "text-neutral",
      answerColor = "text-neutral",
      dividerColor = "border-gray-300"
 }) => {
@@ -108,7 +109,7 @@ const FAQ = ({
           : "";
 
      return (
-          <section className={`button-neutral relative z-999 ${paddings} pt-10 md:pt-15 pb-35 md:pb-70 ${bgColor} px-5 md:px-2.5`}>
+          <section className={`button-neutral relative z-999 ${paddings} pt-10 md:pt-15 ${bottomPadding} ${bgColor} px-5 md:px-2.5`}>
                {/* Background */}
                {bgImage && (
                     <div
@@ -121,12 +122,12 @@ const FAQ = ({
                <div className="custom-width mx-auto relative z-50">
 
                     {/* Heading */}
-                    <div className="mx-auto max-w-212.5 text-left md:text-center mb-10 md:mb-20">
-                         {/* <span className={`font-urbanist subheading`}>
+                    <div className="mx-auto max-w-340.5 text-left mb-10 md:mb-10">
+                         {/* <span className={`font-Barlow subheading`}>
                               {title}
                          </span> */}
 
-                         <h2 className={`mt-4 font-playfair h2-section-title ${titleColor}`}>
+                         <h2 className={`mt-4 font-Oswald h2-section-title ${titleColor}`}>
                               {startheading}{" "}
                               {midheading && (
                                    <span className={`italic ${titleHighlightColor}`}>
@@ -137,7 +138,7 @@ const FAQ = ({
                          </h2>
 
                          {description && (
-                              <p className="mx-auto mt-5 max-w-200 font-urbanist para">
+                              <p className="mx-auto mt-5 max-w-200 font-Barlow para">
                                    {description}
                               </p>
                          )}
@@ -164,7 +165,9 @@ const FAQ = ({
                                         >
 
                                              <span
-                                                  className={`text-[18px] md:text-[24px] cursor-pointer transition ${isOpen ? questionOpenColor : questionClosedColor
+                                                  className={`cursor-pointer transition-all duration-300 ${isOpen
+                                                       ? `text-[20px] md:text-[24px] font-semibold ${questionOpenColor}`
+                                                       : `text-[19px] md:text-[23px] font-medium ${questionClosedColor}`
                                                        }`}
                                              >
                                                   {faq.question || faq.ques}
@@ -178,6 +181,8 @@ const FAQ = ({
                                                   />
 
                                                   <HiMinus
+                                                       stroke="currentColor"
+                                                       strokeWidth={0.8}
                                                        className={`absolute cursor-pointer inset-0 transition-all duration-300 ${isOpen ? "opacity-100 rotate-0" : "opacity-0 -rotate-180"
                                                             } ${questionOpenColor}`}
                                                   />
@@ -197,7 +202,7 @@ const FAQ = ({
 
                                              <div className="overflow-hidden">
 
-                                                  <p className={`para`}>
+                                                  <p style={{fontSize: "18px"}} className={`para`}>
                                                        {faq.answer || faq.ans}
                                                   </p>
 

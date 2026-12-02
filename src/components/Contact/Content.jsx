@@ -65,7 +65,7 @@ const Content = ({
           : Map.src || Map;
 
      return (
-          <section className={`py-10 md:py-16 font-urbanist ${bgColor} px-2 button-neutral`}>
+          <section className={`py-10 md:py-16 font-Barlow ${bgColor} px-2 button-neutral`}>
                <div className="custom-width px-4 md:px-6 lg:px-8">
 
                     {/* ================= TOP SECTION ================= */}
@@ -142,7 +142,7 @@ const Content = ({
 
                          <div className={`mt-5 mb-5 md:mt-0 p-5 md:p-10 rounded-2xl ${formBgColor} ${formShadow}`}>
 
-                              <h2 className={`font-playfair text-[26px] font-semibold text-neutral leading-[1.2] md:leading-9 text-start md:text-center mb-8 ${formHeadingColor}`}>
+                              <h2 className={`font-Oswald text-[26px] font-semibold text-neutral leading-[1.2] md:leading-9 text-start md:text-center mb-8 ${formHeadingColor}`}>
                                    Enquire Here!
                               </h2>
 
@@ -169,7 +169,7 @@ const Content = ({
 
                                    <div className="bg-official rounded-xl px-8 py-6 text-center shadow-xl">
 
-                                        <h3 className="font-urbanist font-bold text-[24px] text-neutral">
+                                        <h3 className="font-Barlow font-bold text-[24px] text-neutral">
                                              Our Classroom
                                         </h3>
 

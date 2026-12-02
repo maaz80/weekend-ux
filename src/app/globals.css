@@ -9,11 +9,10 @@
   --neutral: #1C1C1C;
   --orange: #f36600;
   --foreground: var(--neutral);
-  --yellow-primary: #FFD400;
+  --yellow-primary: #F7D10A;
 
-  --font-urbanist: var(--font-urbanist), 'Urbanist', sans-serif;
-  --font-playfair: var(--font-playfair), 'Playfair Display', serif;
-  --font-inter: var(--font-inter), 'Inter', sans-serif;
+  --font-barlow: 'Barlow', sans-serif;
+  --font-oswald: 'Oswald', sans-serif;
   /* --font-orange:#FFB500; */
 
   /* Foregrounds */
@@ -95,7 +94,7 @@
 }
 
 @theme {
-  --color-official: #FFD400;
+  --color-official: #F7D10A;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-yellow: var(--yellow-primary);
@@ -143,11 +142,10 @@
   --color-black: var(--neutral);
 
   /* Register your imported fonts */
-  --font-urbanist: var(--font-urbanist);
-  --font-playfair: var(--font-playfair);
-  --font-inter: var(--font-inter);
+  --font-barlow: 'Barlow', sans-serif;
+  --font-oswald: 'Oswald', sans-serif;
   /* Set the default sans-serif font utility (font-sans) */
-  --font-sans: var(--font-urbanist);
+  --font-sans: 'Barlow', sans-serif;
 
   /* Typography Scale Overrides */
   --text-xs: 0.75rem;
@@ -189,9 +187,73 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-urbanist), sans-serif;
+  font-family: 'Barlow', sans-serif;
   line-height: 1.45;
 }
+
+button,
+button *,
+[role="button"],
+[role="button"] *,
+a[class*="bg-"][class*="px-"][class*="rounded"],
+a[class*="bg-"][class*="px-"][class*="rounded"] * {
+  text-transform: uppercase !important;
+}
+
+@layer base {
+  button,
+  [role="button"],
+  a[class*="bg-"][class*="px-"][class*="rounded"] {
+    font-weight: 600;
+  }
+}
+
+:is(button, a, [role="button"]):not(:disabled):not([aria-disabled="true"])[class~="bg-official"]:hover {
+  background-color: #FFE033 !important;
+  opacity: 1 !important;
+}
+
+.font-Oswald,
+.font-Oswald *,
+.font-oswald,
+.font-oswald *,
+.font-playfair,
+.font-playfair * {
+  font-family: 'Oswald', sans-serif !important;
+}
+
+.font-Barlow,
+.font-barlow,
+.font-urbanist,
+.font-inter,
+[style*="Urbanist"],
+[style*="Inter"] {
+  font-family: 'Barlow', sans-serif !important;
+}
+
+.font-mono {
+  font-family: 'Barlow', sans-serif !important;
+}
+
+[style*="Playfair Display"],
+[style*="font-playfair"] {
+  font-family: 'Oswald', sans-serif !important;
+}
+
+:is(h1, h2, h3, h4, h5, h6),
+:is(h1, h2, h3, h4, h5, h6) * {
+  font-style: normal !important;
+}
+
+:is(h1, h2, h3, h4, h5, h6) :is(
+  [class*="text-[#f36600]"], [class*="text-[#f3a800]"],
+  [class*="text-orange"], [style*="#f36600"], [style*="#f3a800"],
+  [style*="243, 102, 0"], [style*="243, 168, 0"]
+) {
+  color: var(--color-official) !important;
+}
+
+
 
 .para {
   font-size: 17px;
@@ -204,7 +266,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.25em;
   color: #f36600;
-  font-family: (var(--font-inter), 'Inter', sans-serif);
+  font-family: 'Barlow', sans-serif;
   text-transform: uppercase;
   margin-bottom: 7px;
 }
@@ -214,7 +276,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.25em;
   color: #ffffff;
-  font-family: (var(--font-inter), 'Inter', sans-serif);
+  font-family: 'Barlow', sans-serif;
   text-transform: uppercase;
   margin-bottom: 7px;
 }
@@ -224,7 +286,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.25em;
   color: #000;
-  font-family: (var(--font-inter), 'Inter', sans-serif);
+  font-family: 'Barlow', sans-serif;
   text-transform: uppercase;
   margin-bottom: 7px;
 }
@@ -260,7 +322,7 @@ body {
     line-height: 60px;
   }
 
-  .para {
+.para {
     font-size: 16px;
     line-height: 1.7;
   }
@@ -268,7 +330,7 @@ body {
 
 @media (min-width: 1280px) {
   .custom-width {
-    max-width: 1280px;
+    max-width: 1320px;
     /* PC */
     padding-left: 46px;
     padding-right: 46px;
@@ -351,7 +413,7 @@ body {
 
 /* Centralized Global Typography & Section Utilities */
 .eyebrow-tagline {
-  font-family: var(--font-urbanist), sans-serif;
+  font-family: 'Barlow', sans-serif;
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
@@ -368,7 +430,7 @@ body {
 }
 
 .h1-hero-title {
-  font-family: var(--font-playfair), serif;
+  font-family: 'Oswald', sans-serif;
   font-size: 22px;
   line-height: 1.104;
   color: #ffffff;
@@ -391,11 +453,11 @@ body {
 }
 
 .h2-section-title-lg {
-  font-family: var(--font-playfair), serif;
+  font-family: 'Oswald', sans-serif;
   font-size: 38px;
   line-height: 1.104;
   color: var(--neutral);
-  text-align: center;
+  text-align: start;
 }
 
 @media (min-width: 768px) {
@@ -412,7 +474,7 @@ body {
 
 
 .h3-card-title {
-  font-family: var(--font-urbanist), sans-serif;
+  font-family: 'Barlow', sans-serif;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.104;
@@ -426,7 +488,7 @@ body {
 }
 
 .body-lead {
-  font-family: var(--font-urbanist), sans-serif;
+  font-family: 'Barlow', sans-serif;
   font-size: 15px;
   line-height: 1.45;
   color: rgba(28, 28, 28, 0.8);
@@ -440,7 +502,7 @@ body {
 }
 
 .body-text {
-  font-family: var(--font-urbanist), sans-serif;
+  font-family: 'Barlow', sans-serif;
   font-size: 14px;
   line-height: 1.45;
   color: #71717a;
@@ -504,117 +566,151 @@ body {
   /* text-neutral-700 */
 }
 
-.blog-content .tableWrapper,
-.course-content .tableWrapper,
-.location-content .tableWrapper {
+:is(.blog-content, .course-content, .location-content) .tableWrapper {
   max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
   margin: 1.75rem 0;
-  border: 1px solid #e8e4d7;
+  padding: 6px;
+  border: 1px solid #e5e5e5;
   border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 12px 30px rgb(28 28 28 / 7%);
-  scrollbar-color: #c9a600 #f5f2e8;
+  background: #ffffff;
+  box-shadow: 0 8px 24px -10px rgb(28 28 28 / 6%), 0 1px 3px rgb(28 28 28 / 3%);
+  scrollbar-color: #c4c4c4 #f5f5f5;
   scrollbar-width: thin;
 }
 
-.blog-content table,
-.course-content table,
-.location-content table {
+:is(.blog-content, .course-content, .location-content) table {
   width: 100%;
   min-width: 540px;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.94em;
+  font-size: 0.9375rem;
   line-height: 1.55;
+  background: #ffffff;
 }
 
-.blog-content th,
-.blog-content td,
-.course-content th,
-.course-content td,
-.location-content th,
-.location-content td {
-  border-right: 1px solid #ece9df;
-  border-bottom: 1px solid #ece9df;
-  padding: 0.9rem 1rem;
+:is(.blog-content, .course-content, .location-content) > table {
+  margin: 1.75rem 0;
+  padding: 6px;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px -10px rgb(28 28 28 / 6%), 0 1px 3px rgb(28 28 28 / 3%);
+}
+
+:is(.blog-content, .course-content, .location-content) :is(th, td) {
+  border-right: 0;
   text-align: left;
+  vertical-align: middle;
+}
+
+:is(.blog-content, .course-content, .location-content) th {
+  position: relative;
+  border-bottom: 0;
+  background: #f5f5f5;
+  color: #1c1c1c !important;
+  padding: 0.85rem 1.15rem 0.85rem 1.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+:is(.blog-content, .course-content, .location-content) th::before {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 14px;
+  border-radius: 999px;
+  background: #242424;
+}
+
+:is(.blog-content, .course-content, .location-content) th * {
+  color: #1c1c1c !important;
+}
+
+:is(.blog-content, .course-content, .location-content) th:first-child {
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+:is(.blog-content, .course-content, .location-content) th:last-child {
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+:is(.blog-content, .course-content, .location-content) td {
+  border-bottom: 1px solid #eeeeee;
+  padding: 0.95rem 1.15rem 0.95rem 1.75rem;
+  color: #2c2c2c;
+  font-weight: 400;
   vertical-align: top;
 }
 
-.blog-content th,
-.course-content th,
-.location-content th {
-  border-bottom: 2px solid #e6bf00;
-  background: #242424;
-  color: #ffffff !important;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-
-.blog-content th *,
-.course-content th *,
-.location-content th * {
-  color: #ffffff !important;
-}
-
-.blog-content tr > :last-child,
-.course-content tr > :last-child,
-.location-content tr > :last-child {
-  border-right: 0;
-}
-
-.blog-content tbody tr:last-child > *,
-.course-content tbody tr:last-child > *,
-.location-content tbody tr:last-child > * {
+:is(.blog-content, .course-content, .location-content) tbody tr:last-child > td {
   border-bottom: 0;
 }
 
-.blog-content tbody tr:nth-child(even),
-.course-content tbody tr:nth-child(even),
-.location-content tbody tr:nth-child(even) {
-  background: #fffdf5;
-}
-
-.blog-content tbody tr,
-.course-content tbody tr,
-.location-content tbody tr {
+:is(.blog-content, .course-content, .location-content) tbody tr {
   transition: background-color 160ms ease;
 }
 
-.blog-content tbody tr:hover,
-.course-content tbody tr:hover,
-.location-content tbody tr:hover {
-  /* background: #fff7d6; */
+:is(.blog-content, .course-content, .location-content) tbody tr:has(td):hover {
+  background: #f8f8f8;
 }
 
-.blog-content td p,
-.blog-content th p,
-.course-content td p,
-.course-content th p,
-.location-content td p,
-.location-content th p {
+:is(.blog-content, .course-content, .location-content) tbody tr:has(td):hover > td:first-child {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+:is(.blog-content, .course-content, .location-content) tbody tr:has(td):hover > td:last-child {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+:is(.blog-content, .course-content, .location-content) :is(td, th) p {
   margin: 0;
 }
 
-.blog-content .tableWrapper::-webkit-scrollbar,
-.course-content .tableWrapper::-webkit-scrollbar,
-.location-content .tableWrapper::-webkit-scrollbar {
-  height: 8px;
+:is(.blog-content, .course-content, .location-content) .tableWrapper::-webkit-scrollbar {
+  height: 6px;
 }
 
-.blog-content .tableWrapper::-webkit-scrollbar-track,
-.course-content .tableWrapper::-webkit-scrollbar-track,
-.location-content .tableWrapper::-webkit-scrollbar-track {
-  background: #f5f2e8;
+:is(.blog-content, .course-content, .location-content) .tableWrapper::-webkit-scrollbar-track {
+  background: #f5f5f5;
 }
 
-.blog-content .tableWrapper::-webkit-scrollbar-thumb,
-.course-content .tableWrapper::-webkit-scrollbar-thumb,
-.location-content .tableWrapper::-webkit-scrollbar-thumb {
-  border: 2px solid #f5f2e8;
+:is(.blog-content, .course-content, .location-content) .tableWrapper::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: #c9a600;
+  background: #c4c4c4;
+}
+
+@media screen and (max-width: 768px) {
+  :is(.blog-content, .course-content, .location-content) .tableWrapper,
+  :is(.blog-content, .course-content, .location-content) > table {
+    margin: 1.5rem 0;
+    padding: 5px;
+    border-radius: 12px;
+  }
+
+  :is(.blog-content, .course-content, .location-content) th {
+    padding: 0.75rem 0.95rem 0.75rem 1.5rem;
+    font-size: 0.72rem;
+  }
+
+  :is(.blog-content, .course-content, .location-content) th::before {
+    left: 0.75rem;
+    height: 12px;
+  }
+
+  :is(.blog-content, .course-content, .location-content) td {
+    padding: 0.8rem 0.95rem 0.8rem 1.5rem;
+    font-size: 0.875rem;
+  }
 }
 
 .blog-content a,

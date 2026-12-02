@@ -26,7 +26,9 @@ import {
      FaPinterest, 
      FaTiktok, 
      FaDribbble, 
-     FaBehance 
+     FaBehance,
+     FaStar,
+     FaStarHalfStroke 
 } from "react-icons/fa6";
 
 const SOCIAL_ICON_MAP = {
@@ -94,6 +96,12 @@ const DEFAULT_SETTINGS = {
      buttontitle: "Follow us!",
      buttonname: "Refer & Earn",
      copyright: "© 2026 - Weekend UX All Rights Reserved.",
+     trustBadge: {
+          enabled: true,
+          rating: "4.9",
+          reviewsText: "On Google with 300+ reviews",
+          description: "Recognized by UGC, NIRF ranking holder and approved by AICTE"
+     },
      socials: [
           { icon: "SiFacebook", path: "https://www.facebook.com/weekendux/" },
           { icon: "FaInstagram", path: "https://www.instagram.com/weekendux1/" },
@@ -117,7 +125,7 @@ const DEFAULT_SETTINGS = {
 const DEFAULT_LOCATIONS = [
      {
           _id: "loc-1",
-          title: "UI UX Design Course Locations",
+          title: "Explore UI UX Course by Location",
           slug: "ui-ux-design-course-locations",
           items: [
                { _id: "l-1", title: "UI UX Design Course in Bangalore", slug: "ui-ux-design-course-in-bangalore", hero: { title: "UI UX Design Course in Bangalore" } },
@@ -199,6 +207,7 @@ export default function Footer({
      ];
 
      const settings = initialGlobalData || footerGlobalData || DEFAULT_SETTINGS;
+     const trustBadge = settings?.trustBadge || DEFAULT_SETTINGS.trustBadge;
      const footerColumns = (initialColumnsData && initialColumnsData.length > 0)
           ? initialColumnsData
           : (footerColumnsData && footerColumnsData.length > 0)
@@ -213,17 +222,22 @@ export default function Footer({
           ? settings.card.buttonName.trim()
           : "Explore Programs";
      const locationContact = settings?.locationContact || {};
-     const hasLocationContact = Object.values(locationContact).some((value) => typeof value === "string" && value.trim());
+     const contactAddresses = (Array.isArray(locationContact.addresses)
+          ? locationContact.addresses
+          : [locationContact.address])
+          .filter((address) => typeof address === "string" && address.trim());
+     const hasLocationContact = contactAddresses.length > 0 || [locationContact.title, locationContact.phone, locationContact.email]
+          .some((value) => typeof value === "string" && value.trim());
 
      return (
-          <footer className={`w-full -mt-10 relative z-1000 pb-16 ${bgColor} ${textColor}`}>
+          <footer data-navbar-light="true" className={`w-full -mt-10 relative z-1000 pb-16 ${bgColor} ${textColor}`}>
                {!hideFooterCta && (
-               <div className="absolute -top-20 sm:-top-28 md:-top-36 lg:-top-44 left-0 right-0 mx-auto w-[92%] sm:w-[88%] md:w-[85%] lg:w-[80%] max-w-6xl h-[132px] sm:h-[168px] md:h-[216px] lg:h-[240px] xl:h-[264px] z-20 flex flex-col items-start justify-center px-6 sm:px-10 md:px-14 lg:px-20 rounded-2xl md:rounded-2xl overflow-hidden shadow-xl">
+               <div className="absolute -top-20 sm:-top-28 md:-top-36 lg:-top-44 left-0 right-0 mx-auto w-[92%] sm:w-[88%] md:w-[85%] lg:w-[80%] max-w-6xl h-33 sm:h-42 md:h-54 lg:h-60 xl:h-66 z-20 flex flex-col items-start justify-center px-6 sm:px-10 md:px-14 lg:px-20 rounded-2xl md:rounded-2xl overflow-hidden shadow-xl">
                     {/* Desktop Footer Decorative Background Image */}
                     <Image src={bannerBgImage} alt="weekend-ux-footer-decorative-bg" fill loading="lazy" sizes="(max-width: 1024px) 100vw, 1200px" className="hidden md:block object-fill rounded-2xl md:rounded-2xl" />
                     {/* Mobile Footer Decorative Background Image */}
                     <Image src="/images/weekend-ux-footer-decorative-bg-mobile.webp" alt="weekend-ux-footer-decorative-bg-mobile" fill loading="lazy" sizes="100vw" className="md:hidden object-cover rounded-2xl" />
-                    <div className={`font-playfair text-lg sm:text-2xl md:text-3xl lg:text-4xl xl:text-[46px] max-w-xs sm:max-w-md md:max-w-xl lg:max-w-2xl relative z-50 leading-snug md:leading-tight lg:leading-tight font-medium ${bannerTitleColor}`} >
+                    <div className={`font-Oswald text-lg sm:text-2xl md:text-4xl lg:text-7xl xl:text-[56px] max-w-xs sm:max-w-md md:max-w-xl lg:max-w-5xl relative z-50 leading-snug md:leading-tight lg:leading-tight font-medium ${bannerTitleColor}`} >
                          {cardTitle}
                     </div>
                     <Link href="/contact-us" prefetch={false}>
@@ -233,7 +247,7 @@ export default function Footer({
                     </Link>
                </div>
                )}
-               <div className="mx-auto max-w-330 px-6 md:px-9 2xl:px-10 pt-28 sm:pt-36 md:pt-48 lg:pt-56 pb-5">
+               <div className={`mx-auto max-w-330 px-6 md:px-9 2xl:px-10 ${hideFooterCta ? "pt-[2.8rem] sm:pt-[3.6rem] md:pt-[4.8rem] lg:pt-[5.6rem]" : "pt-28 sm:pt-36 md:pt-48 lg:pt-56"} pb-5`}>
 
                     {/* TOP GRID */}
                     <div className="
@@ -242,8 +256,8 @@ export default function Footer({
           md:grid-cols-3
           2xl:grid-cols-5
         ">
-                          {/* Brand Logo & Social Icons */}
-                          <div className="order-1 md:order-3 2xl:order-1 flex flex-col items-start md:items-center gap-5">
+                          {/* Brand Logo, Social Icons & Trust Badge */}
+                          <div className="order-1 md:order-3 2xl:order-1 flex flex-col items-start gap-5">
                                <Link href="/" prefetch={false} className="inline-block">
                                     {hasLogoImage ? (
                                          <OptimizedImage
@@ -266,7 +280,7 @@ export default function Footer({
                                     )}
                                </Link>
 
-                               <div className="flex gap-3 items-center">
+                               {/* <div className="flex gap-3 items-center">
                                     {settings && settings.socials && settings.socials.length > 0 ? (
                                          settings.socials
                                               .filter(social => social.path && social.path.trim() && social.path !== "#")
@@ -306,7 +320,80 @@ export default function Footer({
                                               </a>
                                          ))
                                     )}
-                               </div>
+                               </div> */}
+
+                               {/* Trust Badge: Google Reviews & Accreditations */}
+                               {trustBadge?.enabled !== false && (
+                                    <div className="flex flex-col gap-4 items-start w-full pt-1">
+                                         {/* Google Rating */}
+                                         <div className="w-fit">
+                                              <div className="flex items-center gap-3">
+                                                   <Image
+                                                        src="/images/trust/google-logo.png"
+                                                        alt="Google"
+                                                        width={32}
+                                                        height={32}
+                                                        className="h-8 w-8 shrink-0 object-contain"
+                                                   />
+                                                   <span className="h-10 w-px shrink-0 bg-white/20"></span>
+                                                   <div className="flex flex-col gap-0.5">
+                                                        <div className="flex items-center gap-2">
+                                                             <span className="text-[21px] font-bold text-white leading-none">
+                                                                  5.0
+                                                             </span>
+                                                             <span className="flex items-center gap-0.5 text-[#F59E0B]">
+                                                                  <FaStar size={15} />
+                                                                  <FaStar size={15} />
+                                                                  <FaStar size={15} />
+                                                                  <FaStar size={15} />
+                                                                 <FaStar size={15} />
+                                                             </span>
+                                                        </div>
+                                                        <span className="text-[13px] font-medium text-white/90 whitespace-nowrap">
+                                                             On Google with 55+ reviews
+                                                        </span>
+                                                   </div>
+                                              </div>
+                                         </div>
+
+                                         {/* Trust Description */}
+                                         {/* <p className="max-w-[260px] text-[13.5px] leading-relaxed text-white/80">
+                                              {trustBadge?.description || "Recognized by UGC, NIRF ranking holder and approved by AICTE"}
+                                         </p> */}
+
+                                         {/* Accreditation Badges */}
+                                         {/* <div className="flex items-center gap-2 sm:gap-2 flex-wrap">
+                                              <Image
+                                                   src="/images/trust/naac.webp"
+                                                   alt="NAAC Accredited"
+                                                   width={56}
+                                                   height={56}
+                                                   className="h-8 w-auto object-contain hover:scale-105 transition-transform"
+                                              />
+                                              <Image
+                                                   src="/images/trust/ugc.webp"
+                                                   alt="UGC Recognized"
+                                                   width={56}
+                                                   height={56}
+                                                   className="h-8 w-auto object-contain hover:scale-105 transition-transform"
+                                              />
+                                              <Image
+                                                   src="/images/trust/aicte.webp"
+                                                   alt="AICTE Approved"
+                                                   width={56}
+                                                   height={56}
+                                                   className="h-8 w-auto object-contain hover:scale-105 transition-transform"
+                                              />
+                                              <Image
+                                                   src="/images/trust/nirf.webp"
+                                                   alt="NIRF Ranked"
+                                                   width={56}
+                                                   height={56}
+                                                   className="h-8 w-auto object-contain hover:scale-105 transition-transform"
+                                              />
+                                         </div> */}
+                                    </div>
+                               )}
                           </div>
 
                          {/* Dynamic Footer Columns */}
@@ -338,7 +425,7 @@ export default function Footer({
                                         locations.map((block) => (
                                              <FooterTextBlock
                                                   key={block.slug || block._id}
-                                                  title={block.title}
+                                                  title={/^explore locations?$/i.test(block.title?.trim() || "") ? "Explore UI UX Course by Location" : block.title}
                                                   slug={block.slug}
                                                   items={block.items}
                                              />
@@ -353,10 +440,10 @@ export default function Footer({
                                                   {locationContact.title}
                                              </h3>
                                         )}
-                                        <div className="space-y-3 text-[14px] text-white/70 leading-relaxed">
-                                             {locationContact.address?.trim() && (
-                                                  <p className="whitespace-pre-line">{locationContact.address}</p>
-                                             )}
+                                        <div className="space-y-3 text-[14px] text-white/95 leading-relaxed">
+                                             {contactAddresses.map((address, index) => (
+                                                  <p key={`${index}-${address}`} className="whitespace-pre-line">{address}</p>
+                                             ))}
                                              {locationContact.phone?.trim() && (
                                                   <p>
                                                        <a href={`tel:${locationContact.phone.replace(/[^\d+]/g, "")}`} className="hover:text-white transition-colors">
@@ -380,7 +467,7 @@ export default function Footer({
                     {/* Bottom Divider */}
                     <div className="border-t border-white/5 mt-6 md:mt-10 pt-6 md:pt-8 text-center flex flex-col items-center justify-center">
                          <FooterNav
-                              title="Explore"
+                              title={settings?.navigationTitle?.trim() || "Explore"}
                               items={
                                    settings && settings.navigation && settings.navigation.length > 0
                                         ? settings.navigation.map(nav => ({ title: nav.itemname, to: nav.itempath }))
@@ -399,7 +486,7 @@ export default function Footer({
                          />
 
 
-                         <p className="mt-1 text-[13px] text-white/70">{settings?.copyright || "© 2026 - Weekend UX All Rights Reserved."}</p>
+                         <p className="mt-1 text-[13px] text-white/95">{settings?.copyright || "© 2026 - Weekend UX All Rights Reserved."}</p>
                     </div>
                </div>
           </footer>
@@ -410,7 +497,7 @@ function FooterColumn({ title, links }) {
      return (
           <div>
                <h3 className="text-[20px] mb-5">{title}</h3>
-               <div className="space-y-3 text-[14px] text-white/70 leading-none flex flex-col">
+               <div className="space-y-3 text-[14px] text-white/95 leading-none flex flex-col">
                     {links.map((link, index) => (
                          <Link href={link.key} key={index} prefetch={false} className="hover:text-white transition cursor-pointer">
                               {link.value}
@@ -423,7 +510,7 @@ function FooterColumn({ title, links }) {
 
 function AppButton({ icon, text }) {
      return (
-          <button className="w-45 h-11 border border-white/70 rounded-lg flex items-center px-5 gap-3 text-white/70 text-[13px] hover:bg-white/5 transition">
+          <button className="w-45 h-11 border border-white/95 rounded-lg flex items-center px-5 gap-3 text-white/95 text-[13px] hover:bg-white/5 transition">
                {icon === 'android' ? (
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                          <path d="M17.6 9.48l1.43-2.49-.83-.48-1.46 2.54A7.93 7.93 0 0012 7.5c-1.68 0-3.24.52-4.53 1.41L6 6.37l-.83.48 1.43 2.49A7.92 7.92 0 004 15v5h2v-5h1v5h2v-5h6v5h2v-5h1v5h2v-5c0-2.25-.94-4.28-2.4-5.52zM8.5 13A1.5 1.5 0 1110 11.5 1.5 1.5 0 018.5 13zm7 0a1.5 1.5 0 111.5-1.5A1.5 1.5 0 0115.5 13z" />
@@ -438,6 +525,30 @@ function AppButton({ icon, text }) {
      );
 }
 
+function getCityFromLocation(item) {
+     const hero0 = Array.isArray(item?.hero) ? item.hero[0] : (item?.hero || {});
+     const directCity = item?.city || item?.cityname || hero0?.city || hero0?.cityname;
+     if (directCity && typeof directCity === "string" && directCity.trim() && !directCity.toLowerCase().includes("course")) {
+          return directCity.trim();
+     }
+     const title = hero0?.title || hero0?.heading || item?.title || "";
+     const fromTitle = title
+          .replace(/^(?:best\s+)?(?:ui\s*\/?\s*ux)\s*(?:design)?\s*(?:course)?\s*(?:training)?\s*(?:institute\s+)?(?:in\s+)?/i, "")
+          .replace(/^in\s+/i, "")
+          .trim();
+     if (fromTitle && fromTitle.length < 30 && !fromTitle.toLowerCase().includes("course") && !fromTitle.toLowerCase().includes("training")) {
+          return fromTitle;
+     }
+     const slug = hero0?.slug || item?.slug || "";
+     const rawCity = slug.includes("-in-")
+          ? slug.split("-in-").pop()
+          : slug.replace(/^(?:ui-ux)?(?:-design)?(?:-course)?(?:-training)?(?:-in)?-?/, "");
+     return rawCity
+          .split("-")
+          .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+          .join(" ");
+}
+
 function FooterTextBlock({ title, slug, items }) {
      return (
           <div className="mb-10 last:mb-0">
@@ -450,7 +561,7 @@ function FooterTextBlock({ title, slug, items }) {
 
                     {items?.map((item, index) => {
                          const itemSlug = item.hero?.[0]?.slug || item.slug || "";
-                         const itemTitle = item.hero?.[0]?.title || item.title || "";
+                         const cityName = getCityFromLocation(item);
                          
                          return (
                               <div
@@ -460,13 +571,13 @@ function FooterTextBlock({ title, slug, items }) {
 
                                    <Link prefetch={false}
                                         href={itemSlug ? `/location/${itemSlug}` : "#"}
-                                        className="text-[13px] text-white/70 leading-8 hover:text-white transition-colors"
+                                        className="text-[13px] text-white/95 leading-8 hover:text-white transition-colors"
                                    >
-                                        {itemTitle}
+                                        {cityName}
                                    </Link>
 
                                    {index !== items.length - 1 && (
-                                        <span className="text-white/70">|</span>
+                                        <span className="text-white/95">|</span>
                                    )}
 
                               </div>
@@ -483,7 +594,7 @@ function FooterNav({ title, items }) {
      return (
           <div className="mb-6">
 
-               <div className="flex justify-start items-center gap-3 text-[14px] text-white/70 flex-wrap">
+               <div className="flex justify-start items-center gap-3 text-[14px] text-white/95 flex-wrap">
                     {items?.map((item, index) => (
                          <div key={index} className="flex items-center gap-3">
                               <Link href={item.to} prefetch={false} className="hover:text-white transition-all duration-300 ease-in-out">

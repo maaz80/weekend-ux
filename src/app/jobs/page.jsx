@@ -296,7 +296,7 @@ export default function JobsPage() {
   // 1. Loading Auth State
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#FCFBF7] flex items-center justify-center pt-28 font-urbanist">
+      <div className="min-h-screen bg-[#FCFBF7] flex items-center justify-center pt-28 font-Barlow">
         <div className="text-center space-y-3">
           <div className="w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-sm text-zinc-500 font-semibold">Verifying student access...</p>
@@ -308,7 +308,7 @@ export default function JobsPage() {
   // 2. Auth Gate: Must be logged in
   if (!isLoggedIn) {
     return (
-      <div className="min-h-screen bg-[#FCFBF7] text-neutral font-urbanist flex flex-col justify-between py-38">
+      <div className="min-h-screen bg-[#FCFBF7] text-neutral font-Barlow flex flex-col justify-between py-38">
         <main className="grow py-16">
           <div className="custom-width px-4 max-w-md mx-auto text-center space-y-6 bg-white p-8 md:p-10 rounded-2xl border border-zinc-200 shadow-sm">
             <div className="w-16 h-16 bg-amber-500/10 text-amber-600 rounded-2xl flex items-center justify-center mx-auto border border-amber-500/20">
@@ -341,7 +341,7 @@ export default function JobsPage() {
   // 3. Course Lock Gate: Must have enrolled in at least 1 course
   if (!isEnrolledStudent) {
     return (
-      <div className="min-h-screen bg-[#FCFBF7] text-neutral font-urbanist flex flex-col justify-between py-32">
+      <div className="min-h-screen bg-[#FCFBF7] text-neutral font-Barlow flex flex-col justify-between py-32">
         <main className="grow py-12 sm:py-16">
           <div className="custom-width px-4 max-w-lg mx-auto text-center space-y-6 bg-white p-8 sm:p-10 rounded-2xl border border-zinc-200 shadow-md relative overflow-hidden">
             <div className="absolute top-0 right-0 bg-amber-500 text-neutral font-extrabold text-[10px] uppercase px-4 py-1.5 rounded-bl-xl tracking-wider">
@@ -394,7 +394,7 @@ export default function JobsPage() {
 
   // 4. Main Job Board Page (Enrolled Students)
   return (
-    <div className="min-h-screen bg-[#FCFBF7] text-neutral font-urbanist flex flex-col justify-between pt-18.75 md:pt-25 pb-20">
+    <div className="min-h-screen bg-[#FCFBF7] text-neutral font-Barlow flex flex-col justify-between pt-18.75 md:pt-25 pb-20">
       <main className="grow">
         <div className="custom-width px-3.5 sm:px-6 lg:px-10 max-w-7xl mx-auto">
           
@@ -405,7 +405,7 @@ export default function JobsPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <h1 className="h2-section-title text-zinc-900 font-playfair">
+                  <h1 className="h2-section-title text-zinc-900 font-Oswald">
                     Exclusive Job Portal
                   </h1>
                   {/* <span className="bg-emerald-100 text-emerald-800 text-[10px] sm:text-sm font-bold min-w-20  justify-center py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
@@ -834,7 +834,7 @@ export default function JobsPage() {
         );
 
         return (
-          <div className="fixed inset-0 z-99999 bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-fadeIn font-urbanist">
+          <div className="fixed inset-0 z-99999 bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-fadeIn font-Barlow">
             <div className="bg-white rounded-2xl border border-zinc-200 max-w-3xl w-full shadow-2xl relative my-auto max-h-[92vh] flex flex-col overflow-hidden">
               
               {/* Top Accent Bar */}

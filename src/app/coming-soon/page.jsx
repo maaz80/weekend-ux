@@ -42,7 +42,7 @@ export default function ComingSoonPage() {
           <main
                id="coming-soon-hero"
                data-navbar-light="true"
-               className="relative min-h-screen overflow-hidden bg-[#191917] bg-cover bg-center text-white flex items-center justify-center px-4 sm:px-6 py-40 md:py-38 font-urbanist"
+               className="relative min-h-screen overflow-hidden bg-[#0B0B0D] bg-cover bg-center text-white flex items-center justify-center px-4 sm:px-6 py-40 md:py-38 font-Barlow"
                style={{
                     backgroundImage:
                          "linear-gradient(rgba(0,0,0,0.22), rgba(0,0,0,0.38)), url('/images/weekend-ux-coming-soon-bg.webp')",
@@ -54,14 +54,14 @@ export default function ComingSoonPage() {
 
                     {/* Top Pill Tag */}
                     <div className="inline-flex items-center gap-2 rounded-full border border-official/30 bg-[#1f1f1b]/70 backdrop-blur-md px-4 py-1.5 mb-6 md:mb-7 shadow-lg">
-                         <span className="w-1.75 h-1.75 rounded-full bg-official shadow-[0_0_10px_rgba(255,212,0,0.9)]" />
+                         <span className="w-1.75 h-1.75 rounded-full bg-official shadow-[0_0_10px_rgba(247,209,10,0.9)]" />
                          <span className="text-[8px] sm:text-[9.5px] md:text-[10px] font-bold uppercase tracking-[0.16em] text-official">
                               COHORT ENROLLMENT OPENS SOON • SUMMER 2026
                          </span>
                     </div>
 
                     {/* Heading */}
-                    <h1 className="font-playfair font-normal text-[40px] sm:text-[54px] md:text-[64px] lg:text-[74px] leading-[1.05] tracking-tight mb-4 md:mb-5">
+                    <h1 className="font-Oswald font-normal text-[40px] sm:text-[54px] md:text-[64px] lg:text-[74px] leading-[1.05] tracking-tight mb-4 md:mb-5">
                          The Studio is{" "}
                          <span className="italic text-official">
                               Preparing.
@@ -77,40 +77,40 @@ export default function ComingSoonPage() {
                     <div className="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-115 sm:max-w-125 w-full mb-8 md:mb-10">
                          {/* DAYS */}
                          <div className="bg-[#1a1a17] border border-zinc-800/80 rounded-2xl py-4 sm:py-5 px-2 sm:px-3 flex flex-col items-center justify-center shadow-lg shadow-black/40">
-                              <span className="font-playfair font-bold text-2xl sm:text-3xl md:text-4xl text-white mb-1 tracking-tight">
+                              <span className="font-Oswald font-bold text-2xl sm:text-3xl md:text-4xl text-white mb-1 tracking-tight">
                                    {String(timeLeft.days).padStart(2, '0')}
                               </span>
-                              <span className="font-urbanist text-[8px] sm:text-[9.5px] font-extrabold uppercase tracking-widest text-zinc-500">
+                              <span className="font-Barlow text-[8px] sm:text-[9.5px] font-extrabold uppercase tracking-widest text-zinc-500">
                                    DAYS
                               </span>
                          </div>
 
                          {/* HOURS */}
                          <div className="bg-[#1a1a17] border border-zinc-800/80 rounded-2xl py-4 sm:py-5 px-2 sm:px-3 flex flex-col items-center justify-center shadow-lg shadow-black/40">
-                              <span className="font-playfair font-bold text-2xl sm:text-3xl md:text-4xl text-white mb-1 tracking-tight">
+                              <span className="font-Oswald font-bold text-2xl sm:text-3xl md:text-4xl text-white mb-1 tracking-tight">
                                    {String(timeLeft.hours).padStart(2, '0')}
                               </span>
-                              <span className="font-urbanist text-[8px] sm:text-[9.5px] font-extrabold uppercase tracking-widest text-zinc-500">
+                              <span className="font-Barlow text-[8px] sm:text-[9.5px] font-extrabold uppercase tracking-widest text-zinc-500">
                                    HOURS
                               </span>
                          </div>
 
                          {/* MINS */}
                          <div className="bg-[#1a1a17] border border-zinc-800/80 rounded-2xl py-4 sm:py-5 px-2 sm:px-3 flex flex-col items-center justify-center shadow-lg shadow-black/40">
-                              <span className="font-playfair font-bold text-2xl sm:text-3xl md:text-4xl text-white mb-1 tracking-tight">
+                              <span className="font-Oswald font-bold text-2xl sm:text-3xl md:text-4xl text-white mb-1 tracking-tight">
                                    {String(timeLeft.mins).padStart(2, '0')}
                               </span>
-                              <span className="font-urbanist text-[8px] sm:text-[9.5px] font-extrabold uppercase tracking-widest text-zinc-500">
+                              <span className="font-Barlow text-[8px] sm:text-[9.5px] font-extrabold uppercase tracking-widest text-zinc-500">
                                    MINS
                               </span>
                          </div>
 
                          {/* SECS */}
                          <div className="bg-[#1a1a17] border border-zinc-800/80 rounded-2xl py-4 sm:py-5 px-2 sm:px-3 flex flex-col items-center justify-center shadow-lg shadow-black/40">
-                              <span className="font-playfair font-bold text-2xl sm:text-3xl md:text-4xl text-white mb-1 tracking-tight">
+                              <span className="font-Oswald font-bold text-2xl sm:text-3xl md:text-4xl text-white mb-1 tracking-tight">
                                    {String(timeLeft.secs).padStart(2, '0')}
                               </span>
-                              <span className="font-urbanist text-[8px] sm:text-[9.5px] font-extrabold uppercase tracking-widest text-zinc-500">
+                              <span className="font-Barlow text-[8px] sm:text-[9.5px] font-extrabold uppercase tracking-widest text-zinc-500">
                                    SECS
                               </span>
                          </div>
@@ -133,13 +133,13 @@ export default function ComingSoonPage() {
                                              value={email}
                                              onChange={(e) => setEmail(e.target.value)}
                                              placeholder="Enter your email for private early access..."
-                                             className="w-full bg-transparent border-none outline-none text-xs sm:text-sm text-white placeholder:text-zinc-500 font-urbanist font-medium"
+                                             className="w-full bg-transparent border-none outline-none text-xs sm:text-sm text-white placeholder:text-zinc-500 font-Barlow font-medium"
                                         />
                                    </div>
 
                                    <button
                                         type="submit"
-                                        className="shrink-0 bg-official hover:bg-[#ffe033] text-[#141412] font-bold text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3 rounded-full flex items-center gap-1.5 transition-all duration-300 shadow-[0_4px_20px_rgba(255,212,0,0.18)] hover:shadow-[0_6px_25px_rgba(255,212,0,0.28)] cursor-pointer"
+                                        className="shrink-0 bg-official hover:bg-[#ffe033] text-[#141412] font-bold text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3 rounded-full flex items-center gap-1.5 transition-all duration-300 shadow-[0_4px_20px_rgba(247,209,10,0.18)] hover:shadow-[0_6px_25px_rgba(247,209,10,0.28)] cursor-pointer"
                                    >
                                         <span>Join Early Access</span>
                                         <FiArrowRight className="text-sm" />

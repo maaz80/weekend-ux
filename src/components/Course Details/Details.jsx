@@ -299,7 +299,7 @@ export default function Details({ data }) {
                format: "a4"
           });
 
-          // Draw official color (#FFD400) accent top header band
+          // Draw official color (#F7D10A) accent top header band
           doc.setFillColor(255, 212, 0);
           doc.rect(0, 0, 210, 8, "F");
 
@@ -417,7 +417,7 @@ export default function Details({ data }) {
      return (
           <>
                {/* First Section: Promo Content and Admissions Form */}
-               <section className="bg-[#F8F6EE] py-12 lg:py-20 font-urbanist w-full button-neutral">
+               <section className="bg-[#F8F6EE] py-12 lg:py-20 font-Barlow w-full button-neutral">
                     <div className="custom-width px-4 sm:px-6 lg:px-10">
                          
                          {/* New Custom Section with Left-side Info and Right-side Form/Banner */}
@@ -426,20 +426,20 @@ export default function Details({ data }) {
                               {/* LEFT COLUMN: Content */}
                               <div className="space-y-8 lg:col-span-2 ">
                                    <div>
-                                        <h2 style={{fontWeight: 'bold'}} className="font-playfair h2-section-title text-zinc-900">
+                                        <h2 style={{fontWeight: 'bold'}} className="font-Oswald h2-section-title text-zinc-900">
                                              {displayTitle}
                                         </h2>
                                         <div className="w-20 h-1 md:h-1.5 bg-official mt-4 rounded"></div>
                                    </div>
 
-                                   <div className="space-y-4 font-urbanist text-[16px] md:text-[17px] text-zinc-600 leading-relaxed">
+                                   <div className="space-y-4 font-Barlow text-[16px] md:text-[17px] text-zinc-600 leading-relaxed">
                                         {paragraphs.map((p, idx) => (
                                              <p key={idx}>{p}</p>
                                         ))}
                                    </div>
 
                                    {/* Benefits List */}
-                                   <ul className="space-y-4 font-urbanist text-[16px] md:text-[17px] font-semibold text-zinc-800">
+                                   <ul className="space-y-4 font-Barlow text-[16px] md:text-[17px] font-semibold text-zinc-800">
                                         {benefitsList.map((benefit, idx) => (
                                              <li key={idx} className="flex items-center gap-3">
                                                   <span className="text-[#FF7A00] shrink-0">
@@ -455,7 +455,7 @@ export default function Details({ data }) {
                                    {/* Share Section */}
                                    <div className="pt-6 border-t border-zinc-200">
                                         <div className="flex flex-col gap-3">
-                                             <span className="text-xs uppercase tracking-wider text-zinc-500 font-bold font-urbanist">
+                                             <span className="text-xs uppercase tracking-wider text-zinc-500 font-bold font-Barlow">
                                                   Share This Course
                                              </span>
                                              <div className="w-8 h-0.5 bg-official"></div>
@@ -526,7 +526,7 @@ export default function Details({ data }) {
                                    {data?.promoSocialBottomContent && (
                                         <div className="pt-6 border-t border-zinc-200">
                                              <div
-                                                  className="prose prose-zinc max-w-none font-urbanist text-[16px] md:text-[17px] text-zinc-700 leading-relaxed space-y-4 [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-zinc-900 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-zinc-900 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-zinc-900 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-[#385aff] [&_a]:font-bold [&_a]:no-underline hover:[&_a]:underline blog-content course-content"
+                                                  className="prose prose-zinc max-w-none font-Barlow text-[16px] md:text-[17px] text-zinc-700 leading-relaxed space-y-4 [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-zinc-900 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-zinc-900 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-zinc-900 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-[#385aff] [&_a]:font-bold [&_a]:no-underline hover:[&_a]:underline blog-content course-content"
                                                   dangerouslySetInnerHTML={{ __html: data.promoSocialBottomContent }}
                                              />
                                         </div>
@@ -535,13 +535,13 @@ export default function Details({ data }) {
                                    {/* Course Syllabus / Curriculum Section */}
                                    {/* <div id="curriculum" className="pt-8 border-t border-zinc-200 space-y-5">
                                         <div>
-                                             <span className="text-xs font-bold uppercase tracking-widest text-amber-600 bg-amber-50 px-3 py-1 rounded-full border border-amber-200/60 inline-block mb-2 font-urbanist">
+                                             <span className="text-xs font-bold uppercase tracking-widest text-amber-600 bg-amber-50 px-3 py-1 rounded-full border border-amber-200/60 inline-block mb-2 font-Barlow">
                                                   Course Modules
                                              </span>
-                                             <h3 className="font-playfair text-[26px] md:text-[34px] font-extrabold text-zinc-900 leading-tight">
+                                             <h3 className="font-Oswald text-[26px] md:text-[34px] font-extrabold text-zinc-900 leading-tight">
                                                   Course Syllabus & Curriculum
                                              </h3>
-                                             <p className="font-urbanist text-[15px] md:text-[16px] text-zinc-500 mt-1.5 font-medium">
+                                             <p className="font-Barlow text-[15px] md:text-[16px] text-zinc-500 mt-1.5 font-medium">
                                                   Comprehensive chapter-wise breakdown of topics and practical projects taught in this program.
                                              </p>
                                         </div>
@@ -557,7 +557,7 @@ export default function Details({ data }) {
 
                                    {/* Admission Form */}
                                    <div className="bg-white rounded-2xl shadow-sm p-6 lg:p-7 xl:p-8 border border-zinc-150 space-y-4">
-                                        <h2 className="font-playfair text-start text-[26px] font-bold text-neutral leading-[1.2] md:leading-9 ">
+                                        <h2 className="font-Oswald text-start text-[26px] font-bold text-neutral leading-[1.2] md:leading-9 ">
                                              Send Us Your Training Requirement
                                         </h2>
                                         
@@ -587,7 +587,7 @@ export default function Details({ data }) {
                </section>
 
                {/* Second Section: Brochure CTA Banner */}
-               <section className="bg-white py-12 font-urbanist w-full border-t border-b border-zinc-100 button-neutral">
+               <section className="bg-white py-12 font-Barlow w-full border-t border-b border-zinc-100 button-neutral">
                     <div className="custom-width px-4 sm:px-6 lg:px-16">
                          <div
                               className="relative overflow-hidden bg-white border border-zinc-200 rounded-2xl p-5 md:p-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 md:gap-8 shadow-sm"
@@ -595,14 +595,14 @@ export default function Details({ data }) {
                          >
                               {/* Content info */}
                               <div className="flex-1 space-y-3 text-left ">
-                                   <h2 className="font-playfair text-[26px] md:text-[28px] font-bold text-zinc-900 leading-tight">
+                                   <h2 className="font-Oswald text-[26px] md:text-[28px] font-bold text-zinc-900 leading-tight">
                                         {data?.brochureTitle || "Comprehensive Syllabus for UI UX Design Training"}
                                    </h2>
-                                   <p className="font-urbanist para max-w-3xl">
+                                   <p className="font-Barlow para max-w-3xl">
                                         {data?.brochureSubtext || "Chart your path to a thriving career as a UI/UX designer. Explore our course brochure for an in-depth look at the syllabus training from the best UI UX Design Institute in Delhi. Download now."}
                                    </p>
 
-                                   <p className="font-urbanist text-[16px] md:text-[17px] text-zinc-800">
+                                   <p className="font-Barlow text-[16px] md:text-[17px] text-zinc-800">
                                         Get in touch <span className=" font-bold">{data?.brochurePhones || "+91 9911782350 or +91 9811818122"}</span>
                                    </p>
                               </div>
@@ -618,7 +618,7 @@ export default function Details({ data }) {
                                                   }
                                              }));
                                         }}
-                                        className="h-12 w-full px-8 bg-linear-to-r from-zinc-800 to-zinc-900 text-white shadow-sm rounded-md hover:from-zinc-800/70 hover:to-zinc-900/70 text-sm font-bold transition-all duration-300 cursor-pointer flex items-center justify-center font-urbanist"
+                                        className="h-12 w-full px-8 bg-linear-to-r from-zinc-800 to-zinc-900 text-white shadow-sm rounded-md hover:from-zinc-800/70 hover:to-zinc-900/70 text-sm font-bold transition-all duration-300 cursor-pointer flex items-center justify-center font-Barlow"
                                    >
                                         Get Brochure
                                    </button>
@@ -658,7 +658,7 @@ export default function Details({ data }) {
                {/* <ChooseYourLearning data={data} /> */}
 
                {/* Third Section: Short-term Courses Slider Banner */}
-               {/* <section className="bg-official px-2 py-8 md:py-24 font-urbanist text-zinc-900 w-full">
+               {/* <section className="bg-official px-2 py-8 md:py-24 font-Barlow text-zinc-900 w-full">
                     <div className="custom-width px-4 sm:px-6 lg:px-16">
                          <div className="relative overflow-hidden">
 
@@ -666,10 +666,10 @@ export default function Details({ data }) {
 
                                    <div className="space-y-6 text-left flex flex-col justify-between h-full min-h-62.5">
                                         <div className="space-y-4">
-                                             <h2 className="font-playfair text-[32px] md:text-[36px] font-bold leading-tight font-neutral">
+                                             <h2 className="font-Oswald text-[32px] md:text-[36px] font-bold leading-tight font-neutral">
                                                   {data?.shortTerm?.title || "Short-term UX Design Courses"}
                                              </h2>
-                                             <p className="font-urbanist text-[16px] md:text-[17px] text-zinc-700 leading-relaxed max-w-lg">
+                                             <p className="font-Barlow text-[16px] md:text-[17px] text-zinc-700 leading-relaxed max-w-lg">
                                                   {data?.shortTerm?.description || "Check out the short duration courses for building a strong foundation in UI & UX design."}
                                              </p>
                                         </div>
@@ -677,7 +677,7 @@ export default function Details({ data }) {
                                         <div className="flex flex-wrap items-center justify-between gap-6 pt-6 border-t border-zinc-900/10 mt-4">
                                              <Link
                                                   href="/contact-us"
-                                                  className="h-12 px-8 bg-linear-to-r from-zinc-800 to-zinc-900 text-white shadow-sm rounded-md hover:from-zinc-800/90 hover:to-zinc-900/90 text-sm font-bold transition-all duration-300 cursor-pointer flex items-center justify-center font-urbanist"
+                                                  className="h-12 px-8 bg-linear-to-r from-zinc-800 to-zinc-900 text-white shadow-sm rounded-md hover:from-zinc-800/90 hover:to-zinc-900/90 text-sm font-bold transition-all duration-300 cursor-pointer flex items-center justify-center font-Barlow"
                                              >
                                                   Enquire Now
                                              </Link>
@@ -711,7 +711,7 @@ export default function Details({ data }) {
                                    <div className="w-full min-h-65">
                                         <div className="bg-[#ffffff] text-[#18181b] rounded-2xl p-8 shadow-lg border border-blue-100 min-h-55 flex flex-col justify-between transition-all duration-500 transform hover:scale-[1.01]">
 
-                                             <p className="font-urbanist text-[15px] md:text-[16px] text-[#4b5563] leading-relaxed text-left mb-6 font-medium">
+                                             <p className="font-Barlow text-[15px] md:text-[16px] text-[#4b5563] leading-relaxed text-left mb-6 font-medium">
                                                   {shortTermItems[sliderIndex]?.description}
                                              </p>
 
@@ -732,10 +732,10 @@ export default function Details({ data }) {
                                                        )}
                                                   </div>
                                                   <div className="text-left">
-                                                       <p className="font-urbanist text-[17px] md:text-[19px] font-bold text-[#18181b] leading-tight">
+                                                       <p className="font-Barlow text-[17px] md:text-[19px] font-bold text-[#18181b] leading-tight">
                                                             {shortTermItems[sliderIndex]?.title}
                                                        </p>
-                                                       <p className="font-urbanist text-[11px] font-bold text-[#6b7280] tracking-wider uppercase mt-1">
+                                                       <p className="font-Barlow text-[11px] font-bold text-[#6b7280] tracking-wider uppercase mt-1">
                                                             {shortTermItems[sliderIndex]?.duration}
                                                        </p>
                                                   </div>
@@ -750,13 +750,13 @@ export default function Details({ data }) {
                </section> */}
 
                {/* Fourth Section: Student Case Studies Slider Section */}
-               <section className="bg-[#FAF9F5] py-8 md:py-24 font-urbanist w-full button-neutral">
+               <section className="bg-[#FAF9F5] py-8 md:py-24 font-Barlow w-full button-neutral">
                     <div className="custom-width px-4 sm:px-6 lg:px-16 mx-auto overflow-hidden">
                          <div className="text-left md:text-center space-y-4 mb-5 md:mb-12">
-                              <h2 className="h2-section-title font-playfair text-neutral">
+                              <h2 className="h2-section-title font-Oswald text-neutral">
                                    {displayCaseStudiesTitle}
                               </h2>
-                              <p className="font-urbanist para">
+                              <p className="font-Barlow para">
                                    {data?.caseStudies?.description || "Click and explore our students UX projects done in the institute in their courses."}
                               </p>
                          </div>
@@ -793,13 +793,13 @@ export default function Details({ data }) {
                                                                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                                             />
                                                        ) : (
-                                                            <div className="w-full h-full flex items-center justify-center text-zinc-400 font-urbanist text-sm">
+                                                            <div className="w-full h-full flex items-center justify-center text-zinc-400 font-Barlow text-sm">
                                                                  No image uploaded
                                                             </div>
                                                        )}
                                                   </div>
                                                   <div className="p-5 border-t border-zinc-100 text-left">
-                                                       <p className="font-urbanist font-bold text-zinc-800 text-base group-hover:text-official transition duration-300 line-clamp-1">
+                                                       <p className="font-Barlow font-bold text-zinc-800 text-base group-hover:text-official transition duration-300 line-clamp-1">
                                                             {study.alt || `Case Study ${idx + 1}`}
                                                        </p>
                                                   </div>
@@ -839,17 +839,17 @@ export default function Details({ data }) {
                {/* Fifth Section: Explore More Career Domains Section */}
                {/* <section
                <section
-                    className="relative px-2 py-8 md:py-28 font-urbanist w-full overflow-hidden bg-cover bg-center bg-no-repeat"
+                    className="relative px-2 py-8 md:py-28 font-Barlow w-full overflow-hidden bg-cover bg-center bg-no-repeat"
                     style={{ backgroundImage: "url('/images/hero-bg.webp')" }}
                >
                     <div className="absolute inset-0 bg-[#FAF9F5]/93 backdrop-blur-[2px] -mt-px"></div>
 
                     <div className="custom-width px-4 sm:px-6 lg:px-16 relative z-10">
                          <div className="text-left space-y-4 mb-12">
-                              <h2 className="font-playfair text-[32px] md:text-[36px] font-bold text-zinc-900 leading-tight">
+                              <h2 className="font-Oswald text-[32px] md:text-[36px] font-bold text-zinc-900 leading-tight">
                                    {displayCareerDomainsTitle}
                               </h2>
-                              <p className="font-urbanist text-[16px] md:text-[17px] text-zinc-500 max-w-3xl leading-relaxed">
+                              <p className="font-Barlow text-[16px] md:text-[17px] text-zinc-500 max-w-3xl leading-relaxed">
                                    {careerDomainsDescription}
                               </p>
                          </div>
@@ -871,7 +871,7 @@ export default function Details({ data }) {
                                              {getDomainIconSVG(item.iconName, item.color)}
                                         </div>
                                         <span
-                                             className="font-urbanist font-extrabold text-[12.5px] sm:text-[15px] md:text-[16px] transition-colors duration-300"
+                                             className="font-Barlow font-extrabold text-[12.5px] sm:text-[15px] md:text-[16px] transition-colors duration-300"
                                              style={{ color: item.color || "#18181b" }}
                                         >
                                              {item.name}

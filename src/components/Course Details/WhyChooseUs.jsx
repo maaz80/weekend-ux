@@ -66,8 +66,8 @@ export default function WhyChooseUs({ data }) {
 
      return (
           <section
-               className="w-full py-10 sm:py-18 md:py-24 font-urbanist relative z-1 overflow-hidden button-neutral"
-               style={{ backgroundColor: "#FFD400", color: "#18181b" }}
+               className="w-full py-10 sm:py-18 md:py-24 font-Barlow relative z-1 overflow-hidden button-neutral"
+               style={{ backgroundColor: "#F7D10A", color: "#18181b" }}
           >
                <div className="custom-width px-4 sm:px-6 lg:px-16 mx-auto relative z-10">
                     
@@ -78,10 +78,10 @@ export default function WhyChooseUs({ data }) {
                          >
                               WHY CHOOSE US
                          </span> */}
-                         <h2 className="font-playfair h2-section-title font-bold mt-2">
+                         <h2 className="font-Oswald h2-section-title font-bold mt-2">
                               {sectionTitle}
                          </h2>
-                         <p className="font-urbanist para" >
+                         <p className="font-Barlow para" >
                               {sectionSubtitle}
                          </p>
                     </div>
@@ -102,18 +102,18 @@ export default function WhyChooseUs({ data }) {
                                    </div>
 
                                    {/* Card Title */}
-                                   <h3 className="font-urbanist font-extrabold text-xl sm:text-xl leading-snug mb-2 text-zinc-900 group-hover:text-zinc-950 transition-colors mt-5" >
+                                   <h3 className="font-Barlow font-extrabold text-xl sm:text-xl leading-snug mb-2 text-zinc-900 group-hover:text-zinc-950 transition-colors mt-5" >
                                         {card.title}
                                    </h3>
 
                                    {/* Underline Accent */}
                                    <div
                                         className="w-8 h-1 my-2 rounded-full transition-all duration-300 group-hover:w-12"
-                                        style={{ backgroundColor: "#FFD400" }}
+                                        style={{ backgroundColor: "#F7D10A" }}
                                    />
 
                                    {/* Card Description */}
-                                   <p className="font-urbanist para ">
+                                   <p className="font-Barlow para ">
                                         {card.description}
                                    </p>
                               </div>

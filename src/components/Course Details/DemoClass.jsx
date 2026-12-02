@@ -302,7 +302,7 @@ export default function DemoClass({ data }) {
      ];
 
      return (
-          <section className="w-full bg-white py-12 sm:py-16 md:py-20 font-urbanist border-b border-zinc-200/80 relative z-1 overflow-hidden px-2">
+          <section className="w-full bg-white py-12 sm:py-16 md:py-20 font-Barlow border-b border-zinc-200/80 relative z-1 overflow-hidden px-2">
                <div className="custom-width px-4 sm:px-6 lg:px-16 mx-auto">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-12 items-center">
 
@@ -317,12 +317,12 @@ export default function DemoClass({ data }) {
                               </div>
 
                               {/* Heading */}
-                              <h2 className="font-playfair text-3xl sm:text-4xl md:text-5xl font-extrabold text-official leading-tight">
+                              <h2 className="font-Oswald text-3xl sm:text-4xl md:text-5xl font-extrabold text-official leading-tight">
                                    Try Before You Enroll
                               </h2>
 
                               {/* Description */}
-                              <p className="font-urbanist text-sm sm:text-base text-zinc-600 font-medium leading-relaxed max-w-xl">
+                              <p className="font-Barlow text-sm sm:text-base text-zinc-600 font-medium leading-relaxed max-w-xl">
                                    Join our free demo class and experience our teaching style, content quality, and practical learning approach — absolutely free!
                               </p>
 
@@ -335,10 +335,10 @@ export default function DemoClass({ data }) {
                                                   <div className="w-12 h-12 rounded-2xl bg-official/10 border border-official/20 text-zinc-900 flex items-center justify-center group-hover:bg-official transition-all duration-300 shadow-2xs">
                                                        <Icon size={22} className="text-zinc-900" />
                                                   </div>
-                                                  <h3 className="font-urbanist font-extrabold text-zinc-900 text-sm sm:text-base leading-snug">
+                                                  <h3 className="font-Barlow font-extrabold text-zinc-900 text-sm sm:text-base leading-snug">
                                                        {feat.title}
                                                   </h3>
-                                                  <p className="font-urbanist text-xs sm:text-sm text-zinc-500 font-medium leading-relaxed">
+                                                  <p className="font-Barlow text-xs sm:text-sm text-zinc-500 font-medium leading-relaxed">
                                                        {feat.description}
                                                   </p>
                                              </div>
@@ -433,7 +433,7 @@ export default function DemoClass({ data }) {
                                                              <button
                                                                   type="button"
                                                                   onClick={() => setIsDropdownOpen((prev) => !prev)}
-                                                                  className={`w-full h-11 border rounded-xl pl-10 pr-3.5 outline-none text-zinc-800 text-sm bg-zinc-50/50 flex items-center justify-between text-left transition-all font-urbanist cursor-pointer select-none ${isDropdownOpen ? "border-official ring-1 ring-official bg-white" : "border-zinc-200 hover:border-zinc-300"}`}
+                                                                  className={`w-full h-11 border rounded-xl pl-10 pr-3.5 outline-none text-zinc-800 text-sm bg-zinc-50/50 flex items-center justify-between text-left transition-all font-Barlow cursor-pointer select-none ${isDropdownOpen ? "border-official ring-1 ring-official bg-white" : "border-zinc-200 hover:border-zinc-300"}`}
                                                              >
                                                                   <span className="truncate font-medium text-zinc-800 flex-1 pr-2">
                                                                        {selectedCourse}
@@ -447,7 +447,7 @@ export default function DemoClass({ data }) {
 
                                                              {/* Custom Options List Popup */}
                                                              {isDropdownOpen && (
-                                                                  <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-zinc-200 rounded-xl shadow-2xl z-50 overflow-y-auto max-h-64 sm:max-h-72 py-1.5 font-urbanist divide-y divide-zinc-100">
+                                                                  <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-zinc-200 rounded-xl shadow-2xl z-50 overflow-y-auto max-h-64 sm:max-h-72 py-1.5 font-Barlow divide-y divide-zinc-100">
                                                                        {courseOptions.map((courseOption, i) => {
                                                                             const isSelected = selectedCourse === courseOption;
                                                                             return (

@@ -31,9 +31,9 @@ export default function CorporateTrustedBy({ data }) {
       }}
     >
 
-      <div className="custom-width mx-auto text-center">
+      <div className="custom-width mx-auto text-left">
         <SectionHeading
-          className="mb-12 sm:mb-14"
+          className="mb-4 sm:mb-6"
           heading={
             <>
               <span className="italic text-[#f36600]">{trustedBy.startheading}</span>{" "}
@@ -44,7 +44,7 @@ export default function CorporateTrustedBy({ data }) {
         />
 
         {/* Cards Row matching image.png */}
-        <div className="flex items-center justify-center gap-4 sm:gap-6 flex-wrap">
+        <div className="flex items-start justify-start gap-4 sm:gap-6 flex-wrap px-3">
           {trustedBy.partners.map((item, idx) => (
             <div
               key={`${item.name}-${idx}`}

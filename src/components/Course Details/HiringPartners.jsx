@@ -40,7 +40,7 @@ export default function HiringPartners({ data }) {
      const ticker2 = Array(repeatCount2).fill(row2.length ? row2 : row1).flat();
 
      return (
-          <section className="button-neutral w-full bg-yellow-100 py-7 sm:py-18 md:py-24 font-urbanist relative z-1 overflow-hidden">
+          <section className="button-neutral w-full bg-yellow-100 py-7 sm:py-18 md:py-24 font-Barlow relative z-1 overflow-hidden">
                <style jsx>{`
                     @keyframes marquee-left {
                          0% { transform: translateX(0%); }
@@ -66,10 +66,10 @@ export default function HiringPartners({ data }) {
                     
                     {/* Header Section */}
                     <div className="space-y-2 max-w-2xl mx-auto mb-10 md:mb-14">
-                         <h2 className="font-playfair h2-section-title text-neutral">
+                         <h2 className="font-Oswald h2-section-title text-neutral">
                               Our Hiring <span className="text-[#f36600] font-semibold italic">Partners</span>
                          </h2>
-                         <p className="font-urbanist para">
+                         <p className="font-Barlow para">
                               {subtitle}
                          </p>
                     </div>

@@ -31,9 +31,9 @@ export default {
           fontFamily: {
                control: "select",
                options: [
-                    "font-urbanist",
-                    "font-playfair",
-                    "font-inter",
+                    "font-Barlow",
+                    "font-Oswald",
+                    "font-Barlow",
                     "font-sans"
                ],
                description: "Font family configuration"
@@ -84,7 +84,7 @@ export const CoursesPage = {
      args: {
           navBackground: "relative w-full z-40 bg-zinc-800 py-3 select-none border-b border-zinc-700",
           textSize: "text-[13px] md:text-[14px]",
-          fontFamily: "font-urbanist",
+          fontFamily: "font-Barlow",
           linkColor: "text-white/70 hover:text-white",
           separatorColor: "text-white/40",
           activeColor: "text-white"
@@ -102,7 +102,7 @@ export const CourseDetailsCustomStyle = {
      args: {
           navBackground: "relative w-full z-40 bg-white py-3 select-none border-b border-zinc-200",
           textSize: "text-sm md:text-base",
-          fontFamily: "font-inter",
+          fontFamily: "font-Barlow",
           linkColor: "text-neutral/70 hover:text-neutral",
           separatorColor: "text-neutral/30",
           activeColor: "text-official font-semibold"
@@ -120,7 +120,7 @@ export const BlogsPage = {
      args: {
           navBackground: "relative w-full z-40 bg-official/10 py-3 select-none",
           textSize: "text-[13px] md:text-[14px]",
-          fontFamily: "font-urbanist",
+          fontFamily: "font-Barlow",
           linkColor: "text-neutral/70 hover:text-neutral",
           separatorColor: "text-official/50",
           activeColor: "text-neutral font-bold"

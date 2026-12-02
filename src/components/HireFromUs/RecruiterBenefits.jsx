@@ -24,7 +24,7 @@ export default function RecruiterBenefits({ data }) {
   };
 
   return (
-    <section className="relative isolate overflow-hidden px-0 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-[76px]">
+    <section className="relative isolate overflow-hidden px-0 py-10 sm:px-8 sm:py-16 lg:px-10 lg:py-[76px]">
       <div className="absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: "url('/images/weekend-ux-why-our-students-hiring-bg.webp')" }} />
       <div className="custom-width mx-auto px-4 sm:px-6 lg:px-16">
         <SectionHeading

@@ -14,28 +14,7 @@ import CoursesModel from "@/models/Courses";
 import TestimonialModel from "@/models/Testimonial";
 import FaqModel from "@/models/Faq";
 import LocationModel from "@/models/Location";
-import localFont from "next/font/local";
-
-const urbanist = localFont({
-  src: "./fonts/urbanist-latin.woff2",
-  weight: "400 800",
-  variable: "--font-urbanist",
-  display: "swap",
-});
-
-const playfair = localFont({
-  src: "./fonts/playfair-display-latin.woff2",
-  weight: "400 800",
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-const inter = localFont({
-  src: "./fonts/inter-latin.woff2",
-  weight: "400 700",
-  variable: "--font-inter",
-  display: "swap",
-});
+import mongoose from "mongoose";
 export const metadata = {
   metadataBase: new URL("https://www.weekendux.in"),
   title: "Weekend UX",
@@ -62,7 +41,7 @@ async function getLayoutInitialData() {
     ] = await Promise.all([
       NavbarModel.findOne().lean(),
       FooterModel.findOne({ isGlobal: true }).lean(),
-      FooterModel.find({ isGlobal: { $ne: true } }).sort({ order: 1 }).lean(),
+      FooterModel.find({ isGlobal: mongoose.trusted({ $ne: true }) }).sort({ order: 1 }).lean(),
       HomeModel.findOne().lean(),
       BlogModel.findOne().lean(),
       CoursesModel.findOne().lean(),
@@ -96,22 +75,25 @@ export const revalidate = 3600;
 
 export default async function RootLayout({ children }) {
   const initialData = await getLayoutInitialData();
-  const rawHeroImg = initialData?.homeData?.hero?.[0]?.bgImage || "/images/weekend-ux-hero-bg-template.webp";
+  const rawHeroImg = initialData?.homeData?.hero?.[0]?.image || initialData?.homeData?.hero?.[0]?.bgImage || "/images/home-hero-slide-1.png";
   const heroPreloadUrl = rawHeroImg.includes("cloudinary.com")
     ? getOptimizedCloudinaryUrl(rawHeroImg, { width: 768, quality: "50", format: "auto", crop: "fill" })
     : rawHeroImg;
   const heroSrcSet = rawHeroImg.includes("cloudinary.com")
     ? [160, 240, 320, 380, 420, 480, 540, 600, 680, 768, 900, 1080, 1280]
-        .map((w) => `${getOptimizedCloudinaryUrl(rawHeroImg, { width: w, height: Math.round(w * 0.5625), quality: "50", format: "auto", crop: "fill" })} ${w}w`)
-        .join(", ")
+      .map((w) => `${getOptimizedCloudinaryUrl(rawHeroImg, { width: w, height: Math.round(w * 0.5625), quality: "50", format: "auto", crop: "fill" })} ${w}w`)
+      .join(", ")
     : null;
 
   return (
     <html
       lang="en"
-      className={`${urbanist.variable} ${playfair.variable} ${inter.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <meta name="google-site-verification" content="ZLmPVw4g_R1qW8RG-gKME8X1dzCVMFXrLK2thxvD2rY" />
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />

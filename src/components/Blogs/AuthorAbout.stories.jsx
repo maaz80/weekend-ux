@@ -8,13 +8,29 @@ export default {
      },
 };
 
-
 export const Default = {
      args: {
           author: {
-               name: "Maaz Shakeel",
-               role: "Lead UI/UX Designer & Educator",
-               bio: "Passionate about creating intuitive digital experiences and mentoring aspiring designers.",
+               name: "Rameshwar Yashwanth",
+               designation: "Senior SEO Manager",
+               bio: "Rameshwar Yashwanth is a Senior SEO Manager & Growth Consultant with 7+ years of experience in organic growth, GEO, content strategy, and technical SEO.",
+               avatar: "/images/hero-bg.webp",
+          },
+     },
+};
+
+export const WithReviewer = {
+     args: {
+          author: {
+               name: "Rameshwar Yashwanth",
+               designation: "Senior SEO Manager",
+               bio: "Rameshwar Yashwanth is a Senior SEO Manager & Growth Consultant with 7+ years of experience in organic growth, GEO, content strategy, and technical SEO. With over 6 years in EdTech, he brings expertise in commerce education, K-12 learning, and technology-based education, helping brands grow their search visibility and revenue.",
+               avatar: "/images/hero-bg.webp",
+          },
+          reviewer: {
+               name: "CA Sandesh C H",
+               designation: "Faculty of ArivuPro",
+               bio: "CA Sandesh C H is a professional course trainer in CA, CS, ACCA, and CIMA, associated with Christ University, GLA University, ICAI, and ArivuPro Academy, specializing in accounting and finance education.",
                avatar: "/images/hero-bg.webp",
           },
      },

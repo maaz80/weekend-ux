@@ -28,9 +28,8 @@ const TypographyDoc = () => {
      };
 
      const fontFamilies = [
-          { name: "Playfair Display", type: "Editorial Display Headings", usage: "H1 Hero Titles, H2 Section Display Titles", sample: "Playfair Display Serif", fontClass: "font-playfair font-bold text-2xl" },
-          { name: "Urbanist", type: "Primary UI & Body Sans-Serif", usage: "Sub-taglines, Card Headers, Paragraphs, Buttons", sample: "Urbanist Clean Sans", fontClass: "font-urbanist font-bold text-2xl" },
-          { name: "Inter", type: "Technical UI & Form Inputs", usage: "Form Inputs, Data Tables, Code Snippets, Badges", sample: "Inter Technical Sans", fontClass: "font-inter font-semibold text-2xl" }
+          { name: "Oswald", type: "Display Headings", usage: "Hero and section headings", sample: "Oswald Display", fontClass: "font-Oswald font-bold text-2xl" },
+          { name: "Barlow", type: "UI & Body", usage: "Sub-taglines, cards, paragraphs, buttons, and forms", sample: "Barlow Sans", fontClass: "font-Barlow font-bold text-2xl" }
      ];
 
      const typographyData = [
@@ -40,16 +39,16 @@ const TypographyDoc = () => {
                class: "eyebrow-tagline",
                tag: "SPAN",
                name: "Sub-Tagline Eyebrow",
-               fontFamily: "Urbanist, sans-serif",
+               fontFamily: "Barlow, sans-serif",
                mobileSize: "11px",
                desktopSize: "13px",
                lineHeight: "1rem (16px)",
                weight: "700 (Bold)",
                letterSpacing: "0.45em (7.2px)",
-               colorToken: "var(--color-official) / #FFD400",
+               colorToken: "var(--color-official) / #F7D10A",
                sample: "EXPLORE OUR COURSES & PROGRAMS",
                description: "Uppercase category tagline positioned directly above H1 or H2 titles.",
-               cssCode: `.eyebrow-tagline {\n  font-family: var(--font-urbanist), sans-serif;\n  font-size: 11px;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 0.45em;\n  color: var(--color-official);\n  margin-bottom: 0.5rem;\n}`
+               cssCode: `.eyebrow-tagline {\n  font-family: var(--font-Barlow), sans-serif;\n  font-size: 11px;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 0.45em;\n  color: var(--color-official);\n  margin-bottom: 0.5rem;\n}`
           },
           {
                id: "h1-hero",
@@ -57,7 +56,7 @@ const TypographyDoc = () => {
                class: "h1-hero-title",
                tag: "H1",
                name: "Primary Hero Title",
-               fontFamily: "Playfair Display, serif",
+               fontFamily: "Oswald, serif",
                mobileSize: "22px (leading 40px)",
                desktopSize: "56px (leading 80px)",
                lineHeight: "1.2 - 1.45",
@@ -66,7 +65,7 @@ const TypographyDoc = () => {
                colorToken: "#FFFFFF (Dark BG) / #1C1C1C (Light BG)",
                sample: customText || "Design Skills That Actually Get You Hired.",
                description: "Top-level Hero section H1 header across primary landing pages.",
-               cssCode: `.h1-hero-title {\n  font-family: var(--font-playfair), serif;\n  font-size: 22px;\n  line-height: 2.5rem;\n  color: #ffffff;\n  position: relative;\n  z-index: 50;\n}\n@media (min-width: 768px) { .h1-hero-title { font-size: 38px; line-height: 3.75rem; } }\n@media (min-width: 1536px) { .h1-hero-title { font-size: 56px; line-height: 5rem; } }`
+               cssCode: `.h1-hero-title {\n  font-family: var(--font-Oswald), serif;\n  font-size: 22px;\n  line-height: 2.5rem;\n  color: #ffffff;\n  position: relative;\n  z-index: 50;\n}\n@media (min-width: 768px) { .h1-hero-title { font-size: 38px; line-height: 3.75rem; } }\n@media (min-width: 1536px) { .h1-hero-title { font-size: 56px; line-height: 5rem; } }`
           },
           {
                id: "h2-lg",
@@ -74,7 +73,7 @@ const TypographyDoc = () => {
                class: "h2-section-title-lg",
                tag: "H2",
                name: "Large Display Section Title",
-               fontFamily: "Playfair Display, serif",
+               fontFamily: "Oswald, serif",
                mobileSize: "38px (leading 1.05)",
                desktopSize: "72px (leading 1.05)",
                lineHeight: "1.05 (Tight Display)",
@@ -83,7 +82,7 @@ const TypographyDoc = () => {
                colorToken: "var(--neutral) / #1C1C1C",
                sample: "All You Need To Know",
                description: "High-impact editorial display title used for FAQ, Testimonials, and Related Blogs.",
-               cssCode: `.h2-section-title-lg {\n  font-family: var(--font-playfair), serif;\n  font-size: 38px;\n  line-height: 1.05;\n  color: var(--neutral);\n  text-align: center;\n}\n@media (min-width: 768px) { .h2-section-title-lg { font-size: 58px; } }\n@media (min-width: 1024px) { .h2-section-title-lg { font-size: 72px; } }`
+               cssCode: `.h2-section-title-lg {\n  font-family: var(--font-Oswald), serif;\n  font-size: 38px;\n  line-height: 1.05;\n  color: var(--neutral);\n  text-align: center;\n}\n@media (min-width: 768px) { .h2-section-title-lg { font-size: 58px; } }\n@media (min-width: 1024px) { .h2-section-title-lg { font-size: 72px; } }`
           },
           {
                id: "h2-std",
@@ -91,7 +90,7 @@ const TypographyDoc = () => {
                class: "h2-section-title",
                tag: "H2",
                name: "Standard Section Title",
-               fontFamily: "Playfair Display, serif",
+               fontFamily: "Oswald, serif",
                mobileSize: "32px (leading 1.2)",
                desktopSize: "42px (leading 1.2)",
                lineHeight: "1.2 (Standard)",
@@ -100,7 +99,7 @@ const TypographyDoc = () => {
                colorToken: "#18181B (text-zinc-900)",
                sample: "UX Case Studies by Our Students",
                description: "Standard section header used across Course Details, Programs, and Case Studies.",
-               cssCode: `.h2-section-title {\n  font-family: var(--font-playfair), serif;\n  font-size: 32px;\n  line-height: 1.2;\n  font-weight: 700;\n  color: #18181b;\n}\n@media (min-width: 768px) { .h2-section-title { font-size: 42px; } }`
+               cssCode: `.h2-section-title {\n  font-family: var(--font-Oswald), serif;\n  font-size: 32px;\n  line-height: 1.2;\n  font-weight: 700;\n  color: #18181b;\n}\n@media (min-width: 768px) { .h2-section-title { font-size: 42px; } }`
           },
           {
                id: "h3-card",
@@ -108,7 +107,7 @@ const TypographyDoc = () => {
                class: "h3-card-title",
                tag: "H3",
                name: "Card & Feature Title",
-               fontFamily: "Urbanist, sans-serif",
+               fontFamily: "Barlow, sans-serif",
                mobileSize: "18px (leading 1.35)",
                desktopSize: "24px (leading 1.35)",
                lineHeight: "1.35",
@@ -117,7 +116,7 @@ const TypographyDoc = () => {
                colorToken: "#18181B (text-zinc-900)",
                sample: "Advance Certificate in UI/UX Design",
                description: "Used for Course Cards, Blog Post titles, Feature headers, and Modal titles.",
-               cssCode: `.h3-card-title {\n  font-family: var(--font-urbanist), sans-serif;\n  font-size: 18px;\n  font-weight: 700;\n  line-height: 1.35;\n  color: #18181b;\n}\n@media (min-width: 768px) { .h3-card-title { font-size: 24px; } }`
+               cssCode: `.h3-card-title {\n  font-family: var(--font-Barlow), sans-serif;\n  font-size: 18px;\n  font-weight: 700;\n  line-height: 1.35;\n  color: #18181b;\n}\n@media (min-width: 768px) { .h3-card-title { font-size: 24px; } }`
           },
           {
                id: "body-lead",
@@ -125,7 +124,7 @@ const TypographyDoc = () => {
                class: "body-lead",
                tag: "P",
                name: "Section Subtitle / Lead Paragraph",
-               fontFamily: "Urbanist, sans-serif",
+               fontFamily: "Barlow, sans-serif",
                mobileSize: "15px (leading 22px)",
                desktopSize: "17px (leading 28px)",
                lineHeight: "1.375rem - 1.75rem",
@@ -134,7 +133,7 @@ const TypographyDoc = () => {
                colorToken: "rgba(28, 28, 28, 0.8)",
                sample: "Our students have gone on to build successful careers with leading organizations across diverse industries.",
                description: "Positioned directly under section headings (H2) to provide introductory context.",
-               cssCode: `.body-lead {\n  font-family: var(--font-urbanist), sans-serif;\n  font-size: 15px;\n  line-height: 1.375rem;\n  color: rgba(28, 28, 28, 0.8);\n}\n@media (min-width: 768px) {\n  .body-lead { font-size: 17px; line-height: 1.75rem; }\n}`
+               cssCode: `.body-lead {\n  font-family: var(--font-Barlow), sans-serif;\n  font-size: 15px;\n  line-height: 1.375rem;\n  color: rgba(28, 28, 28, 0.8);\n}\n@media (min-width: 768px) {\n  .body-lead { font-size: 17px; line-height: 1.75rem; }\n}`
           },
           {
                id: "body-text",
@@ -142,7 +141,7 @@ const TypographyDoc = () => {
                class: "body-text",
                tag: "P",
                name: "Standard Body Copy",
-               fontFamily: "Urbanist, sans-serif",
+               fontFamily: "Barlow, sans-serif",
                mobileSize: "14px (leading 26px)",
                desktopSize: "16px (leading 26px)",
                lineHeight: "1.625 (Relaxed)",
@@ -151,17 +150,17 @@ const TypographyDoc = () => {
                colorToken: "#71717A (text-zinc-500)",
                sample: "Learn industry-focused design skills through hands-on mentorship, real-world case studies, and live project reviews.",
                description: "Used for card descriptions, bullet lists, body copy, and standard paragraph text blocks.",
-               cssCode: `.body-text {\n  font-family: var(--font-urbanist), sans-serif;\n  font-size: 14px;\n  line-height: 1.625;\n  color: #71717a;\n}\n@media (min-width: 768px) { .body-text { font-size: 16px; } }`
+               cssCode: `.body-text {\n  font-family: var(--font-Barlow), sans-serif;\n  font-size: 14px;\n  line-height: 1.625;\n  color: #71717a;\n}\n@media (min-width: 768px) { .body-text { font-size: 16px; } }`
           }
      ];
 
      const dosAndDonts = [
           {
                title: "Heading Font Family Pairing",
-               doText: "Use Playfair Display for editorial section titles (H1/H2) paired with Urbanist for body paragraphs.",
-               dontText: "Don't use Playfair Display for small body paragraphs, buttons, or technical UI inputs.",
-               doSample: "Playfair Display H2 + Urbanist Body Copy",
-               dontSample: "Playfair Display used for small 12px input labels"
+               doText: "Use Oswald for editorial section titles (H1/H2) paired with Barlow for body paragraphs.",
+               dontText: "Don't use Oswald for small body paragraphs, buttons, or technical UI inputs.",
+               doSample: "Oswald H2 + Barlow Body Copy",
+               dontSample: "Oswald used for small 12px input labels"
           },
           {
                title: "Sub-Tagline Letter Spacing",
@@ -175,7 +174,7 @@ const TypographyDoc = () => {
      const filteredItems = typographyData.filter(item => activeTab === "all" || item.category === activeTab);
 
      return (
-          <div className="bg-[#F8F9FA] text-[#1C1C1C] min-h-screen p-4 sm:p-8 lg:p-12 text-left font-urbanist antialiased">
+          <div className="bg-[#F8F9FA] text-[#1C1C1C] min-h-screen p-4 sm:p-8 lg:p-12 text-left font-Barlow antialiased">
                <div className="max-w-7xl mx-auto space-y-10">
 
                     {/* TOP HERO BANNER */}
@@ -190,7 +189,7 @@ const TypographyDoc = () => {
                                              Typography Specification
                                         </span>
                                    </div>
-                                   <h1 className="font-playfair text-3xl sm:text-5xl font-bold text-neutral tracking-tight mb-3">
+                                   <h1 className="font-Oswald text-3xl sm:text-5xl font-bold text-neutral tracking-tight mb-3">
                                         Typography Scale & Font Hierarchy
                                    </h1>
                                    <p className="text-zinc-500 text-sm sm:text-base max-w-3xl leading-relaxed">

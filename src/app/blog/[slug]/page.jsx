@@ -1,5 +1,6 @@
 import { cache } from "react";
 import BlogDetailsView from "./Details";
+import BlogHero from "@/components/Blogs/BlogHero";
 // import Testimonials from "@/components/Home/Testimonials/Testimonials";
 import RelatedBlogs from "@/components/RelatedBlogs";
 import Image from "next/image";
@@ -10,6 +11,8 @@ import { generatePageMetadata, getPageSEOData } from "@/utils/seo";
 import { buildCanonicalUrl, getSiteUrl } from "@/utils/siteUrl";
 import SchemaRenderer from "@/components/SchemaRenderer";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 export const dynamicParams = true;
 
 const staticBlogSlugs = [
@@ -35,7 +38,7 @@ export async function generateStaticParams() {
 const getBlogData = cache(async (slug) => {
      try {
           await connectDB();
-          const blogPage = await Blog.findOne().select("blogs authorTemplates").lean();
+          const blogPage = await Blog.findOne().select("blogs authorTemplates reviewerTemplates").lean();
           if (blogPage) {
                const blog = blogPage.blogs.find(b => b.slug === slug);
                if (blog) {
@@ -58,6 +61,26 @@ const getBlogData = cache(async (slug) => {
                               };
                          }
                     }
+
+                    if (!blogData.reviewer?.avatar && blogData.reviewer?.name) {
+                         const reviewerName = blogData.reviewer?.name?.trim().toLowerCase();
+                         const matchingReviewerTemplate = blogPage.reviewerTemplates?.find(
+                              (template) => {
+                                   const templateName = template.name?.trim().toLowerCase();
+                                   return template.avatar && reviewerName && templateName &&
+                                        (templateName === reviewerName ||
+                                             templateName.startsWith(`${reviewerName} `) ||
+                                             reviewerName.startsWith(`${templateName} `));
+                              }
+                         );
+                         if (matchingReviewerTemplate) {
+                              blogData.reviewer = {
+                                   ...blogData.reviewer,
+                                   avatar: matchingReviewerTemplate.avatar
+                              };
+                         }
+                    }
+
                     return blogData;
                }
           }
@@ -118,13 +141,13 @@ export default async function BlogSlugPage({ params }) {
           const displayDesc = seo?.description || "The link you followed may be broken, or the page may have been removed.";
 
           return (
-               <div className="min-h-screen bg-neutral text-white flex flex-col items-center justify-center font-urbanist px-4 text-center">
-                    <h1 className="text-6xl font-bold font-playfair text-official mb-4">404</h1>
+               <div className="min-h-screen bg-neutral text-white flex flex-col items-center justify-center font-Barlow px-4 text-center">
+                    <h1 className="text-6xl font-bold font-Oswald text-official mb-4">404</h1>
                     <h2 className="text-2xl font-semibold mb-2">{displayTitle}</h2>
                     <p className="text-zinc-400 max-w-md mb-6">
                          {displayDesc}
                     </p>
-                    <a href="/" className="px-6 py-3 bg-official text-neutral rounded-lg font-medium hover:opacity-90 transition-all">
+                    <a href="/" className="px-6 py-3 bg-official text-neutral rounded-lg font-bold hover:opacity-90 transition-all">
                          Go to Homepage
                     </a>
                </div>
@@ -136,32 +159,10 @@ export default async function BlogSlugPage({ params }) {
           : "Explore Our Blogs";
 
      return (
-          <div className="min-h-screen bg-white text-white font-urbanist flex flex-col relative pt-15 md:pt-8">
+          <div className="min-h-screen bg-neutral text-white font-Barlow flex flex-col relative">
                <Breadcrumb />
                {/* Hero Header Section */}
-               <section className="relative min-h-70 md:h-114 w-full flex flex-col bg-zinc-950 overflow-hidden" data-navbar-light="true" id='blog-details-hero'>
-                    <Image
-                         src="/images/weekend-ux-blogs-hero-bg.webp"
-                         alt="weekend-ux-policy-hero-bg"
-                         fill
-                         sizes="100vw"
-                         priority
-                         fetchPriority="high"
-                         className="object-cover object-center opacity-65 z-0"
-                    />
-
-                    {/* Spacer to clear fixed Navbar and Breadcrumb */}
-                    <div className="h-30 sm:h-34 md:h-40 w-full shrink-0" aria-hidden="true" />
-
-                    {/* Content dynamically centered in remaining visible space */}
-                    <div className="flex-1 flex items-center justify-center px-4 md:px-6 w-full max-w-7xl mx-auto relative z-50 pb-4 md:pb-8">
-                         <h1 className="text-[22px] md:text-[38px] 2xl:text-[56px] leading-8 md:leading-15 2xl:leading-20 text-white font-playfair text-center">
-                              {heroTitle}
-                         </h1>
-                    </div>
-
-                    <Image src="/images/weekend-ux-decorative-diamond.webp" alt="weekend-ux-decorative-diamond" className="w-24 md:w-50 h-auto absolute left-3 md:left-10 -bottom-8 md:-bottom-16 z-30" width={200} height={200} style={{ height: "auto" }} />
-               </section>
+               <BlogHero data={data} heroTitle={heroTitle} />
 
                <SchemaRenderer schemas={data?.schemas} />
 

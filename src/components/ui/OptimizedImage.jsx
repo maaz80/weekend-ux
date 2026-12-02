@@ -32,6 +32,10 @@ export default function OptimizedImage({
      if (!isCloudinary) {
           const fallbackW = width || 420;
           const fallbackH = height || 245;
+          const inlineStyle = {
+               ...(objectFit ? { objectFit } : {}),
+               ...(objectFit === "contain" ? { maxWidth: "100%", height: "auto" } : {})
+          };
           return (
                <img
                     src={imageSrc}
@@ -41,7 +45,7 @@ export default function OptimizedImage({
                     className={`${className}`}
                     loading={loadingMode}
                     decoding="async"
-                    style={objectFit ? { objectFit } : undefined}
+                    style={inlineStyle}
                     fetchPriority={finalFetchPriority}
                />
           );
@@ -85,7 +89,7 @@ export default function OptimizedImage({
      const renderHeight = height || (defaultHeight ? defaultHeight : 245);
      const inlineStyle = {
           ...(objectFit ? { objectFit } : {}),
-          aspectRatio: `${renderWidth} / ${renderHeight}`
+          ...(objectFit === "contain" ? {} : { aspectRatio: `${renderWidth} / ${renderHeight}` })
      };
 
      return (

@@ -70,7 +70,7 @@ export default function Details({
                     }}
                />
 
-               <div className="relative z-10 mx-auto max-w-360 px-5 py-14 md:px-10 md:py-20 xl:px-16">
+               <div className="relative z-10 mx-auto custom-width px-5 py-14 md:px-0 md:py-20">
                     <div className="grid items-start gap-12 lg:grid-cols-[1fr_620px]">
 
                          {/* Left Content */}
@@ -103,17 +103,17 @@ export default function Details({
                   hover:-translate-y-1
                 "
                                    >
-                                        <h3 className={`text-start md:text-center text-[42px] font-semibold leading-none ${cardNumberColor}`}>
+                                        <h3 className={`text-start md:text-start text-[42px] font-semibold leading-none ${cardNumberColor}`}>
                                              {item.number}
                                         </h3>
 
-                                        <p className={`mt-2 text-start md:text-center font-medium ${cardTitleColor}`}>
+                                        <p className={`mt-2 text-start md:text-start font-medium ${cardTitleColor}`}>
                                              {item.title}
                                         </p>
 
                                         <div className={`my-5 h-px ${cardDividerColor}`} />
 
-                                        <p className={`text-sm leading-6 ${cardDescriptionColor} text-start md:text-center`}>
+                                        <p className={`text-sm leading-6 ${cardDescriptionColor} text-start md:text-start`}>
                                              {item.description}
                                         </p>
                                    </div>

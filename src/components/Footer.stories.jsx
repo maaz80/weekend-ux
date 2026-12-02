@@ -61,6 +61,12 @@ export const Default = {
                     title: "Start Your Growth Journey Today!",
                     buttonName: "Explore Programs"
                },
+               trustBadge: {
+                    enabled: true,
+                    rating: "4.9",
+                    reviewsText: "On Google with 300+ reviews",
+                    description: "Recognized by UGC, NIRF ranking holder and approved by AICTE"
+               },
                socials: [
                     { icon: "FaFacebookF", path: "https://www.facebook.com/weekendux/" },
                     { icon: "RiTwitterXLine", path: "https://twitter.com" },

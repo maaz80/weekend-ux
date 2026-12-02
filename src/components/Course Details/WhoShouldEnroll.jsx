@@ -27,15 +27,15 @@ export default function WhoShouldEnroll() {
   ];
 
   return (
-    <section className="w-full bg-official text-neutral font-urbanist relative z-1 py-12 sm:py-16 md:py-20 shadow-sm button-neutral">
+    <section className="w-full bg-official text-neutral font-Barlow relative z-1 py-12 sm:py-16 md:py-20 shadow-sm button-neutral">
       <div className="custom-width px-4 sm:px-6 lg:px-16 mx-auto">
         
         {/* Header */}
         <div className="text-start md:text-center space-y-2.5 max-w-2xl mx-auto mb-4 md:mb-12">
-          <h2 className="font-playfair h2-section-title text-zinc-900">
+          <h2 className="font-Oswald h2-section-title text-zinc-900">
             This course is <span className="text-white font-semibold italic">ideal for</span>
           </h2>
-          <p className="font-urbanist para font-semibold">
+          <p className="font-Barlow para font-semibold">
             Real stories and tailored learning tracks for professionals and learners aiming to advance their careers.
           </p>
         </div>
@@ -55,7 +55,7 @@ export default function WhoShouldEnroll() {
                 </div>
 
                 {/* Card Title */}
-                <h3 className="font-urbanist font-extrabold text-base sm:text-base tracking-wider uppercase text-[#18181b] leading-snug">
+                <h3 className="font-Barlow font-extrabold text-base sm:text-base tracking-wider uppercase text-[#18181b] leading-snug">
                   {card.title}
                 </h3>
 
@@ -63,7 +63,7 @@ export default function WhoShouldEnroll() {
                 <div className="w-8 h-0.5 bg-official my-3.5 rounded-full group-hover:w-12 transition-all duration-300" />
 
                 {/* Description */}
-                <p className="font-urbanist para font-medium">
+                <p className="font-Barlow para font-medium">
                   {card.description}
                 </p>
               </div>

@@ -24,7 +24,7 @@ export default function CallCard({
 
                <div className="absolute inset-0 p-4 flex flex-col justify-between">
                     <div>
-                         <h3 className={`font-playfair text-[34px] leading-[1.1] ${titleColor}`}>
+                         <h3 className={`font-Oswald text-[34px] leading-[1.1] ${titleColor}`}>
                               {title}
                          </h3>
 
@@ -48,7 +48,7 @@ export default function CallCard({
 <div className="absolute inset-0 p-4 flex flex-col justify-between">
 
      <div>
-          <h2 className="font-playfair text-white text-[34px] leading-[1.1]">
+          <h2 className="font-Oswald text-white text-[34px] leading-[1.1]">
                Design is more than just being creative!
           </h2>
 

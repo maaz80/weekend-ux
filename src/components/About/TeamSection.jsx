@@ -71,11 +71,11 @@ const TeamSection = ({
 
                          {/* LEFT CONTENT */}
                          <div>
-                              {/* <span className={`font-urbanist subheading`}>
+                              {/* <span className={`font-Barlow subheading`}>
                                    {title}
                               </span> */}
 
-                              <h2 className={`font-playfair h2-section-title`}>
+                              <h2 className={`font-Oswald h2-section-title`}>
                                    {startheading}
                                    <br />
                                    {midheading && (
@@ -86,7 +86,7 @@ const TeamSection = ({
                                    {endheading && <>{endheading.startsWith(" ") ? "" : " "}{endheading}</>}
                               </h2>
 
-                              <p className={`mt-3 md:mt-6 max-w-[320px] font-urbanist para`}>
+                              <p className={`mt-3 md:mt-6 max-w-[320px] font-Barlow para`}>
                                    {description}
                               </p>
                          </div>
@@ -107,11 +107,11 @@ const TeamSection = ({
 
                                         {/* Content */}
                                         <div className="absolute bottom-0 left-0 right-0 p-6 z-10 filter blur-2xl select-none pointer-events-none">
-                                             <h3 className={`font-urbanist text-[28px] font-medium ${cardNameColor}`}>
+                                             <h3 className={`font-Barlow text-[28px] font-medium ${cardNameColor}`}>
                                                   {member.name}
                                              </h3>
 
-                                             <p className={`mt-1 font-urbanist text-[15px] ${cardRoleColor}`}>
+                                             <p className={`mt-1 font-Barlow text-[15px] ${cardRoleColor}`}>
                                                   {member.role}
                                              </p>
                                         </div>

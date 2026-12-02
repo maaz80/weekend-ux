@@ -161,12 +161,12 @@ export default function MeetTheTrainer({ data }) {
   }, [maxIndex]);
 
   return (
-    <section className="w-full bg-[#F8F6EE] py-10 sm:py-16 md:py-20 border-b border-zinc-200/80 font-urbanist button-neutral">
+    <section className="w-full bg-[#F8F6EE] py-10 sm:py-16 md:py-20 border-b border-zinc-200/80 font-Barlow button-neutral">
       <div className="custom-width px-4 sm:px-6 lg:px-16 mx-auto">
         
         {/* Section Header */}
         <div className="text-start md:text-center space-y-2.5 max-w-2xl mx-auto mb-5 md:mb-14">
-          <h2 className="font-playfair h2-section-title text-zinc-900 mt-2">
+          <h2 className="font-Oswald h2-section-title text-zinc-900 mt-2">
             {titleSplit > 0 ? (
               <>
                 {title.slice(0, titleSplit)}{" "}
@@ -174,7 +174,7 @@ export default function MeetTheTrainer({ data }) {
               </>
             ) : title}
           </h2>
-          <p className="font-urbanist para">
+          <p className="font-Barlow para">
             {subtitle}
           </p>
         </div>
@@ -221,7 +221,7 @@ export default function MeetTheTrainer({ data }) {
                   <div className="space-y-2.5">
                     {/* Name + GitHub/LinkedIn Icon (GitHub / LinkedIn icon blurred) */}
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-playfair font-bold text-2xl sm:text-3xl text-black group-hover:text-official transition-colors">
+                      <h3 className="font-Oswald font-bold text-2xl sm:text-3xl text-black group-hover:text-official transition-colors">
                         {trainer.name || "Trainer Name"}
                       </h3>
                       {(trainer.github || trainer.linkedin) && (
@@ -238,18 +238,18 @@ export default function MeetTheTrainer({ data }) {
                     </div>
 
                     {/* Role Tag */}
-                    <p className="text-lg font-extrabold uppercase tracking-wider text-black/90 font-urbanist">
+                    <p className="text-lg font-extrabold uppercase tracking-wider text-black/90 font-Barlow">
                       {trainer.role || "MENTOR"}
                     </p>
 
                     {/* Bio */}
-                    <p className="font-urbanist para line-clamp-3">
+                    <p className="font-Barlow para line-clamp-3">
                       {trainer.bio || "Experienced industry practitioner and mentor."}
                     </p>
                   </div>
 
                   {/* Footer Rating & Profile Link */}
-                  <div className="pt-3 sm:pt-4 border-t border-zinc-150 flex items-center justify-between text-sm sm:text-sm font-urbanist">
+                  <div className="pt-3 sm:pt-4 border-t border-zinc-150 flex items-center justify-between text-sm sm:text-sm font-Barlow">
                     <div className="flex items-center gap-1.5 font-extrabold text-zinc-900">
                       <span>{trainer.rating || "5.0/5"}</span>
                       <Star size={14} className="fill-amber-400 text-amber-400 shrink-0" />

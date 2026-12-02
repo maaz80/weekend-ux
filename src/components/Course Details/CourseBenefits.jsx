@@ -62,7 +62,7 @@ export default function CourseBenefits({ data }) {
      ) : title;
 
      return (
-          <section className="button-neutral w-full bg-[#F8F6EE] py-10 sm:py-18 md:py-24 font-urbanist border-b border-zinc-200/80 relative z-1">
+          <section className="button-neutral w-full bg-[#F8F6EE] py-10 sm:py-18 md:py-24 font-Barlow border-b border-zinc-200/80 relative z-1">
                <div className="custom-width px-4 sm:px-6 lg:px-16 mx-auto">
                     
                     {/* Header Section */}

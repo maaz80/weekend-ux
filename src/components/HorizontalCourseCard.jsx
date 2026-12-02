@@ -60,7 +60,7 @@ export default function HorizontalCourseCard({ course, unlocked }) {
                                    )}
                               </div>
 
-                              <h3 className="text-xl font-bold text-zinc-900 group-hover:text-official transition-colors line-clamp-2">
+                              <h3 className="text-[19px] font-medium text-zinc-900 group-hover:text-xl group-hover:font-semibold transition-all duration-300 line-clamp-2">
                                    {title}
                               </h3>
 

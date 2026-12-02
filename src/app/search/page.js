@@ -135,11 +135,11 @@ const SearchResultsContent = () => {
      };
 
      return (
-          <div className="min-h-screen bg-neutral text-white font-urbanist flex flex-col relative pt-22 md:pt-12">
+          <div className="min-h-screen bg-neutral text-white font-Barlow flex flex-col relative pt-22 md:pt-12">
                <Breadcrumb />
 
                {/* HERO HEADER - NO OVERLAPPING */}
-               <section className="relative h-56 md:h-80 w-full flex flex-col items-center justify-center bg-zinc-950 text-center overflow-hidden px-4">
+               <section className="relative h-56 md:h-80 w-full flex flex-col items-center justify-center bg-[#0B0B0D] text-center overflow-hidden px-4">
                     <Image
                          src='/images/weekend-ux-policy-hero-bg.webp'
                          alt="weekend-ux-policy-hero-bg"

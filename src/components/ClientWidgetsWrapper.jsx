@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
+import { useHomeData } from "@/context/HomeDataContext";
 import QuickAccessBar from "@/components/QuickAccessBar";
 import CookieBanner from "@/components/CookieBanner";
 import Analytics from "@/components/Analytics";
@@ -14,6 +15,7 @@ const LeadModal = dynamic(() => import("@/components/LeadModal"), { ssr: false }
 
 export default function ClientWidgetsWrapper() {
   const pathname = usePathname();
+  const { footerGlobalData } = useHomeData();
   const isDashboard = pathname?.startsWith("/dashboard") || pathname?.startsWith("/jobs");
   const isCompleteProfile = pathname === "/complete-profile" || pathname?.startsWith("/complete-profile");
 
@@ -26,7 +28,7 @@ export default function ClientWidgetsWrapper() {
       <Analytics />
       <Chatbot />
       <LeadModal />
-      {!isDashboard && !isCompleteProfile && <WhatsAppButton />}
+      {!isDashboard && !isCompleteProfile && <WhatsAppButton settings={footerGlobalData?.floatingWidgets} />}
       {!isDashboard && !isCompleteProfile && <QuickAccessBar />}
       <CookieBanner />
     </>

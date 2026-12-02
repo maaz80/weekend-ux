@@ -26,7 +26,7 @@ export default function FeatureStrip() {
                <div className="mx-auto max-w-95 md:max-w-310 min-h-137.5 md:min-h-104 flex flex-col items-start justify-center">
                     {/* Intro Text */}
                     <div className="max-w-212.5">
-                         <p className="font-playfair text-[22px] leading-[1.55] text-neutral md:text-[26px] lg:text-[32px]">
+                         <p className="font-Oswald text-[22px] leading-[1.55] text-neutral md:text-[26px] lg:text-[32px]">
                               Weekend UX is a hands-on design institute,
                               in-person classes and structured recordings
                               built for people who learn by doing, not
@@ -45,11 +45,11 @@ export default function FeatureStrip() {
                                         {item.icon}
                                    </div>
                                    <div>
-                                        <h2 className="font-playfair text-[22px] leading-tight text-neutral lg:text-[28px]">
+                                        <h2 className="font-Oswald text-[22px] leading-tight text-neutral lg:text-[28px]">
                                              {item.title}
                                         </h2>
 
-                                        <p className="font-playfair text-[22px] leading-tight text-neutral lg:text-[28px]">
+                                        <p className="font-Oswald text-[22px] leading-tight text-neutral lg:text-[28px]">
                                              {item.subtitle}
                                         </p>
                                    </div>

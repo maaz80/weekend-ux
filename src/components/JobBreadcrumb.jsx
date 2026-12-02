@@ -10,7 +10,7 @@ export default function JobBreadcrumb({
     { label: "Job Portal" }
   ],
   textSize = "text-[13px] md:text-[14px]",
-  fontFamily = "font-urbanist",
+  fontFamily = "font-Barlow",
   linkColor = "text-zinc-500 hover:text-zinc-900",
   separatorColor = "text-zinc-400",
   activeColor = "text-zinc-900 font-semibold",

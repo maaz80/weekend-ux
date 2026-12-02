@@ -42,7 +42,7 @@ const getPathForSegment = (segment, originalSegments) => {
 export default function Breadcrumb({
      navBackground = "absolute left-0 w-full z-40 backdrop-blur-xl py-2.5 md:py-3 top-30 md:top-29 select-none",
      textSize = "text-[13px] md:text-[14px]",
-     fontFamily = "font-urbanist",
+     fontFamily = "font-Barlow",
      linkColor = "text-white/70 hover:text-white",
      separatorColor = "text-white/40",
      activeColor = "text-white",

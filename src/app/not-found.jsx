@@ -11,7 +11,7 @@ export default function NotFound() {
           <main
                id="not-found-hero"
                data-navbar-light="true"
-               className="relative min-h-[120vh] overflow-hidden bg-[#191917] bg-cover bg-center text-white flex items-center justify-center py-40 font-urbanist"
+               className="relative min-h-[120vh] overflow-hidden bg-[#0B0B0D] bg-cover bg-center text-white flex items-center justify-center py-40 font-Barlow"
                style={{
                     backgroundImage:
                          "linear-gradient(rgba(0,0,0,0.28), rgba(0,0,0,0.42)), url('/images/weekend-ux-error-bg.webp')",
@@ -23,7 +23,7 @@ export default function NotFound() {
 
                     {/* Error Badge */}
                     <div className="inline-flex items-center gap-2 rounded-full border border-official/30 bg-[#1f1f1b]/60 backdrop-blur-md px-4 py-1.5 mb-6 md:mb-7">
-                         <span className="w-1.75 h-1.75 rounded-full bg-official shadow-[0_0_10px_rgba(255,212,0,0.9)]" />
+                         <span className="w-1.75 h-1.75 rounded-full bg-official shadow-[0_0_10px_rgba(247,209,10,0.9)]" />
 
                          <span className="text-[8px] sm:text-[9px] md:text-[10px] font-bold uppercase tracking-[0.16em] text-official">
                               ERROR 404 • UNRESOLVED WORKSHOP INDEX
@@ -31,7 +31,7 @@ export default function NotFound() {
                     </div>
 
                     {/* Heading */}
-                    <h1 className="font-playfair font-normal text-[42px] sm:text-[52px] md:text-[62px] lg:text-[72px] leading-[1.05] tracking-tight mb-5 md:mb-6">
+                    <h1 className="font-Oswald font-normal text-[42px] sm:text-[52px] md:text-[62px] lg:text-[72px] leading-[1.05] tracking-tight mb-5 md:mb-6">
                          Lost in The{" "}
                          <span className="italic text-official">
                               Archive.
@@ -48,7 +48,7 @@ export default function NotFound() {
                     {/* Button */}
                     <Link
                          href="/courses"
-                         className="inline-flex items-center justify-center rounded-lg bg-official px-7 py-3.5 md:px-8 md:py-4 text-[13px] md:text-sm font-bold text-[#171717] shadow-[0_8px_30px_rgba(255,212,0,0.12)] transition-all duration-300 hover:bg-[#ffe033] hover:shadow-[0_10px_35px_rgba(255,212,0,0.22)] hover:-translate-y-0.5 mb-16 md:mb-40"
+                         className="inline-flex items-center justify-center rounded-lg bg-official px-7 py-3.5 md:px-8 md:py-4 text-[13px] md:text-sm font-bold text-[#171717] shadow-[0_8px_30px_rgba(247,209,10,0.12)] transition-all duration-300 hover:bg-[#ffe033] hover:shadow-[0_10px_35px_rgba(247,209,10,0.22)] hover:-translate-y-0.5 mb-16 md:mb-40"
                     >
                          Back to Active Courses
                     </Link>

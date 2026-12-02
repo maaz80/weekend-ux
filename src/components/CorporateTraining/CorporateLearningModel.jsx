@@ -97,7 +97,7 @@ export default function CorporateLearningModel({ data }) {
 
   return (
     <section
-      className="relative overflow-hidden bg-cover bg-center py-6 sm:py-10 lg:py-14 px-5 sm:px-8 text-[#18181b]"
+      className="relative overflow-hidden bg-cover bg-center py-10 sm:py-10 lg:py-14 px-5 sm:px-8 text-[#18181b]"
       style={{
         backgroundImage: `url('${content.backgroundImage}')`,
       }}
@@ -106,10 +106,10 @@ export default function CorporateLearningModel({ data }) {
       <div className="custom-width mx-auto">
         {/* Section Header */}
         <div className="max-w-3xl mb-12 sm:mb-16">
-          <p className="font-inter text-xs sm:text-sm font-semibold uppercase tracking-[0.45em] text-[#e59b00] mb-2">
+          <p className="font-Barlow text-xs sm:text-sm font-semibold uppercase tracking-[0.45em] text-[#e59b00] mb-2">
             {content.eyebrow}
           </p>
-          <h2 className="font-playfair text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-medium leading-[1.15] text-[#18181b]">
+          <h2 className="font-Oswald text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-medium leading-[1.15] text-[#18181b]">
             {content.headingStart}{" "}
             <span className="italic text-[#f3a800]">{content.headingHighlight}</span>{" "}
             {content.headingEnd}
@@ -126,7 +126,7 @@ export default function CorporateLearningModel({ data }) {
                 <button
                   key={item.id || `${item.title}-${idx}`}
                   onClick={() => setActiveTab(idx)}
-                  className={`w-full text-left px-5 sm:px-6 py-4 rounded-xl font-urbanist text-base sm:text-lg transition-all duration-300 flex items-center justify-between cursor-pointer ${
+                  className={`w-full text-left px-5 sm:px-6 py-4 rounded-xl font-Barlow text-base sm:text-lg transition-all duration-300 flex items-center justify-between cursor-pointer ${
                     isActive
                       ? "bg-[#18181b] text-white font-semibold shadow-md translate-x-1"
                       : "text-[#18181b]/75 hover:text-[#18181b] hover:bg-black/5 font-medium"
@@ -162,7 +162,7 @@ export default function CorporateLearningModel({ data }) {
               {(current.topics || []).map((topic, tIdx) => (
                 <div
                   key={tIdx}
-                  className="flex items-center gap-2.5 text-white/95 font-urbanist text-sm sm:text-[19px] font-medium"
+                  className="flex items-center gap-2.5 text-white/95 font-Barlow text-sm sm:text-[19px] font-medium"
                 >
                   <span className="text-white font-bold text-base">→</span>
                   <span>{topic}</span>

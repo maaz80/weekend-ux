@@ -192,7 +192,7 @@ const Testimonials = ({ data }) => {
 
                {/* Heading */}
 
-                    <h2 className="text-[38px] md:text-[58px] 2xl:text-[72px] leading-10 md:leading-15 2xl:leading-20 font-medium text-center w-[99%] md:w-[60%] mx-auto z-20 relative font-playfair text-neutral">
+                    <h2 className="text-[38px] md:text-[58px] 2xl:text-[72px] leading-10 md:leading-15 2xl:leading-20 font-medium text-center w-[99%] md:w-[60%] mx-auto z-20 relative font-Oswald text-neutral">
                          {data?.startTitle || "What Our"}{" "}
                          <span className="relative inline-block text-official italic font-semibold">
                               {data?.midTitle || "Students"}
@@ -217,7 +217,7 @@ const Testimonials = ({ data }) => {
                          {testimonialsList.map((item, i) => (
                               <div
                                    key={i}
-                                   className="relative min-w-80 md:min-w-100 max-w-80 md:max-w-100 rounded-2xl border border-[#D9D6CE] bg-white/10 p-7 backdrop-blur-sm"
+                                   className="relative flex min-w-80 max-w-80 flex-col justify-between rounded-2xl border border-[#D9D6CE] bg-white/10 p-7 backdrop-blur-sm md:min-w-100 md:max-w-100"
                               >
                                    {/* Stars */}
                                    <div className="flex items-center gap-1 mb-6">

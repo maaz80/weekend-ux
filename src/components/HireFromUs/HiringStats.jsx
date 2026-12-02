@@ -67,12 +67,12 @@ export default function HiringStats({ data }) {
   };
 
   return (
-    <section className="relative isolate overflow-hidden bg-official px-5 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-[68px]">
+    <section className="relative isolate overflow-hidden bg-official px-5 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-17">
       <div className="absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: "url('/images/weekend-ux-hiring-stats-bg.webp')" }} />
-      <div className="mx-auto grid max-w-[1200px] items-center gap-9 lg:grid-cols-[.9fr_1.1fr] lg:gap-12 px-4">
+      <div className="mx-auto grid max-w-300 items-center gap-9 lg:grid-cols-[.9fr_1.1fr] lg:gap-12 px-4">
         <div>
-          <p className="font-inter text-[10px] font-semibold uppercase tracking-[.4em] text-black sm:text-sm mb-3">{content.eyebrow}</p>
-          <h2 className="max-w-150 font-playfair h2-section-title text-[#1B1B1B]">
+          <p className="font-Barlow text-[10px] font-semibold uppercase tracking-[.4em] text-black sm:text-sm mb-3">{content.eyebrow}</p>
+          <h2 className="max-w-150 font-Oswald h2-section-title text-[#1B1B1B]">
             {content.headingStart}{" "}
             <span className="italic text-white">{content.headingHighlight}</span> {content.headingEnd}
           </h2>

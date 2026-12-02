@@ -1,4 +1,5 @@
 import { cache } from "react";
+import Link from "next/link";
 import LocationDetailsView from "@/components/Location/LocationDetailsView";
 import Location from "@/models/Location";
 import connectDB from "@/config/db";
@@ -77,17 +78,47 @@ const getLocationData = cache(async (slug) => {
      try {
           const dbPromise = (async () => {
                await connectDB();
+
+               // 1. Exact match by slug or valid ObjectId
+               const isObjectId = /^[0-9a-fA-F]{24}$/.test(slug);
+               const orQuery = [
+                    { "items.hero.slug": slug },
+                    { "items.slug": slug }
+               ];
+               if (isObjectId) {
+                    orQuery.push({ "items._id": slug });
+               }
+
                const locationDoc = await Location.findOne({
-                    $or: [
-                         { "items.hero.slug": slug },
-                         { "items.slug": slug }
-                    ]
+                    $or: orQuery
                }).select("items").lean();
 
                if (locationDoc && Array.isArray(locationDoc.items)) {
-                    const item = locationDoc.items.find(it => (it.hero?.[0]?.slug === slug || it.slug === slug));
+                    const item = locationDoc.items.find(it => (it.hero?.[0]?.slug === slug || it.slug === slug || (it._id && it._id.toString() === slug)));
                     if (item) return JSON.parse(JSON.stringify(item));
                }
+
+               // 2. Loose match across all locations (handling variations like training-in, in-noida, etc.)
+               const allDocs = await Location.find().select("items").lean();
+               if (Array.isArray(allDocs)) {
+                    const cleanSlug = (slug || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+                    const targetCity = slug.includes("-in-")
+                         ? slug.split("-in-").pop().replace(/[^a-z0-9]/g, "")
+                         : cleanSlug.replace(/^(?:uiux)?(?:design)?(?:course)?(?:training)?(?:in)?/, "");
+
+                    for (const group of allDocs) {
+                         if (Array.isArray(group.items)) {
+                              const match = group.items.find(it => {
+                                   const itSlug = (it.hero?.[0]?.slug || it.slug || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+                                   const itTitle = (it.hero?.[0]?.title || it.title || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+                                   return (itSlug && (itSlug.includes(cleanSlug) || cleanSlug.includes(itSlug))) ||
+                                          (targetCity && (itSlug.includes(targetCity) || itTitle.includes(targetCity)));
+                              });
+                              if (match) return JSON.parse(JSON.stringify(match));
+                         }
+                    }
+               }
+
                return null;
           })();
 
@@ -108,12 +139,13 @@ export async function generateMetadata({ params }) {
           return generatePageMetadata("not-found", "Page Not Found - Weekend UX", "The page you are looking for does not exist.", `/location/${slug}`);
      }
 
-     const title = data.hero?.[0]?.seotitle || data.title || "Location";
-     const description = data.hero?.[0]?.seodescription || data.title;
-     const imageUrl = data.image?.imageurl || "";
+     const hero0 = data.hero?.[0] || {};
+     const title = hero0.seotitle || data.seotitle || hero0.title || data.title || "Location";
+     const description = hero0.seodescription || data.seodescription || hero0.heading || data.title;
+     const imageUrl = hero0.heroImage || hero0.image || data.heroImage || data.image?.imageurl || "";
      const baseUrl = getSiteUrl();
      const pageUrl = buildCanonicalUrl(`/location/${slug}`);
-     const finalImageUrl = imageUrl || `${baseUrl}/images/weekend-ux-blogs-hero-bg.webp`;
+     const finalImageUrl = imageUrl || `${baseUrl}/images/location-details-hero-graphic.png`;
 
      return {
           title,
@@ -152,15 +184,15 @@ export default async function LocationSlugPage({ params }) {
           const displayDesc = seo?.description || "The link you followed may be broken, or the page may have been removed.";
 
           return (
-               <div className="min-h-screen bg-neutral text-white flex flex-col items-center justify-center font-urbanist px-4 text-center">
-                    <h1 className="text-6xl font-bold font-playfair text-official mb-4">404</h1>
+               <div className="min-h-screen bg-neutral text-white flex flex-col items-center justify-center font-Barlow px-4 text-center">
+                    <h1 className="text-6xl font-bold font-Oswald text-official mb-4">404</h1>
                     <h2 className="text-2xl font-semibold mb-2">{displayTitle}</h2>
                     <p className="text-zinc-400 max-w-md mb-6">
                          {displayDesc}
                     </p>
-                    <a href="/" className="px-6 py-3 bg-official text-neutral rounded-lg font-medium hover:opacity-90 transition-all">
+                    <Link href="/" className="px-6 py-3 bg-official text-neutral rounded-lg font-bold hover:opacity-90 transition-all">
                          Go to Homepage
-                    </a>
+                    </Link>
                </div>
           );
      }

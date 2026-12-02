@@ -37,19 +37,19 @@ export default function CorporateOutcomes({ data }) {
 
       <div className="custom-width mx-auto">
         {/* Header Section */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          {/* <p className="font-inter text-xs sm:text-sm font-semibold uppercase tracking-[0.45em] text-[#1a1200] mb-2">
+        <div className="text-left max-w-300 mx-auto mb-6 sm:mb-8">
+          {/* <p className="font-Barlow text-xs sm:text-sm font-semibold uppercase tracking-[0.45em] text-[#1a1200] mb-2">
             Proven Outcomes
           </p> */}
-          <h2 className="font-playfair text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-medium leading-[1.15] text-[#1a1200]">
+          <h2 className="font-Oswald max-w-3xl text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-medium leading-[1.15] text-[#1a1200]">
             {content.headingStart}{" "}
-            <span className="italic font-playfair text-white">{content.headingHighlight}</span>{" "}
+            <span className="italic font-Oswald text-white">{content.headingHighlight}</span>{" "}
             {content.headingEnd}
           </h2>
         </div>
 
         {/* 3 Outcome Cards matching image-3.png */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-7xl mx-auto px-1 md:px-3">
           {content.cards.map((item, idx) => {
             const Icon = icons[item.icon] || Award;
             return (
@@ -61,10 +61,10 @@ export default function CorporateOutcomes({ data }) {
                   <Icon className="w-7 h-7 stroke-[2.2]" />
                 </div>
                 <div>
-                  <span className="font-urbanist text-4xl sm:text-5xl font-bold text-[#1a1200] leading-none block">
+                  <span className="font-Barlow text-4xl sm:text-5xl font-bold text-[#1a1200] leading-none block">
                     {item.value}
                   </span>
-                  <span className="font-urbanist text-xs sm:text-sm font-semibold text-[#1a1200]/85 mt-1.5 leading-snug block">
+                  <span className="font-Barlow text-xs sm:text-sm font-semibold text-[#1a1200]/85 mt-1.5 leading-snug block">
                     {item.label}
                   </span>
                 </div>

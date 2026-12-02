@@ -3,15 +3,43 @@ import mongoose from "mongoose";
 const blogSchema = new mongoose.Schema({
      hero: {
           starttitle: String,
-          endtitle: String
+          endtitle: String,
+          image: String,
+          heroImage: String,
+          alt: String
      },
      featuredblogs: {
           starttitle: String,
           endtitle: String
 
      },
+     authorTemplates: [{
+          id: String,
+          label: String,
+          name: String,
+          designation: String,
+          bio: String,
+          avatar: String,
+          twitter: String,
+          linkedin: String
+     }],
+     reviewerTemplates: [{
+          id: String,
+          label: String,
+          name: String,
+          designation: String,
+          bio: String,
+          avatar: String
+     }],
      blogs: [{
           image: String,
+          heroImage: String,
+          category: String,
+          badge: String,
+          heroStartHeading: String,
+          heroMidHeading: String,
+          overview: String,
+          buttonText: String,
           alt: String,
           title: String,
           seotitle: String,
@@ -36,6 +64,21 @@ const blogSchema = new mongoose.Schema({
                     ques: String,
                     ans: String
                }]
+          },
+          author: {
+               name: String,
+               designation: String,
+               bio: String,
+               avatar: String,
+               twitter: String,
+               linkedin: String,
+               updatedDate: String
+          },
+          reviewer: {
+               name: String,
+               designation: String,
+               bio: String,
+               avatar: String
           }
      }]
 

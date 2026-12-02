@@ -463,7 +463,7 @@ const AuthModal = ({
                                    {authMode === "login" && (
                                         <span
                                              onClick={() => { setAuthMode("signup"); setError(""); setSuccessMessage(""); setOtpSent(false); }}
-                                             className={`font-bold text-black ml-1`}
+                                             className={`font-bold text-blue-700 cursor-pointer underline ml-1`}
                                         >
                                              Sign up
                                         </span>
@@ -471,7 +471,7 @@ const AuthModal = ({
                                    {authMode === "signup" && (
                                         <span
                                              onClick={() => { setAuthMode("login"); setError(""); setSuccessMessage(""); setOtpSent(false); }}
-                                             className={`font-bold text-black ml-1`}
+                                             className={`font-bold text-blue-700 cursor-pointer underline ml-1`}
                                         >
                                              Login
                                         </span>

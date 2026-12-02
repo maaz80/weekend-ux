@@ -29,10 +29,10 @@ export default function SkillsYouWillLearn({ data }) {
   const hasMore = skillsList.length > INITIAL_LIMIT;
 
   return (
-    <section className="w-full bg-white py-10 sm:py-12 border-b border-zinc-100 font-urbanist button-neutral">
+    <section className="w-full bg-white py-10 sm:py-12 border-b border-zinc-100 font-Barlow button-neutral">
       <div className="custom-width px-6 sm:px-6 lg:px-16">
         <div className="space-y-6 text-left">
-          <h2 className="font-playfair h2-section-title text-zinc-900">
+          <h2 className="font-Oswald h2-section-title text-zinc-900">
             {titleSplit > 0 ? (
               <>
                 {title.slice(0, titleSplit)}{" "}

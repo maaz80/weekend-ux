@@ -1,113 +1,145 @@
-import { Building2, Lightbulb, Mail, Network, Phone, UserRound } from "lucide-react";
+"use client";
 
-const fields = [
-  { icon: UserRound, type: "text" },
-  { icon: Mail, type: "email" },
-  { icon: Building2, type: "text" },
-  { icon: Phone, type: "tel" },
-];
+import OptimizedImage from "@/components/ui/OptimizedImage";
+import Link from "next/link";
+import { HiArrowNarrowRight } from "react-icons/hi";
 
-const defaultContent = {
-  eyebrow: "Hire From Us",
-  heading: "Hire Job Ready Curated Candidates at Zero Cost",
-  buttonText: "Start Your Journey",
-  intro: "Weekend UX is a hands-on design school, in-person classes and structured recordings built for people who learn by doing, not watching.",
-  benefits: [
-    "Experience World Class Candidates",
-    "Reduce your hiring time by 80%",
-  ],
-};
+export default function HireHero({
+     data,
+     bgColor = "bg-[#0B0B0D]"
+}) {
+     const badge = data?.badge?.trim() ? data.badge.trim() : "✓";
+     const subheading = (data?.subheading?.trim() || data?.eyebrow?.trim()) || "HIRE FROM US";
 
-const formContent = {
-  title: "Hire Job Ready Professionals At No Cost",
-  buttonText: "Get In Touch",
-  termsText: "By providing your contact details, you agree to our Terms of Use & Privacy Policy",
-  fields: [
-    { label: "Full Name", placeholder: "John Doe" },
-    { label: "Email", placeholder: "example@email.com" },
-    { label: "Company Name", placeholder: "Your company" },
-    { label: "Mobile Number", placeholder: "Enter 10 digit mobile number" },
-  ],
-};
+     // Parse headings with fallbacks
+     let defaultStart = "HIRE JOB-READY";
+     let defaultMid = "DESIGNERS AT ZERO COST";
+     let defaultEnd = "";
 
-function HiringEnquiryForm() {
-  return (
-    <form action="/contact-us" className="relative z-10 w-full max-w-97.5 rounded-xl bg-white px-6 py-7 text-[#252525] shadow-[0_18px_60px_rgba(0,0,0,.22)] sm:px-8">
-      <h2 className="mb-5 text-center font-urbanist text-xl font-bold leading-tight sm:text-[22px]">
-        {formContent.title}
-      </h2>
-      <div className="space-y-3.5">
-        {fields.map(({ icon: Icon, type }, index) => {
-          const field = formContent.fields[index];
-          return (
-            <label key={field.label} className="block text-[13px] font-medium">
-              {field.label}
-              <span className="mt-1.5 flex h-10 items-center gap-2 rounded border border-[#e7e7e7] px-2.5 focus-within:border-[#e4b500]">
-                <Icon size={15} strokeWidth={1.8} className="shrink-0 text-[#777]" aria-hidden="true" />
-                <input required type={type} placeholder={field.placeholder} className="min-w-0 flex-1 bg-transparent text-sm font-normal outline-none placeholder:text-[#aaa]" />
-              </span>
-            </label>
-          );
-        })}
-      </div>
-      <button type="submit" className="mt-5 h-11 w-full rounded-md bg-[#ffd000] text-sm font-semibold text-[#161616] transition hover:bg-[#f4c300]">
-        {formContent.buttonText}
-      </button>
-      <label className="mt-3 flex items-start gap-2 text-[10px] leading-4 text-[#858585]">
-        <input type="checkbox" required defaultChecked className="mt-0.5 accent-[#f3c400]" />
-        <span>{formContent.termsText}</span>
-      </label>
-    </form>
-  );
-}
+     if (data?.startheading?.trim() || data?.midheading?.trim()) {
+          defaultStart = data?.startheading?.trim() || "";
+          defaultMid = data?.midheading?.trim() || "";
+          defaultEnd = data?.endheading?.trim() || "";
+     } else if (data?.heading?.trim()) {
+          const lines = data.heading.split("\n").map(s => s.trim()).filter(Boolean);
+          if (lines.length >= 2) {
+               defaultStart = lines[0];
+               defaultMid = lines.slice(1).join(" ");
+          } else {
+               const words = data.heading.split(" ");
+               if (words.length > 2) {
+                    defaultStart = words.slice(0, 2).join(" ");
+                    defaultMid = words.slice(2).join(" ");
+               } else {
+                    defaultStart = data.heading;
+                    defaultMid = "";
+               }
+          }
+     }
 
-export default function HireHero({ data }) {
-  const content = {
-    ...defaultContent,
-    ...data,
-    benefits: Array.isArray(data?.benefits) ? data.benefits : defaultContent.benefits,
-  };
+     const startheading = defaultStart;
+     const midheading = defaultMid;
+     const endheading = defaultEnd;
 
-  return (
-    <section className="relative isolate overflow-hidden bg-[#ffd000]">
-      <div data-navbar-light="true" className="absolute inset-x-0 top-0 h-122.5 bg-cover bg-center sm:h-135 lg:h-127.5" style={{ backgroundImage: "linear-gradient(90deg,rgba(0,0,0,.37),rgba(0,0,0,.48)),url('/images/weekend-ux-contact-hero-bg.webp')" }} />
+     const description = (data?.description?.trim() || data?.intro?.trim())
+          ? (data?.description?.trim() || data?.intro?.trim())
+          : "Curated, portfolio-ready candidates trained on real projects. Tell us the role and we'll shortlist for you.";
 
-      <div className="relative mx-auto grid max-w-315 items-start gap-9 pb-10 pt-28 sm:px-8 sm:pt-32 lg:min-h-127.5 lg:grid-cols-[1.2fr_.8fr] lg:gap-12 lg:pb-16 lg:pt-32 px-4">
-        <div className="relative z-10 max-w-165 pt-4 text-white lg:pt-8">
-          <p className="mb-3 font-inter text-[10px] font-semibold uppercase tracking-[.4em] text-[#ffd000] sm:text-xs">{content.eyebrow}</p>
-          <h1 className="max-w-165 font-playfair text-[36px] leading-[1.12] sm:text-5xl lg:text-[56px]">
-            {content.heading}
-          </h1>
-          <a href="#candidate-search" className="mt-6 inline-flex h-11 items-center justify-center rounded-md bg-[#ffd000] px-6 text-sm font-medium text-[#191919] transition hover:bg-[#f3c400]">
-            {content.buttonText}
-          </a>
-        </div>
-        <div className="flex justify-center lg:absolute lg:right-16 lg:top-32 lg:z-20 lg:w-97.5 lg:justify-end">
-          <HiringEnquiryForm />
-        </div>
-      </div>
+     const buttonText = (data?.buttonText?.trim() || data?.buttonName?.trim()) || "START YOUR JOURNEY";
+     const buttonLink = data?.buttonLink?.trim() ? data.buttonLink.trim() : "/contact-us";
+     const image = (data?.image?.trim() || data?.backgroundImage?.trim() || data?.bgImage?.trim()) || "/images/hire-from-us-hero-graphic.png";
 
-      <div className="relative z-10 mx-auto max-w-315 px-5 pb-12 pt-6 md:pt-26 sm:px-8 sm:pb-14 lg:mx-0 lg:max-w-237.5 lg:px-26 lg:pb-26">
-        <div className="grid lg:grid-cols-1">
-          <div className="flex flex-col gap-8">
-            <p className="max-w-160 font-playfair text-[19px] leading-[1.55] sm:text-[22px] md:text-[26px] text-[#161616]">
-              {content.intro}
-            </p>
-            <div className="flex flex-col gap-5 text-[#171717] sm:flex-row sm:items-center sm:gap-8">
-              <div className="flex items-center gap-3 font-playfair text-lg font-medium leading-tight sm:max-w-95 lg:text-[28px]">
-                <Lightbulb className="h-9 w-9 shrink-0" strokeWidth={2.5} aria-hidden="true" />
-                <span>{content.benefits[0] || ""}</span>
-              </div>
-              <div className="hidden h-12 w-px bg-black/40 sm:block" />
-              <div className="flex items-center gap-3 font-playfair text-lg font-medium leading-tight sm:max-w-130 lg:text-[28px]">
-                <Network className="h-9 w-9 shrink-0" strokeWidth={2.5} aria-hidden="true" />
-                <span>{content.benefits[1] || ""}</span>
-              </div>
-            </div>
-          </div>
-          <div className="hidden lg:block" />
-        </div>
-      </div>
-    </section>
-  );
+     return (
+          <section
+               id="hire-hero"
+               data-navbar-light="true"
+               className={`relative overflow-hidden text-white select-none ${bgColor} min-h-145 md:min-h-140 md:h-120 flex items-center pt-24 md:pt-36`}
+          >
+               <div className="relative w-full custom-width mx-auto py-12 md:pt-0">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                         {/* Left Column: Text & Content */}
+                         <div className="lg:col-span-6 xl:col-span-7 flex flex-col justify-center">
+                              {/* Circle Badge + Subheading */}
+                              <div className="flex items-center gap-3 mb-5">
+                                   <span
+                                        style={{ fontFamily: "'Barlow', sans-serif" }}
+                                        className="w-6 md:w-8 h-6 md:h-8 rounded-full bg-official text-[#0B0B0D] font-Barlow font-bold text-xs sm:text-sm flex items-center justify-center uppercase tracking-tight shrink-0 shadow-sm"
+                                   >
+                                        {badge}
+                                   </span>
+                                   <span
+                                        style={{ fontFamily: "'Barlow', sans-serif" }}
+                                        className="font-Barlow text-[13px] md:text-[17px] font-medium text-white tracking-[0.14em] uppercase"
+                                   >
+                                        {subheading}
+                                   </span>
+                              </div>
+
+                              {/* Heading: Oswald 76px Bold */}
+                              <h1
+                                   style={{ fontFamily: "'Oswald', serif" }}
+                                   className="font-Oswald font-bold text-[38px] lg:text-[54px] leading-[1.03] tracking-tight uppercase"
+                              >
+                                   {startheading && (
+                                        <span style={{ fontFamily: "'Oswald', serif" }} className="block text-white">
+                                             {startheading}
+                                        </span>
+                                   )}
+                                   {midheading && (
+                                        <span style={{ fontFamily: "'Oswald', serif" }} className="block text-official">
+                                             {midheading}
+                                        </span>
+                                   )}
+                                   {endheading && (
+                                        <span style={{ fontFamily: "'Oswald', serif" }} className="block text-white">
+                                             {endheading}
+                                        </span>
+                                   )}
+                              </h1>
+
+                              {/* Yellow Accent Bar */}
+                              <div className="w-14 h-1 bg-official rounded-full mt-4 mb-5" />
+
+                              {/* Paragraph Description: Barlow 20px Regular #C9CAD0 */}
+                              <p
+                                   style={{ fontFamily: "'Barlow', sans-serif" }}
+                                   className="font-Barlow font-normal text-base sm:text-lg md:text-[19px] text-[#C9CAD0] leading-relaxed max-w-xl mb-8"
+                              >
+                                   {description}
+                              </p>
+
+                              {/* Button: Barlow 20px Bold #0B0B0D on #F7D10A */}
+                              <div>
+                                   <Link
+                                        href={buttonLink}
+                                        style={{ fontFamily: "'Barlow', sans-serif" }}
+                                        className="w-full md:w-69.75 h-14 flex items-center justify-center gap-3 rounded-lg bg-official hover:bg-[#FFE033] text-[#0B0B0D] font-Barlow font-bold text-base md:text-[18px] tracking-wide uppercase transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-official/15"
+                                   >
+                                        <span>{buttonText}</span>
+                                        <HiArrowNarrowRight className="w-6 h-6" />
+                                   </Link>
+                              </div>
+                         </div>
+
+                         {/* Right Column: Slide Image / Illustration */}
+                         <div className="lg:col-span-6 xl:col-span-5 flex items-center justify-center w-full">
+                              <div className="relative w-full max-w-140 flex items-center justify-center p-2 sm:p-0">
+                                   <OptimizedImage
+                                        src={image}
+                                        alt={`${startheading} ${midheading}`}
+                                        width={700}
+                                        height={500}
+                                        objectFit="contain"
+                                        crop="fit"
+                                        className="w-full h-auto max-h-[340px] md:max-h-[380px] lg:max-h-[420px] object-contain object-center drop-shadow-2xl transition-transform duration-700 ease-out"
+                                        priority={true}
+                                        fetchPriority="high"
+                                        fallbackSrc="/images/hire-from-us-hero-graphic.png"
+                                   />
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </section>
+     );
 }

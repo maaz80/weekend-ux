@@ -15,7 +15,7 @@ const Button = ({
           dark: "bg-neutral text-white text-[13px] md:text-base",
           empty:"bg-transparent text-official hover:bg-official hover:text-neutral border-official border",
      };
-
+"h-12 px-8 w-full md:w-auto bg-official text-neutral hover:bg-official/80 font-bold text-sm rounded-md inline-flex items-center justify-center transition-all duration-300 cursor-pointer shrink-0 gap-2"
      const sizes = {
           sm: "px-3 h-8 text-[11px] font-semibold rounded-[6px]",
           md: "px-6 h-12 text-sm rounded-[6px]",

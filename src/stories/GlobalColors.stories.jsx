@@ -32,7 +32,7 @@ const ColorPaletteDoc = () => {
                title: "1. Brand Identity Colors",
                description: "Core brand color tokens powering primary CTA buttons, active state indicators, and signature yellow highlights.",
                colors: [
-                    { name: "Brand Yellow (Official)", hex: "#FFD400", rgb: "rgb(255, 212, 0)", variable: "var(--color-official)", class: "bg-official", textClass: "text-neutral", wcag: "AAA (On Dark)", contrastRatio: "14.2:1", usage: "Primary Action Buttons, Active Tab Badges, Highlight Spans" },
+                    { name: "Brand Yellow (Official)", hex: "#F7D10A", rgb: "rgb(247, 209, 10)", variable: "var(--color-official)", class: "bg-official", textClass: "text-neutral", wcag: "AAA (On Dark)", contrastRatio: "11.43:1", usage: "Primary Action Buttons, Active Tab Badges, Highlight Spans" },
                     { name: "Yellow Brand Dark", hex: "#FFB500", rgb: "rgb(255, 181, 0)", variable: "var(--bg-yellow-brand)", class: "bg-[#FFB500]", textClass: "text-neutral", wcag: "AA Compliant", contrastRatio: "11.8:1", usage: "Hover States, Dark Yellow Accents & Star Icons" },
                     { name: "Yellow Light Tint", hex: "#FFF583", rgb: "rgb(255, 245, 131)", variable: "var(--bg-yellow-light)", class: "bg-[#FFF583]", textClass: "text-neutral", wcag: "AA Compliant", contrastRatio: "16.4:1", usage: "Subtle Yellow Container Fills & Highlight Badges" }
                ]
@@ -76,7 +76,7 @@ const ColorPaletteDoc = () => {
      const dosAndDonts = [
           {
                title: "CTA Buttons & High-Contrast Pairing",
-               doText: "Use Official Yellow (#FFD400) for primary CTA buttons with dark text (#1C1C1C) for maximum contrast (14.2:1 ratio).",
+               doText: "Use Official Yellow (#F7D10A) for primary CTA buttons with dark text (#1C1C1C) for maximum contrast (14.2:1 ratio).",
                dontText: "Don't use white or light yellow text on Official Yellow buttons as it severely violates WCAG accessibility rules.",
                doPair: { bg: "bg-official", text: "text-neutral", label: "Enquire Now" },
                dontPair: { bg: "bg-official", text: "text-white/70", label: "Enquire Now" }
@@ -91,7 +91,7 @@ const ColorPaletteDoc = () => {
      ];
 
      return (
-          <div className="bg-[#F8F9FA] text-[#1C1C1C] min-h-screen p-4 sm:p-8 lg:p-12 text-left font-urbanist antialiased">
+          <div className="bg-[#F8F9FA] text-[#1C1C1C] min-h-screen p-4 sm:p-8 lg:p-12 text-left font-Barlow antialiased">
                <div className="max-w-7xl mx-auto space-y-10">
 
                     {/* HERO HEADER */}
@@ -106,7 +106,7 @@ const ColorPaletteDoc = () => {
                                              Color Architecture Specification
                                         </span>
                                    </div>
-                                   <h1 className="font-playfair text-3xl sm:text-5xl font-bold text-neutral tracking-tight mb-2">
+                                   <h1 className="font-Oswald text-3xl sm:text-5xl font-bold text-neutral tracking-tight mb-2">
                                         Color System & Token Specification
                                    </h1>
                                    <p className="text-zinc-500 text-sm sm:text-base max-w-3xl leading-relaxed">

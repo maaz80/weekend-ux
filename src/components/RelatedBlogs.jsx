@@ -186,30 +186,32 @@ export default function RelatedBlogs({
 
                {/* Content */}
                <div className={`relative z-10 mx-auto max-w-322 px-5 md:px-8 xl:px-12 ${isBlogDetailsPage
-                    ? "pt-10 pb-[120px] md:pt-20 md:pb-[240px] xl:pt-24 xl:pb-[288px]"
+                    ? "pt-10 pb-30 md:pt-20 md:pb-60 xl:pt-24 xl:pb-72"
                     : "py-10 md:py-20 xl:py-24"
                     }`}>
 
 
                     {/* Heading */}
-                    <div className={`mx-auto max-w-212.5 text-left md:text-center ${pathname === '/' ? 'pt-0' : 'pt-0'}`}>
-                         {/* <span className={`subheading-white font-urbanist text-[11px] font-bold uppercase tracking-[0.45em]`}>
+                    <div className={`mx-auto max-w-300 text-left md:text-left ${pathname === '/' ? 'pt-0' : 'pt-0'}`}>
+                         {/* <span className={`subheading-white font-Barlow text-[11px] font-bold uppercase tracking-[0.45em]`}>
                               {title}
                          </span> */}
 
-                         <h2 className={`font-playfair h2-section-title text-zinc-900 font-medium`}>
+                         <h2 className={`font-Oswald text-left h2-section-title text-zinc-900 font-medium`}>
                               {startheading}{" "}
                               {midheading && <span className={`italic ${titleHighlightColor} font-semibold`}>{midheading}</span>}
                               {/* {endheading && <>{endheading.startsWith(" ") ? "" : " "}{endheading}</>} */}
                          </h2>
 
-                         <p className={`mx-auto font-semibold mt-5 max-w-200 font-urbanist para ${descriptionColor}`}>
-                              {description}
-                         </p>
+                         <div className="max-w-300 mx-auto">
+                              <p className={`font-semibold mt-5 max-w-200 font-Barlow para ${descriptionColor}`}>
+                                   {description}
+                              </p>
+                         </div>
                     </div>
 
                     {/* Blog Grid */}
-                    <div className="mt-7 md:mt-14 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+                    <div className="mt-7 md:mt-8 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
                          {activeBlogs.map((blog) => {
                               const slugOrId = blog.slug || blog._id || blog.id;
                               const imageSrc = blog.image && blog.image.trim() ? blog.image.trim() : "/images/hero-bg.webp";
@@ -233,7 +235,7 @@ export default function RelatedBlogs({
 
                                         {/* Title */}
                                         <div className="mt-2 md:mt-1 flex items-start justify-between gap-4">
-                                             <h2 className={`font-urbanist text-[22px] md:text-[26px] lg:text-[30px] leading-[1.35] line-clamp-2 font-semibold ${blogTitleColor}`}>
+                                             <h2 className={`font-Barlow text-[22px] md:text-[26px] lg:text-[30px] leading-[1.35] line-clamp-2 font-semibold ${blogTitleColor}`}>
                                                   {blog.title}
                                              </h2>
 

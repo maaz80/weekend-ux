@@ -31,11 +31,11 @@ export default function TrustedByLearners() {
   ];
 
   return (
-    <section className="w-full bg-white py-10 sm:py-12 border-b border-zinc-150 font-urbanist button-neutral">
+    <section className="w-full bg-white py-10 sm:py-12 border-b border-zinc-150 font-Barlow button-neutral">
       <div className="custom-width px-4 sm:px-6 lg:px-16 mx-auto text-center space-y-6">
         
         {/* Section Heading */}
-        <h2 className="font-playfair text-2xl sm:text-3xl md:text-[32px] font-extrabold text-zinc-900 leading-tight">
+        <h2 className="font-Oswald text-2xl sm:text-3xl md:text-[32px] font-extrabold text-zinc-900 leading-tight">
           Trusted by millions of learners
         </h2>
 
@@ -47,7 +47,7 @@ export default function TrustedByLearners() {
               className="bg-white border border-zinc-200/90 rounded-2xl px-4.5 py-2.5 sm:px-6 sm:py-3 shadow-2xs hover:shadow-md hover:border-zinc-300 transition-all duration-300 flex items-center gap-2.5 shrink-0"
             >
               {/* Score */}
-              <span className="font-urbanist font-extrabold text-base sm:text-lg text-zinc-900">
+              <span className="font-Barlow font-extrabold text-base sm:text-lg text-zinc-900">
                 {item.score}
               </span>
 
