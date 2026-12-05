@@ -35,7 +35,7 @@ export default function WhatsAppButton({
         aria-label="Whatsapp Icon"
         rel="noopener noreferrer"
         className="whatsapp_cont hover:scale-110 overflow-hidden transition-all cursor-pointer bg-white rounded-full flex items-center justify-center shadow-lg text-neutral"
-        style={{ position: 'fixed', bottom: '8.5rem', right: '1.75rem', zIndex: 99999999, width: '3.75rem', height: '3.75rem' }}
+        style={{ position: 'fixed', bottom: '8.5rem', right: '1.75rem', zIndex: 9990, width: '3.75rem', height: '3.75rem' }}
       >
         <img
           src={iconImage}
@@ -57,7 +57,7 @@ export default function WhatsAppButton({
           position: 'fixed', 
           bottom: '4.5rem', 
           right: '2rem', 
-          zIndex: 99999999, 
+          zIndex: 9990, 
           width: '3.25rem', 
           height: '3.25rem', 
           boxShadow: '0px 4px 16px rgba(0,0,0,0.18)' 

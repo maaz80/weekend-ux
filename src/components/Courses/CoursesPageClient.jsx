@@ -442,8 +442,7 @@ export default function CoursesPageClient({ coursesData }) {
 
                     data-navbar-light="true"
 
-                    className="relative overflow-hidden text-white select-none bg-[#0B0B0D] pt-28 sm:pt-32 md:pt-36 lg:pt-40 pb-8 sm:pb-10 md:pb-14 lg:pb-16 flex items-center"
-
+                    className="relative overflow-hidden text-white select-none bg-[#0B0B0D] pt-36 sm:pt-32 md:pt-36 lg:pt-40 pb-0 sm:pb-10 md:pb-14 lg:pb-16 flex items-center justify-center"
                >
 
                     <div className="relative w-full custom-width mx-auto px-4 sm:px-6 lg:px-16">

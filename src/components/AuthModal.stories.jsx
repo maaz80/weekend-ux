@@ -15,7 +15,19 @@ export default {
           },
           authDecorativeImage: {
                control: "text",
-               description: "Image URL for the left panel illustration",
+               description: "Image URL for the Login modal desktop left panel illustration",
+          },
+          authMobileDecorativeImage: {
+               control: "text",
+               description: "Image URL for the Login modal mobile top banner illustration",
+          },
+          authSignupDecorativeImage: {
+               control: "text",
+               description: "Image URL for the Signup modal desktop left panel illustration",
+          },
+          authSignupMobileDecorativeImage: {
+               control: "text",
+               description: "Image URL for the Signup modal mobile top banner illustration",
           },
           backdropBgColor: {
                control: "select",
@@ -30,12 +42,13 @@ export default {
           modalBgColor: {
                control: "select",
                options: [
+                    "bg-[#F7F6F2]",
                     "bg-white",
                     "bg-zinc-50",
                     "bg-zinc-900",
                     "bg-yellow-50/90"
                ],
-               description: "Modal box background"
+               description: "Modal right panel background"
           },
           titleColor: {
                control: "select",
@@ -60,6 +73,7 @@ export default {
           labelColor: {
                control: "select",
                options: [
+                    "text-[#2A2B30]",
                     "text-neutral-600",
                     "text-neutral-300",
                     "text-zinc-500",
@@ -139,6 +153,17 @@ export default {
                     window.fetch = async function (input, init) {
                          const url = typeof input === "string" ? input : input?.url || "";
                          
+                         if (url.includes("/api/navbar")) {
+                              return new Response(JSON.stringify({
+                                   authDecorativeImage: context.args.authDecorativeImage,
+                                   authMobileDecorativeImage: context.args.authMobileDecorativeImage,
+                                   authSignupDecorativeImage: context.args.authSignupDecorativeImage,
+                                   authSignupMobileDecorativeImage: context.args.authSignupMobileDecorativeImage
+                              }), {
+                                   status: 200,
+                                   headers: { "Content-Type": "application/json" }
+                              });
+                         }
                          if (url.includes("/api/auth/send-otp")) {
                               console.log("Mocked API call: sendAuthOTP for", init?.body);
                               return new Response(JSON.stringify({ success: true, message: "Verification OTP code has been sent to your email" }), {
@@ -167,7 +192,10 @@ export default {
                // Wrap story with mock HomeDataContext
                const mockContextValue = {
                     navbarData: {
-                         authDecorativeImage: context.args.authDecorativeImage
+                         authDecorativeImage: context.args.authDecorativeImage,
+                         authMobileDecorativeImage: context.args.authMobileDecorativeImage,
+                         authSignupDecorativeImage: context.args.authSignupDecorativeImage,
+                         authSignupMobileDecorativeImage: context.args.authSignupMobileDecorativeImage
                     },
                     loading: false
                };
@@ -187,18 +215,21 @@ export const OpenInLoginMode = {
      args: {
           isOpen: true,
           authDecorativeImage: "/images/weekend-ux-login-decorative-image.webp",
-          backdropBgColor: "bg-neutral/50 backdrop-blur-sm",
-          modalBgColor: "bg-white",
-          titleColor: "text-neutral",
-          titleTextSize: "text-2xl",
-          labelColor: "text-neutral-600",
+          authMobileDecorativeImage: "/images/weekend-ux-login-decorative-image.webp",
+          authSignupDecorativeImage: "/images/weekend-ux-login-decorative-image.webp",
+          authSignupMobileDecorativeImage: "/images/weekend-ux-login-decorative-image.webp",
+          backdropBgColor: "bg-black/60 backdrop-blur-sm",
+          modalBgColor: "bg-[#F7F6F2]",
+          titleColor: "text-[#1C1C1C]",
+          titleTextSize: "text-[28px] md:text-[28px]",
+          labelColor: "text-[#2A2B30]",
           inputBgColor: "bg-white",
-          inputTextColor: "text-neutral",
+          inputTextColor: "text-[#1C1C1C]",
           inputBorderColor: "border-zinc-200",
           inputFocusColor: "focus:border-official focus:ring-1 focus:ring-official",
           submitButtonClass: "",
-          toggleTextColor: "text-neutral-600",
-          toggleLinkColor: "text-official hover:underline cursor-pointer font-bold"
+          toggleTextColor: "text-zinc-500",
+          toggleLinkColor: "text-[#1C1C1C] hover:text-zinc-700 underline cursor-pointer font-bold"
      }
 };
 
@@ -206,6 +237,9 @@ export const CustomDarkTheme = {
      args: {
           isOpen: true,
           authDecorativeImage: "/images/weekend-ux-login-decorative-image.webp",
+          authMobileDecorativeImage: "/images/weekend-ux-login-decorative-image.webp",
+          authSignupDecorativeImage: "/images/weekend-ux-login-decorative-image.webp",
+          authSignupMobileDecorativeImage: "/images/weekend-ux-login-decorative-image.webp",
           backdropBgColor: "bg-black/80 backdrop-blur-md",
           modalBgColor: "bg-zinc-900",
           titleColor: "text-white",

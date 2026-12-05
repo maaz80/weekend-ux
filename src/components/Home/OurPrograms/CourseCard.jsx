@@ -26,14 +26,14 @@ export default function CourseCard({ course, setIsModal = false, priority = fals
                className={`${widthClass} rounded-2xl min-h-90 md:min-h-114 bg-white shadow-md transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex flex-col cursor-pointer group relative block ${className}`}
           >
                {/* Image section */}
-               <div className="relative rounded-t-2xl rounded-b-none overflow-hidden h-50 md:h-60.5 w-full bg-zinc-100">
+               <div className="relative rounded-t-2xl rounded-b-none overflow-hidden aspect-2/1 w-full shrink-0 bg-zinc-100">
                     <OptimizedImage
                          src={imageSrc}
                          alt={course?.alt && course.alt.trim() !== course?.title?.trim() ? course.alt : ""}
-                         className="w-full h-full object-fill group-hover:scale-105 transition-transform duration-500"
-                         sizes="(max-width: 640px) 90vw, (max-width: 1024px) 420px, 360px"
-                         width={420}
-                         height={245}
+                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                         sizes="(max-width: 640px) 90vw, (max-width: 1024px) 480px, 420px"
+                         width={600}
+                         height={300}
                          priority={priority}
                          fetchPriority={fetchPriority}
                     />
