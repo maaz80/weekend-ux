@@ -15,7 +15,7 @@ export default function AuthorAbout({ author = {}, reviewer = null }) {
     return (
         <div className="bg-white rounded-2xl p-6 sm:p-8 border border-neutral-200 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
             {/* Card Main Title */}
-            <h3 className="font-Barlow font-bold text-2xl text-[#1C1C1C] mb-6 sm:mb-8">
+            <h3 className="font-Barlow font-bold text-2xl text-[#1C1C1C] mb-3 sm:mb-3.5">
                 {hasReviewer ? "About the authors" : "About the author"}
             </h3>
 
