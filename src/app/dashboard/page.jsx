@@ -195,9 +195,10 @@ export default function StudentDashboardPage() {
      }
 
      const activeSourceData = liveCoursesData || coursesData;
-     const allCourses = Array.isArray(activeSourceData)
+     const rawAllCourses = Array.isArray(activeSourceData)
           ? activeSourceData
           : (activeSourceData?.course || []);
+     const allCourses = rawAllCourses.filter((c) => c?.enabled !== false);
 
      // Split courses into Unlocked (My Courses) vs Locked (Remaining Courses)
      const unlockedCourses = allCourses.filter((c) => isCourseUnlocked(c));

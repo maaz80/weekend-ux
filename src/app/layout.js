@@ -49,13 +49,17 @@ async function getLayoutInitialData() {
       FaqModel.findOne({ pageSlug: "home" }).lean(),
       LocationModel.find().lean()
     ]);
+    const serializedCourses = coursesDoc ? JSON.parse(JSON.stringify(coursesDoc)) : null;
+    if (serializedCourses && Array.isArray(serializedCourses.course)) {
+      serializedCourses.course = serializedCourses.course.filter((c) => c?.enabled !== false);
+    }
     return {
       navbarData: navbarDoc ? JSON.parse(JSON.stringify(navbarDoc)) : null,
       footerGlobalData: footerGlobalDoc ? JSON.parse(JSON.stringify(footerGlobalDoc)) : null,
       footerColumnsData: footerColumnsDocs ? JSON.parse(JSON.stringify(footerColumnsDocs)) : null,
       homeData: homeDoc ? JSON.parse(JSON.stringify(homeDoc)) : null,
       blogsData: blogDoc ? JSON.parse(JSON.stringify(blogDoc)) : null,
-      coursesData: coursesDoc ? JSON.parse(JSON.stringify(coursesDoc)) : null,
+      coursesData: serializedCourses,
       testimonialsData: testimonialDocs ? JSON.parse(JSON.stringify(testimonialDocs)) : null,
       faqData: faqDoc ? JSON.parse(JSON.stringify(faqDoc)) : null,
       locationsData: locationDocs ? JSON.parse(JSON.stringify(locationDocs)) : null,

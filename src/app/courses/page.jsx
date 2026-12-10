@@ -7,7 +7,12 @@ async function getCoursesData() {
      try {
           await connectDB();
           const coursesDoc = await CoursesModel.findOne().lean();
-          return coursesDoc ? JSON.parse(JSON.stringify(coursesDoc)) : null;
+          if (!coursesDoc) return null;
+          const serialized = JSON.parse(JSON.stringify(coursesDoc));
+          if (Array.isArray(serialized.course)) {
+               serialized.course = serialized.course.filter((c) => c?.enabled !== false);
+          }
+          return serialized;
      } catch (e) {
           console.error("Failed to fetch courses data at build time:", e);
           return null;

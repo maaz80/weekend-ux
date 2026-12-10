@@ -324,9 +324,9 @@ export default function CoursesPageClient({ coursesData }) {
 
 
 
-     const coursesList = coursesData?.course && coursesData.course.length > 0
+     const coursesList = Array.isArray(coursesData?.course)
 
-          ? coursesData.course
+          ? coursesData.course.filter((c) => c?.enabled !== false)
 
           : staticCourses;
 

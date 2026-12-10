@@ -30,7 +30,7 @@ export default async function FreeResourcesPage() {
     ]);
     freeResources = content ? JSON.parse(JSON.stringify(content)) : null;
 
-    const allCourses = coursesPage?.course || [];
+    const allCourses = (coursesPage?.course || []).filter((course) => course?.enabled !== false);
     const selectedSlugs = freeResources?.featuredResources?.courseSlugs;
     const selectedCourses = Array.isArray(selectedSlugs) && selectedSlugs.length
       ? allCourses.filter((course) => selectedSlugs.includes(course.slug || course._id.toString()))

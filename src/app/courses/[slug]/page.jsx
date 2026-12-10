@@ -38,8 +38,11 @@ export async function generateStaticParams() {
      const slugsSet = new Set(staticCourseSlugs);
      try {
           await connectDB();
-          const coursesPage = await Courses.findOne().select("course.slug").lean();
-          const dbSlugs = coursesPage?.course?.map((course) => course?.slug).filter(Boolean) || [];
+          const coursesPage = await Courses.findOne().select("course.slug course.enabled").lean();
+          const dbSlugs = coursesPage?.course
+               ?.filter((course) => course?.enabled !== false)
+               ?.map((course) => course?.slug)
+               .filter(Boolean) || [];
           dbSlugs.forEach((s) => slugsSet.add(s));
      } catch (error) {
           console.error("Error generating course static params:", error);
@@ -53,13 +56,24 @@ const getCourseData = cache(async (slug) => {
           await connectDB();
           const coursesPage = await Courses.findOne().lean();
           if (coursesPage && Array.isArray(coursesPage.course) && coursesPage.course.length > 0) {
+               // If the requested slug/id matches a disabled course, return null (404)
+               const exactMatch = coursesPage.course.find(c => c.slug === slug || (c._id && c._id.toString() === slug));
+               if (exactMatch && exactMatch.enabled === false) {
+                    return null;
+               }
+
+               const enabledCourses = coursesPage.course.filter(c => c?.enabled !== false);
+               if (enabledCourses.length === 0) {
+                    return null;
+               }
+
                // 1. Exact match by slug or _id
-               let course = coursesPage.course.find(c => c.slug === slug || (c._id && c._id.toString() === slug));
+               let course = enabledCourses.find(c => c.slug === slug || (c._id && c._id.toString() === slug));
 
                // 2. Loose match by slug substring or title
                if (!course && slug) {
                     const cleanSlug = slug.toLowerCase().replace(/[^a-z0-9]/g, "");
-                    course = coursesPage.course.find(c => {
+                    course = enabledCourses.find(c => {
                          const cSlug = (c.slug || "").toLowerCase().replace(/[^a-z0-9]/g, "");
                          const cTitle = (c.title || "").toLowerCase().replace(/[^a-z0-9]/g, "");
                          return (cSlug && (cSlug.includes(cleanSlug) || cleanSlug.includes(cSlug))) ||
@@ -67,9 +81,9 @@ const getCourseData = cache(async (slug) => {
                     });
                }
 
-               // 3. Fallback to first course in database instead of 404
+               // 3. Fallback to first enabled course in database instead of 404
                if (!course) {
-                    course = coursesPage.course[0];
+                    course = enabledCourses[0];
                }
 
                if (course) {

@@ -62,12 +62,16 @@ const getBlogData = cache(async (slug) => {
                          }
                     }
 
-                    if (!blogData.reviewer?.avatar && blogData.reviewer?.name) {
+                    const rawReviewer = blogData.reviewer || blogData.reviewedBy;
+                    if (rawReviewer) {
+                         blogData.reviewer = rawReviewer;
+                    }
+                    if (blogData.reviewer?.name && (!blogData.reviewer?.avatar || !blogData.reviewer?.profileLink)) {
                          const reviewerName = blogData.reviewer?.name?.trim().toLowerCase();
                          const matchingReviewerTemplate = blogPage.reviewerTemplates?.find(
                               (template) => {
                                    const templateName = template.name?.trim().toLowerCase();
-                                   return template.avatar && reviewerName && templateName &&
+                                   return (template.avatar || template.profileLink) && reviewerName && templateName &&
                                         (templateName === reviewerName ||
                                              templateName.startsWith(`${reviewerName} `) ||
                                              reviewerName.startsWith(`${templateName} `));
@@ -76,7 +80,8 @@ const getBlogData = cache(async (slug) => {
                          if (matchingReviewerTemplate) {
                               blogData.reviewer = {
                                    ...blogData.reviewer,
-                                   avatar: matchingReviewerTemplate.avatar
+                                   avatar: blogData.reviewer.avatar || matchingReviewerTemplate.avatar || "",
+                                   profileLink: blogData.reviewer.profileLink || matchingReviewerTemplate.profileLink || ""
                               };
                          }
                     }

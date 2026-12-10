@@ -9,6 +9,7 @@ const faqCache = {};
 const FAQ = ({
      paddings,
      bottomPadding = "pb-35 md:pb-70",
+     innerClassName = "custom-width mx-auto relative z-50",
      faqData: initialFaqData,
      bgImage = "/images/weekend-ux-faq-bg.webp",
      bgColor = "bg-white",
@@ -119,7 +120,7 @@ const FAQ = ({
                          }}
                     />
                )}
-               <div className="custom-width mx-auto relative z-50">
+               <div className={innerClassName}>
 
                     {/* Heading */}
                     <div className="mx-auto max-w-340.5 text-left mb-10 md:mb-10">

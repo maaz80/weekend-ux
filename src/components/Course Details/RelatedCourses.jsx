@@ -49,15 +49,16 @@ export default function RelatedCourses({ currentSlug, data }) {
      // Safely parse courses array
      const getCourseList = (dataObj) => {
           if (!dataObj) return [];
-          if (Array.isArray(dataObj)) return dataObj;
-          if (Array.isArray(dataObj.course)) return dataObj.course;
-          if (Array.isArray(dataObj.courses)) return dataObj.courses;
-          if (Array.isArray(dataObj.data)) return dataObj.data;
+          if (Array.isArray(dataObj)) return dataObj.filter(c => c?.enabled !== false);
+          if (Array.isArray(dataObj.course)) return dataObj.course.filter(c => c?.enabled !== false);
+          if (Array.isArray(dataObj.courses)) return dataObj.courses.filter(c => c?.enabled !== false);
+          if (Array.isArray(dataObj.data)) return dataObj.data.filter(c => c?.enabled !== false);
           return [];
      };
 
+     const hasCoursesData = Boolean(coursesData);
      const rawCourses = getCourseList(coursesData);
-     const availableCourses = rawCourses.length > 0 ? rawCourses : staticRelatedCourses;
+     const availableCourses = hasCoursesData ? rawCourses : staticRelatedCourses;
 
      // Format courses into CourseCard props structure
      const formattedCourses = availableCourses.map(c => ({
@@ -74,6 +75,10 @@ export default function RelatedCourses({ currentSlug, data }) {
      // Filter out current active course page
      const filteredCourses = formattedCourses.filter(c => (c.slug !== currentSlug && c._id !== currentSlug)).slice(0, 3);
      const displayCourses = filteredCourses.length > 0 ? filteredCourses : formattedCourses.slice(0, 3);
+
+     if (displayCourses.length === 0) {
+          return null;
+     }
 
      return (
           <section

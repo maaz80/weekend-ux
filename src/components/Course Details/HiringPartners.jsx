@@ -9,16 +9,19 @@ export default function HiringPartners({ data }) {
 
      // Default partner logos (purely images)
      const partnerLogos = [
-          { image: "/images/google-logo-icon.webp" },
-          { image: "/images/course-report.png" },
-          { image: "/images/switchup.png" },
-          { image: "/images/career-karma-logo.png" },
-          { image: "/images/Figma.webp" },
-          { image: "/images/google-logo-icon.webp" },
-          { image: "/images/course-report.png" },
-          { image: "/images/switchup.png" },
-          { image: "/images/career-karma-logo.png" },
-          { image: "/images/Figma.webp" }
+          { image: "/images/LOGO/abc-consultants.svg" },
+          { image: "/images/LOGO/adecco.svg" },
+          { image: "/images/LOGO/figma.svg" },
+          { image: "/images/LOGO/google.svg" },
+          { image: "/images/LOGO/hcltech.svg" },
+          { image: "/images/LOGO/majesco.svg" },
+          { image: "/images/LOGO/manpowergroup.svg" },
+          { image: "/images/LOGO/michael-page.svg" },
+          { image: "/images/LOGO/microsoft.svg" },
+          { image: "/images/LOGO/randstad.svg" },
+          { image: "/images/LOGO/saviynt.svg" },
+          { image: "/images/LOGO/teamlease.svg" },
+          { image: "/images/LOGO/varite.svg" }
      ];
 
      // Extract partner items and filter only items with valid image URLs
@@ -75,48 +78,46 @@ export default function HiringPartners({ data }) {
                     </div>
 
                     {/* Marquee Container with Left and Right Fade Masks */}
-                    <div className="relative w-full overflow-hidden space-y-4 sm:space-y-5">
+                    <div className="relative w-full overflow-hidden py-2 sm:py-3">
                          
                          {/* Left Fade Overlay */}
-                         <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 bg-linear-to-r from-yellow-100 to-transparent z-10 h-60" />
+                         <div className="pointer-events-none absolute inset-y-0 left-0 h-full w-12 sm:w-28 bg-linear-to-r from-yellow-100 to-transparent z-10" />
                          
                          {/* Right Fade Overlay */}
-                         <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 bg-linear-to-l from-yellow-100 to-transparent z-10 h-60" />
+                         <div className="pointer-events-none absolute inset-y-0 right-0 h-full w-12 sm:w-28 bg-linear-to-l from-yellow-100 to-transparent z-10" />
 
-                         {/* ROW 1 (Scroll Left) */}
-                         <div className="flex w-max gap-4 sm:gap-6 animate-marquee-left">
-                              {ticker1.map((partner, idx) => (
-                                   <div
-                                        key={`r1-${idx}`}
-                                        className="w-30 sm:w-56 h-10 sm:h-22 bg-white rounded-xl sm:rounded-2xl shadow-xs border border-zinc-200/80 px-6 py-4 flex items-center justify-center shrink-0 hover:shadow-md hover:border-blue-300 transition-all duration-300 group cursor-pointer"
-                                   >
-                                        <img
-                                             src={partner.image}
-                                             alt="Hiring Partner Logo"
-                                             width="130"
-                                             height="40"
-                                             className="h-6 sm:h-10 w-auto max-w-32.5 sm:max-w-40 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
-                                        />
-                                   </div>
-                              ))}
-                         </div>
+                         <div className="space-y-3 sm:space-y-4">
+                              {/* ROW 1 (Scroll Left) */}
+                              <div className="flex w-max gap-3 sm:gap-5 animate-marquee-left">
+                                   {ticker1.map((partner, idx) => (
+                                        <div
+                                             key={`r1-${idx}`}
+                                             className="w-28 sm:w-44 h-12 sm:h-16 bg-white rounded-xl sm:rounded-2xl shadow-xs border border-zinc-200/80 px-3.5 py-2.5 sm:px-5 sm:py-3 flex items-center justify-center shrink-0 overflow-hidden hover:shadow-md hover:border-blue-300 transition-all duration-300 group cursor-pointer"
+                                        >
+                                             <img
+                                                  src={partner.image}
+                                                  alt="Hiring Partner Logo"
+                                                  className="w-full h-full max-h-4.5 sm:max-h-7 object-contain transition-transform duration-300 group-hover:scale-105"
+                                             />
+                                        </div>
+                                   ))}
+                              </div>
 
-                         {/* ROW 2 (Scroll Right) */}
-                         <div className="flex w-max gap-4 sm:gap-6 animate-marquee-right">
-                              {ticker2.map((partner, idx) => (
-                                   <div
-                                        key={`r2-${idx}`}
-                                        className="w-30 sm:w-56 h-10 sm:h-22 bg-white rounded-xl sm:rounded-2xl shadow-xs border border-zinc-200/80 px-6 py-4 flex items-center justify-center shrink-0 hover:shadow-md hover:border-blue-300 transition-all duration-300 group cursor-pointer"
-                                   >
-                                        <img
-                                             src={partner.image}
-                                             alt="Hiring Partner Logo"
-                                             width="130"
-                                             height="40"
-                                             className="h-6 sm:h-10 w-auto max-w-32.5 sm:max-w-40 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
-                                        />
-                                   </div>
-                              ))}
+                              {/* ROW 2 (Scroll Right) */}
+                              <div className="flex w-max gap-3 sm:gap-5 animate-marquee-right">
+                                   {ticker2.map((partner, idx) => (
+                                        <div
+                                             key={`r2-${idx}`}
+                                             className="w-28 sm:w-44 h-12 sm:h-16 bg-white rounded-xl sm:rounded-2xl shadow-xs border border-zinc-200/80 px-3.5 py-2.5 sm:px-5 sm:py-3 flex items-center justify-center shrink-0 overflow-hidden hover:shadow-md hover:border-blue-300 transition-all duration-300 group cursor-pointer"
+                                        >
+                                             <img
+                                                  src={partner.image}
+                                                  alt="Hiring Partner Logo"
+                                                  className="w-full h-full max-h-4.5 sm:max-h-7 object-contain transition-transform duration-300 group-hover:scale-105"
+                                             />
+                                        </div>
+                                   ))}
+                              </div>
                          </div>
 
                     </div>

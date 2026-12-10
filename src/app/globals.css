@@ -781,6 +781,10 @@ a.editor-link:hover {
   color: #404040;
 }
 
+.blog-article-content > :last-child {
+  margin-bottom: 0;
+}
+
 .blog-content ul {
   padding-left: 24px;
   margin-top: 10px;

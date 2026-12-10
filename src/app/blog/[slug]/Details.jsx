@@ -6,18 +6,59 @@ import OptimizedImage from "@/components/ui/OptimizedImage";
 import Image from "next/image";
 import AuthorWrittenBy from '@/components/Blogs/AuthorWrittenBy';
 import AuthorAbout from '@/components/Blogs/AuthorAbout';
+import ReviewedByCard from '@/components/Blogs/ReviewedByCard';
+import KeyTakeaways from '@/components/Blogs/KeyTakeaways';
 import FAQ from '@/components/FAQ';
+
+const isBlankHtmlFragment = (html = "") => {
+     if (/<(img|iframe|video|svg|hr|table)\b/i.test(html)) return false;
+     return (
+          html
+               .replace(/<br\s*\/?>/gi, "")
+               .replace(/&nbsp;|&#160;|&#xa0;|&#8203;|[\u00A0\u200B-\u200D\uFEFF]/gi, "")
+               .replace(/<[^>]+>/g, "")
+               .trim() === ""
+     );
+};
+
+const stripEdgeEmptyParagraphs = (html = "") => {
+     let cleaned = html.trim();
+     const leadingP = /^<p(?:\s[^>]*)?>((?:(?!<\/p>)[\s\S])*?)<\/p>\s*/i;
+     const trailingP = /\s*<p(?:\s[^>]*)?>((?:(?!<p(?:\s|>))[\s\S])*?)<\/p>$/i;
+
+     while (true) {
+          const match = cleaned.match(leadingP);
+          if (match && isBlankHtmlFragment(match[1])) {
+               cleaned = cleaned.slice(match[0].length);
+               continue;
+          }
+          break;
+     }
+
+     while (true) {
+          const match = cleaned.match(trailingP);
+          if (match && isBlankHtmlFragment(match[1])) {
+               cleaned = cleaned.slice(0, cleaned.length - match[0].length);
+               continue;
+          }
+          break;
+     }
+
+     return cleaned;
+};
 
 export default function Details({ data }) {
      const dateStr = data?.date || "22nd July, 2026";
      const readStr = data?.read || "3 min read";
      const coverImage = data?.image || "/images/hero-bg.webp";
      const htmlContent = data?.content ? data.content.map(c => c.data).join("") : "";
+     const activeReviewer = data?.reviewer || data?.reviewedBy || null;
+     const hasAssignedReviewer = Boolean(activeReviewer?.name?.trim());
 
-     // Pre-parse headings and inject IDs/styles on the server to prevent CLS
-     const { processedHtmlContent, headingsList } = useMemo(() => {
+     // Pre-parse headings and split introduction vs remaining body to place Key Takeaways after the intro
+     const { introHtml, restHtml, headingsList } = useMemo(() => {
           const headings = [];
-          if (!htmlContent) return { processedHtmlContent: "", headingsList: [] };
+          if (!htmlContent) return { introHtml: "", restHtml: "", headingsList: [] };
 
           let headingIndex = 0;
           const processed = htmlContent.replace(/<h2\b([^>]*)>(.*?)<\/h2>/gi, (match, attrs, content) => {
@@ -50,7 +91,29 @@ export default function Details({ data }) {
                return `<h2${newAttrs}>${content}</h2>`;
           });
 
-          return { processedHtmlContent: processed, headingsList: headings };
+          let intro = "";
+          let rest = stripEdgeEmptyParagraphs(processed);
+          const firstH2Index = rest.search(/<h2\b/i);
+
+          if (firstH2Index > 0) {
+               const beforeH2 = stripEdgeEmptyParagraphs(rest.slice(0, firstH2Index));
+               if (!isBlankHtmlFragment(beforeH2)) {
+                    intro = beforeH2;
+                    rest = stripEdgeEmptyParagraphs(rest.slice(firstH2Index));
+               }
+          } else if (firstH2Index === -1) {
+               const firstClosingP = rest.search(/<\/p>/i);
+               if (firstClosingP !== -1) {
+                    const splitAt = firstClosingP + 4;
+                    const afterFirstP = stripEdgeEmptyParagraphs(rest.slice(splitAt));
+                    if (!isBlankHtmlFragment(afterFirstP)) {
+                         intro = stripEdgeEmptyParagraphs(rest.slice(0, splitAt));
+                         rest = afterFirstP;
+                    }
+               }
+          }
+
+          return { introHtml: intro, restHtml: rest, headingsList: headings };
      }, [htmlContent]);
 
      const [activeId, setActiveId] = useState("");
@@ -271,20 +334,40 @@ export default function Details({ data }) {
                                  </div>
 
                                 {/* BLOG CONTENT RENDERER */}
-                                <div className="mt-8 lg:mt-12">
-                                     <div
-                                          className="blog-content"
-                                          dangerouslySetInnerHTML={{ __html: processedHtmlContent }}
-                                     />
+                                <div className="mt-8 lg:mt-12 space-y-7">
+                                     {introHtml && (
+                                          <div
+                                               className="blog-content blog-article-content"
+                                               dangerouslySetInnerHTML={{ __html: introHtml }}
+                                          />
+                                     )}
+
+                                     <KeyTakeaways takeaways={data?.keyTakeaways} />
+
+                                     {restHtml && (
+                                          <div
+                                               className="blog-content blog-article-content"
+                                               dangerouslySetInnerHTML={{ __html: restHtml }}
+                                          />
+                                     )}
                                 </div>
 
                                  {/* ABOUT THE AUTHOR CARD */}
-                                 <div className="mt-10 mb-4">
-                                     <AuthorAbout author={data?.author} reviewer={data?.reviewer} />
+                                 <div className="mt-6 mb-4">
+                                     <AuthorAbout author={data?.author} />
                                  </div>
+
+                                 {/* REVIEWED BY PROFILE CARD */}
+                                 {hasAssignedReviewer && (
+                                     <div className="mt-5 mb-6">
+                                         <ReviewedByCard reviewer={activeReviewer} />
+                                     </div>
+                                 )}
 
                                 <FAQ
                                      paddings="!px-0 !pt-0 !pb-0"
+                                     bottomPadding="!pb-0"
+                                     innerClassName="w-full relative z-50"
                                      bgImage=""
                                      bgColor="bg-transparent"
                                      faqData={(data?.faq?.items && data.faq.items.length > 0) ? {

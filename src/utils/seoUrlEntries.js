@@ -36,7 +36,7 @@ export async function getSeoUrlEntries() {
     await connectDB();
     const [blogDoc, coursesDoc, locationDocs] = await Promise.all([
       Blog.findOne().select("blogs.slug updatedAt").lean(),
-      Courses.findOne().select("course.slug updatedAt").lean(),
+      Courses.findOne().select("course.slug course.enabled updatedAt").lean(),
       Location.find().select("items.hero.slug items.slug updatedAt").lean(),
     ]);
 
@@ -51,6 +51,7 @@ export async function getSeoUrlEntries() {
     }
 
     for (const course of coursesDoc?.course || []) {
+      if (course?.enabled === false) continue;
       const slug = encodedSlug(course?.slug);
       if (slug) addEntry(`/courses/${slug}`, course.updatedAt || coursesDoc.updatedAt);
     }

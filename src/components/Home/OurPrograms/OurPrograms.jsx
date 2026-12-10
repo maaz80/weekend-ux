@@ -147,10 +147,12 @@ const OurPrograms = ({ data }) => {
      const [currentPage, setCurrentPage] = useState(1);
      const coursesPerPage = 4;
 
-     const rawCourses = coursesData?.course;
-     const hasValidCourses = Array.isArray(rawCourses) && rawCourses.length > 0 && rawCourses.some(c => c.title && c.title.trim());
+     const hasDbCourses = Array.isArray(coursesData?.course);
+     const rawCourses = hasDbCourses
+          ? coursesData.course.filter(c => c?.enabled !== false)
+          : null;
 
-     const courses = hasValidCourses
+     const courses = hasDbCourses
           ? rawCourses.filter(c => c.title && c.title.trim()).map((c, idx) => {
                return {
                     _id: c._id || String(idx + 1),

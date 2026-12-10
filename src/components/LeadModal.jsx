@@ -96,7 +96,7 @@ export default function LeadModal() {
                          setLeadSource(autoSrc);
                          localStorage.setItem("leadModalLastShown", now.toString());
                     }
-               }, 10000);
+               }, 60000);
           }
 
           return () => {

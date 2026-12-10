@@ -187,10 +187,10 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
 
      const getCourseList = (data) => {
           if (!data) return [];
-          if (Array.isArray(data)) return data;
-          if (Array.isArray(data.course)) return data.course;
-          if (Array.isArray(data.courses)) return data.courses;
-          if (Array.isArray(data.data)) return data.data;
+          if (Array.isArray(data)) return data.filter((c) => c?.enabled !== false);
+          if (Array.isArray(data.course)) return data.course.filter((c) => c?.enabled !== false);
+          if (Array.isArray(data.courses)) return data.courses.filter((c) => c?.enabled !== false);
+          if (Array.isArray(data.data)) return data.data.filter((c) => c?.enabled !== false);
           return [];
      };
 

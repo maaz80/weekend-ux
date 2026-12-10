@@ -13,7 +13,7 @@ export default function AuthorAbout({ author = {}, reviewer = null }) {
     const reviewerAvatarUrl = reviewer?.avatar || null;
 
     return (
-        <div className="bg-[#FAF8F2] rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-[#EDE9DC] shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-neutral-200 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
             {/* Card Main Title */}
             <h3 className="font-Barlow font-bold text-2xl text-[#1C1C1C] mb-6 sm:mb-8">
                 {hasReviewer ? "About the authors" : "About the author"}
@@ -26,7 +26,7 @@ export default function AuthorAbout({ author = {}, reviewer = null }) {
                     <div>
                         {/* Author Header */}
                         <div className="flex items-center gap-3.5">
-                            <div className="relative flex h-12 w-12 sm:h-13 sm:w-13 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1C1C1C]/10 ring-2 ring-official ring-offset-2 ring-offset-[#FAF8F2]">
+                            <div className="relative flex h-12 w-12 sm:h-13 sm:w-13 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1C1C1C]/10 ring-2 ring-official ring-offset-2 ring-offset-white">
                                 {avatarUrl ? (
                                     <img
                                         src={avatarUrl}
@@ -61,7 +61,7 @@ export default function AuthorAbout({ author = {}, reviewer = null }) {
                     <div>
                         {/* Reviewer Header */}
                         <div className="flex items-center gap-3.5">
-                            <div className="relative flex h-12 w-12 sm:h-13 sm:w-13 shrink-0 items-center justify-center overflow-hidden rounded-full bg-emerald-50 ring-2 ring-official ring-offset-2 ring-offset-[#FAF8F2]">
+                            <div className="relative flex h-12 w-12 sm:h-13 sm:w-13 shrink-0 items-center justify-center overflow-hidden rounded-full bg-emerald-50 ring-2 ring-official ring-offset-2 ring-offset-white">
                                 {reviewerAvatarUrl ? (
                                     <img
                                         src={reviewerAvatarUrl}
@@ -96,7 +96,7 @@ export default function AuthorAbout({ author = {}, reviewer = null }) {
                 /* Single author layout */
                 <div>
                     <div className="flex items-center gap-3.5">
-                        <div className="relative flex h-12 w-12 sm:h-13 sm:w-13 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1C1C1C]/10 ring-2 ring-official ring-offset-2 ring-offset-[#FAF8F2]">
+                        <div className="relative flex h-12 w-12 sm:h-13 sm:w-13 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1C1C1C]/10 ring-2 ring-official ring-offset-2 ring-offset-white">
                             {avatarUrl ? (
                                 <img
                                     src={avatarUrl}

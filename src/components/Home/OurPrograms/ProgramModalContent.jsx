@@ -144,15 +144,17 @@ const ProgramModalContent = ({ setIsModal }) => {
      const { coursesData } = useHomeData();
      const [activeMobileIndex, setActiveMobileIndex] = useState(null);
      
-     const courses = coursesData?.course && coursesData.course.length > 0
-          ? coursesData.course.map(c => ({
-               ...c,
-               // Make sure course properties match what the CourseCard component expects
-               _id: c._id || c.slug,
-               description: c.overview && c.overview.trim() ? c.overview.trim() : (c.seodescription && c.seodescription.trim() ? c.seodescription.trim() : ""),
-               courseLength: c.courselength || c.duration || "6 Months",
-               deadline: c.startdate || "10th Dec, 26"
-          }))
+     const courses = Array.isArray(coursesData?.course)
+          ? coursesData.course
+               .filter(c => c?.enabled !== false)
+               .map(c => ({
+                    ...c,
+                    // Make sure course properties match what the CourseCard component expects
+                    _id: c._id || c.slug,
+                    description: c.overview && c.overview.trim() ? c.overview.trim() : (c.seodescription && c.seodescription.trim() ? c.seodescription.trim() : ""),
+                    courseLength: c.courselength || c.duration || "6 Months",
+                    deadline: c.startdate || "10th Dec, 26"
+               }))
           : staticCourses;
 
      const categories = [...new Set(courses.map(c => c.category).filter(Boolean))];
