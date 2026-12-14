@@ -4,7 +4,9 @@ import Navbar from "@/components/Navbar";
 import ClientWidgetsWrapper from "@/components/ClientWidgetsWrapper";
 import { HomeDataProvider } from "@/context/HomeDataContext";
 import { UserAuthProvider } from "@/context/UserAuthContext";
+import { LmsAuthProvider } from "@/context/LmsAuthContext";
 import ProfileCompletionGate from "@/components/ProfileCompletionGate";
+import LmsPortalGate from "@/components/Lms/LmsPortalGate";
 import connectDB from "@/config/db";
 import NavbarModel from "@/models/Navbar";
 import FooterModel from "@/models/Footer";
@@ -211,15 +213,19 @@ export default async function RootLayout({ children }) {
       <body className="min-h-full flex flex-col">
         <HomeDataProvider initialData={initialData}>
           <UserAuthProvider>
-            <ProfileCompletionGate>
-              <StaticPageSchemaRenderer />
-              <Navbar />
-              <main className="grow">
-                {children}
-              </main>
-              <ClientWidgetsWrapper />
-              <Footer />
-            </ProfileCompletionGate>
+            <LmsAuthProvider>
+              <LmsPortalGate>
+                <ProfileCompletionGate>
+                  <StaticPageSchemaRenderer />
+                  <Navbar />
+                  <main className="grow">
+                    {children}
+                  </main>
+                  <ClientWidgetsWrapper />
+                  <Footer />
+                </ProfileCompletionGate>
+              </LmsPortalGate>
+            </LmsAuthProvider>
           </UserAuthProvider>
         </HomeDataProvider>
       </body>

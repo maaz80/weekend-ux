@@ -191,7 +191,7 @@ const Content = ({
 
                               {/* Dynamic Floating Card */}
                               {showMapCard && (mapCardTitle || mapCardAddress || mapCardMobile || mapCardMetro) && (
-                                   <div className="mt-4 md:mt-0 md:absolute md:top-6 md:left-6 lg:top-10 lg:left-10 md:w-[360px] lg:w-[400px] z-10">
+                                   <div className="mt-8 md:mt-0 md:absolute md:top-6 md:left-6 lg:top-10 lg:left-10 md:w-90 lg:w-100 z-10">
                                         <div className="bg-white text-[#141414] rounded-2xl p-5 sm:p-6 shadow-[0_16px_40px_rgba(0,0,0,0.14)] border border-neutral-200/80">
                                              <div className="flex items-center gap-3.5 pb-4 border-b border-neutral-200">
                                                   <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-[10px] bg-[#111111] flex items-center justify-center shrink-0">
@@ -286,16 +286,16 @@ const Content = ({
                                                        href={directionsHref}
                                                        target="_blank"
                                                        rel="noopener noreferrer"
-                                                       className="flex-1 bg-official text-[#111111] font-Oswald font-bold uppercase tracking-wider text-[14px] py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors"
+                                                       className="flex-1 bg-official border border-official text-[#111111] font-Barlow font-bold uppercase text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors"
                                                   >
-                                                       <Send size={15} />
+                                                       {/* <Send size={15} /> */}
                                                        <span>Get Directions</span>
                                                   </a>
 
                                                   {mapCardMobile && (
                                                        <a
                                                             href={`tel:${mapCardMobile.replace(/\s+/g, "")}`}
-                                                            className="bg-white hover:bg-neutral-50 text-[#111111] border-[1.5px] border-[#1C1C1C] font-Oswald font-bold uppercase tracking-wider text-[14px] py-3 px-5 rounded-xl flex items-center justify-center shrink-0 transition-colors"
+                                                            className="bg-white hover:bg-neutral-50 text-[#111111] border-[1.5px] border-[#1C1C1C] font-Barlow font-bold uppercase text-sm py-3 px-5 rounded-xl flex items-center justify-center shrink-0 transition-colors"
                                                        >
                                                             Call Now
                                                        </a>

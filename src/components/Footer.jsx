@@ -149,6 +149,8 @@ export default function Footer({
      const { footerGlobalData, footerColumnsData, navbarData, locationsData, faqVisibility } = useHomeData();
      if (
           pathname && (
+               pathname === "/lms" ||
+               pathname.startsWith("/lms/") ||
                pathname === "/dashboard" ||
                pathname.startsWith("/dashboard/") ||
                pathname === "/jobs" ||
@@ -557,7 +559,7 @@ function FooterTextBlock({ title, slug, items }) {
                     {title}
                </h3>
 
-               <div className="flex gap-0 md:gap-2 flex-wrap">
+               <div className="flex items-center gap-3 flex-wrap">
 
                     {items?.map((item, index) => {
                          const itemSlug = item.hero?.[0]?.slug || item.slug || "";
@@ -566,12 +568,12 @@ function FooterTextBlock({ title, slug, items }) {
                          return (
                               <div
                                    key={itemSlug || item._id}
-                                   className="flex items-center gap-2"
+                                   className="flex items-center gap-3"
                               >
 
                                    <Link prefetch={false}
                                         href={itemSlug ? `/location/${itemSlug}` : "#"}
-                                        className="text-[13px] text-white/95 leading-8 hover:text-white transition-colors"
+                                        className="text-[13px] text-white/95 hover:text-white transition-colors"
                                    >
                                         {cityName}
                                    </Link>

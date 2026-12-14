@@ -188,7 +188,7 @@ export default function MeetTheTrainer({ data }) {
               onClick={() => scroll("left")}
               disabled={currentIndex === 0}
               aria-label="Previous trainer"
-              className="hidden md:flex absolute -left-4 lg:-left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white border border-zinc-200/90 shadow-md items-center justify-center text-zinc-800 hover:bg-[#f36600] hover:text-white hover:border-[#f36600] transition-all duration-200 cursor-pointer disabled:opacity-20 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-zinc-800 disabled:hover:border-zinc-200/90"
+              className="hidden md:flex absolute -left-4 lg:-left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white border border-zinc-200/90 shadow-md items-center justify-center text-zinc-800 hover:bg-[#f36600] hover:text-white hover:border-official transition-all duration-200 cursor-pointer disabled:opacity-20 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-zinc-800 disabled:hover:border-zinc-200/90"
             >
               <IoIosArrowBack size={18} />
             </button>
@@ -271,7 +271,7 @@ export default function MeetTheTrainer({ data }) {
               onClick={() => scroll("right")}
               disabled={currentIndex >= maxIndex}
               aria-label="Next trainer"
-              className="hidden md:flex absolute -right-4 lg:-right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white border border-zinc-200/90 shadow-md items-center justify-center text-zinc-800 hover:bg-official hover:text-black hover:border-[#f36600] transition-all duration-200 cursor-pointer disabled:opacity-20 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-zinc-800 disabled:hover:border-zinc-200/90"
+              className="hidden md:flex absolute -right-4 lg:-right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white border border-zinc-200/90 shadow-md items-center justify-center text-zinc-800 hover:bg-official hover:text-black hover:border-official transition-all duration-200 cursor-pointer disabled:opacity-20 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-zinc-800 disabled:hover:border-zinc-200/90"
             >
               <IoIosArrowForward size={18} />
             </button>

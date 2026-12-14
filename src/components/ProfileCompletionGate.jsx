@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useUserAuth } from "@/context/UserAuthContext";
+import { useLmsAuth } from "@/context/LmsAuthContext";
 
 const PROFILE_PATH = "/complete-profile";
 
 export default function ProfileCompletionGate({ children }) {
      const { user, loading } = useUserAuth();
+     const { isLmsAuthenticated } = useLmsAuth();
      const pathname = usePathname();
      const router = useRouter();
      const [mounted, setMounted] = useState(false);
@@ -19,6 +21,7 @@ export default function ProfileCompletionGate({ children }) {
 
      useEffect(() => {
           if (!mounted || loading) return;
+          if (isLmsAuthenticated || pathname === "/lms" || pathname?.startsWith("/lms/")) return;
 
           if (!user) {
                if (pathname === PROFILE_PATH) {
@@ -50,9 +53,9 @@ export default function ProfileCompletionGate({ children }) {
                sessionStorage.removeItem("profileReturnTo");
                router.replace(returnTo.startsWith("/") && returnTo !== PROFILE_PATH ? returnTo : "/");
           }
-     }, [mounted, loading, openAuthAfterRedirect, pathname, router, user]);
+     }, [mounted, loading, openAuthAfterRedirect, pathname, router, user, isLmsAuthenticated]);
 
-     if (!mounted) {
+     if (!mounted || isLmsAuthenticated || pathname === "/lms" || pathname?.startsWith("/lms/")) {
           return children;
      }
 

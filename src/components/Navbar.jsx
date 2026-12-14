@@ -17,8 +17,13 @@ const AuthModal = dynamic(
      () => import("./AuthModal"),
      { ssr: false }
 );
+const LmsAuthModal = dynamic(
+     () => import("./Lms/LmsAuthModal"),
+     { ssr: false }
+);
 import { useHomeData } from "@/context/HomeDataContext";
 import { useUserAuth } from "@/context/UserAuthContext";
+import { useLmsAuth } from "@/context/LmsAuthContext";
 import { getCurrentUser, logoutUser, getUserToken } from "@/utils/auth.js";
 import ObfuscatedEmail from "@/components/ui/ObfuscatedEmail";
 import DynamicReactIcon from "@/components/ui/DynamicReactIcon";
@@ -97,6 +102,7 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
      const [isMoreButtonLight, setIsMoreButtonLight] = useState(false);
      const [user, setUser] = useState(null);
      const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+     const [isLmsAuthModalOpen, setIsLmsAuthModalOpen] = useState(false);
      const [isUserDropdownOpen, setIsUserDropdownOpen] = useState(false);
      const [searchQuery, setSearchQuery] = useState("");
      const [searchResults, setSearchResults] = useState([]);
@@ -153,13 +159,18 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
 
      useEffect(() => {
           const handleOpenAuth = () => setIsAuthModalOpen(true);
+          const handleOpenLmsAuth = () => setIsLmsAuthModalOpen(true);
           window.addEventListener("openAuthModal", handleOpenAuth);
+          window.addEventListener("openLmsAuthModal", handleOpenLmsAuth);
           return () => {
                window.removeEventListener("openAuthModal", handleOpenAuth);
+               window.removeEventListener("openLmsAuthModal", handleOpenLmsAuth);
           };
      }, []);
 
      const { user: authUser, refreshUser, logout: authLogout } = useUserAuth();
+     const { isLmsAuthenticated } = useLmsAuth();
+     const isLmsRoute = pathname === "/lms" || pathname?.startsWith("/lms/");
 
      useEffect(() => {
           setUser(authUser || null);
@@ -447,6 +458,10 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
           setPrevInitialSearchOpen(initialSearchOpen);
      }
 
+     if (isLmsRoute || isLmsAuthenticated) {
+          return null;
+     }
+
      return (
           <>
                <div className="font-Barlow fixed w-full top-0 z-99999">
@@ -472,6 +487,15 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                         {topBarSocials.map((social, index) => (
                                              <TopBarSocialLink key={`${social.iconName}-${index}`} social={social} />
                                         ))}
+                                        <button
+                                             type="button"
+                                             onClick={() => setIsLmsAuthModalOpen(true)}
+                                             className={`cursor-pointer hover:opacity-80 hover:underline underline-offset-4 transition-all whitespace-nowrap ${
+                                                  topBarSocials.length > 0 ? "pl-3 md:pl-4 border-l border-neutral/25" : ""
+                                             }`}
+                                        >
+                                             LMS Login
+                                        </button>
                                    </div>
                               </div>
                          </div>
@@ -660,7 +684,7 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                               </div>
 
                               {/* RIGHT SIDE */}
-                              <div className="flex items-center gap-4 md:gap-5">
+                              <div className="flex items-center gap-4">
                                    {/* MOBILE SEARCH */}
                                    {!isDashboard && !isCompleteProfile && (
                                         <button
@@ -678,7 +702,7 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                    )}
 
                                    {!isDashboard && !isCompleteProfile && (
-                                        <div className="hidden lg:flex items-center gap-12">
+                                        <div className="hidden lg:flex items-center gap-8">
                                              {mainLinks.map(({ label, href }, index) => {
                                                   const isActive = isLinkActive(href);
                                                   return (
@@ -702,7 +726,7 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                              onMouseEnter={() => setIsMenuOpen(false)}
                                         >
                                              {/* BUTTON */}
-                                             <button className={`h-17 px-5 rounded-t-md flex items-center gap-2 text-sm transition-all duration-300 cursor-pointer ${!isCompleteProfile && isMoreButtonLight ? "text-white" : "text-neutral"} group-hover:bg-white group-hover:text-neutral!`}>
+                                             <button className={`h-17 px-4 rounded-t-md flex items-center gap-2 text-sm transition-all duration-300 cursor-pointer ${!isCompleteProfile && isMoreButtonLight ? "text-white" : "text-neutral"} group-hover:bg-white group-hover:text-neutral!`}>
                                                   {moreTitle}
                                                   <FiChevronDown className={`text-base transition-all duration-300 group-hover:rotate-180 ${!isCompleteProfile && isMoreButtonLight ? "text-white" : "text-neutral"} group-hover:text-neutral!`} />
                                              </button>
@@ -752,79 +776,78 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                    )}
 
                                    {/* DESKTOP BUTTON */}
-                                   {currentUser ? (
-                                        <div className="relative">
-                                             <button
-                                                  onClick={(e) => {
-                                                       e.stopPropagation();
-                                                       setIsUserDropdownOpen(!isUserDropdownOpen);
-                                                  }}
-                                                  className={`flex items-center gap-2 text-sm hover:text-official/80 transition-colors duration-300 cursor-pointer font-medium ${!isCompleteProfile && isMoreButtonLight ? "text-white" : "text-neutral"}`}
-                                             >
-                                                  <div className="w-7 h-7 rounded-lg bg-official/20 text-official flex items-center justify-center font-bold text-xs shrink-0">
-                                                       {currentUser.name ? currentUser.name.charAt(0).toUpperCase() : "U"}
-                                                  </div>
-                                                  <span>{currentUser.name}</span>
-                                                  <FiChevronDown className={`text-base transition-all duration-300 ${isUserDropdownOpen ? "rotate-180" : ""} ${!isCompleteProfile && isMoreButtonLight ? "text-white" : "text-neutral"}`} />
-                                             </button>
-                                             {isUserDropdownOpen && (
-                                                  <div className="absolute right-0 mt-2 w-52 rounded-xl bg-zinc-900 shadow-2xl p-2 border border-zinc-800 z-99999 flex flex-col font-Barlow animate-fadeIn">
-                                                       <div className="px-3.5 py-2 border-b border-zinc-800/80 mb-1">
-                                                            <p className="text-xs font-bold text-white truncate">{currentUser.name}</p>
-                                                            {currentUser.email && <p className="text-[11px] text-zinc-400 truncate mt-0.5">{currentUser.email}</p>}
+                                   <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                                        {currentUser ? (
+                                             <div className="relative">
+                                                  <button
+                                                       onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            setIsUserDropdownOpen(!isUserDropdownOpen);
+                                                       }}
+                                                       className={`flex items-center gap-2 text-sm hover:text-official/80 transition-colors duration-300 cursor-pointer font-medium ${!isCompleteProfile && isMoreButtonLight ? "text-white" : "text-neutral"}`}
+                                                  >
+                                                       <div className="w-7 h-7 rounded-lg bg-official/20 text-official flex items-center justify-center font-bold text-xs shrink-0">
+                                                            {currentUser.name ? currentUser.name.charAt(0).toUpperCase() : "U"}
                                                        </div>
-                                                       {!isCompleteProfile && (
-                                                            !isDashboard ? (
-                                                                 <Link prefetch={false}
-                                                                      href="/dashboard"
-                                                                      onClick={() => setIsUserDropdownOpen(false)}
-                                                                      className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 rounded-lg transition"
-                                                                 >
-                                                                      Student Dashboard
-                                                                 </Link>
-                                                            ) : (
-                                                                 <Link prefetch={false}
-                                                                      href="/"
-                                                                      onClick={() => setIsUserDropdownOpen(false)}
-                                                                      className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 rounded-lg transition"
-                                                                 >
-                                                                      Main Homepage
-                                                                 </Link>
-                                                            )
-                                                       )}
-                                                       <button
-                                                            onClick={async () => {
-                                                                 setUser(null);
-                                                                 setIsUserDropdownOpen(false);
-                                                                 if (authLogout) {
-                                                                      await authLogout();
-                                                                 } else {
-                                                                      await logoutUser();
-                                                                 }
-                                                                 if (isCompleteProfile) {
-                                                                      window.location.href = "/";
-                                                                 }
-                                                            }}
-                                                            className="w-full text-left flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-red-400 hover:bg-red-500/10 rounded-lg cursor-pointer transition mt-1"
-                                                       >
-                                                            Logout
-                                                       </button>
-                                                  </div>
-                                             )}
-                                        </div>
-                                   ) : !isCompleteProfile ? (
-                                        <Button
-                                             variant="empty"
-                                             className={`inline-flex transition-all duration-300 ${
-                                                  isLoginNeutral
-                                                       ? "border-neutral! text-neutral! hover:bg-neutral! hover:text-white!"
-                                                       : ""
-                                             }`}
-                                             onClick={() => setIsAuthModalOpen(true)}
-                                        >
-                                             {loginLabel}
-                                        </Button>
-                                   ) : null}
+                                                       <span>{currentUser.name}</span>
+                                                       <FiChevronDown className={`text-base transition-all duration-300 ${isUserDropdownOpen ? "rotate-180" : ""} ${!isCompleteProfile && isMoreButtonLight ? "text-white" : "text-neutral"}`} />
+                                                  </button>
+                                                  {isUserDropdownOpen && (
+                                                       <div className="absolute right-0 mt-2 w-52 rounded-xl bg-zinc-900 shadow-2xl p-2 border border-zinc-800 z-99999 flex flex-col font-Barlow animate-fadeIn">
+                                                            <div className="px-3.5 py-2 border-b border-zinc-800/80 mb-1">
+                                                                 <p className="text-xs font-bold text-white truncate">{currentUser.name}</p>
+                                                                 {currentUser.email && <p className="text-[11px] text-zinc-400 truncate mt-0.5">{currentUser.email}</p>}
+                                                            </div>
+                                                            {!isCompleteProfile && (
+                                                                 !isDashboard ? (
+                                                                      <Link prefetch={false}
+                                                                           href="/dashboard"
+                                                                           onClick={() => setIsUserDropdownOpen(false)}
+                                                                           className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 rounded-lg transition"
+                                                                      >
+                                                                           Student Dashboard
+                                                                      </Link>
+                                                                 ) : (
+                                                                      <Link prefetch={false}
+                                                                           href="/"
+                                                                           onClick={() => setIsUserDropdownOpen(false)}
+                                                                           className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 rounded-lg transition"
+                                                                      >
+                                                                           Main Homepage
+                                                                      </Link>
+                                                                 )
+                                                            )}
+                                                            <button
+                                                                 onClick={async () => {
+                                                                      setUser(null);
+                                                                      setIsUserDropdownOpen(false);
+                                                                      if (authLogout) {
+                                                                           await authLogout();
+                                                                      } else {
+                                                                           await logoutUser();
+                                                                      }
+                                                                      if (isCompleteProfile) {
+                                                                           window.location.href = "/";
+                                                                      }
+                                                                 }}
+                                                                 className="w-full text-left flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-red-400 hover:bg-red-500/10 rounded-lg cursor-pointer transition mt-1"
+                                                            >
+                                                                 Logout
+                                                            </button>
+                                                       </div>
+                                                  )}
+                                             </div>
+                                        ) : !isCompleteProfile ? (
+                                             <Button
+                                                  variant="primary"
+                                                  size="none"
+                                                  className="inline-flex h-9 md:h-12 px-3 md:px-6 text-xs md:text-sm rounded-[6px] whitespace-nowrap"
+                                                  onClick={() => setIsAuthModalOpen(true)}
+                                             >
+                                                  {loginLabel}
+                                             </Button>
+                                        ) : null}
+                                   </div>
                               </div>
                               
                          </div>
@@ -1082,6 +1105,12 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                     isOpen={isAuthModalOpen}
                     onClose={() => setIsAuthModalOpen(false)}
                     onAuthSuccess={handleAuthSuccess}
+               />
+
+               <LmsAuthModal
+                    isOpen={isLmsAuthModalOpen}
+                    onClose={() => setIsLmsAuthModalOpen(false)}
+                    onAuthSuccess={() => router.replace("/lms/community")}
                />
           </>
      );

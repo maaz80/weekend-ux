@@ -811,7 +811,7 @@ export default function Details({ data }) {
 
                          {/* Bottom Navigation controls */}
                          {caseStudiesItems.length > visibleCards && (
-                              <div className="flex items-center justify-center gap-6 mt-5 md:mt-12">
+                              <div className="flex items-center justify-center gap-6 py-1">
                                    <button
                                         onClick={handleCaseStudyPrev}
                                         className="w-12 h-12 rounded-full border border-zinc-300 hover:border-official text-zinc-600 hover:text-official flex items-center justify-center transition cursor-pointer hover:shadow-md bg-white"

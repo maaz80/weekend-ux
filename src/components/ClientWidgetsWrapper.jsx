@@ -16,12 +16,17 @@ const LeadModal = dynamic(() => import("@/components/LeadModal"), { ssr: false }
 export default function ClientWidgetsWrapper() {
   const pathname = usePathname();
   const { footerGlobalData } = useHomeData();
+  const isLms = pathname === "/lms" || pathname?.startsWith("/lms/");
   const isDashboard = pathname?.startsWith("/dashboard") || pathname?.startsWith("/jobs");
   const isCompleteProfile = pathname === "/complete-profile" || pathname?.startsWith("/complete-profile");
 
   useEffect(() => {
     prefetchBrochure();
   }, []);
+
+  if (isLms) {
+    return <Analytics />;
+  }
 
   return (
     <>
