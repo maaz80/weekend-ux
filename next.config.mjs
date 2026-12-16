@@ -3,6 +3,23 @@ const nextConfig = {
   // Keep the legacy FTP build as a static export, while allowing Hostinger's
   // Node app to build with ISR by omitting STATIC_EXPORT.
   ...(process.env.STATIC_EXPORT === 'true' ? { output: 'export' } : {}),
+  ...(process.env.STATIC_EXPORT !== 'true' && process.env.NODE_ENV === 'production'
+    ? {
+        async headers() {
+          return [
+            {
+              source: '/:path*',
+              headers: [
+                {
+                  key: 'Strict-Transport-Security',
+                  value: 'max-age=31536000; includeSubDomains; preload',
+                },
+              ],
+            },
+          ];
+        },
+      }
+    : {}),
   trailingSlash: false,
   async redirects() {
     return [

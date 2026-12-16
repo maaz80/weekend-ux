@@ -395,12 +395,13 @@ const AuthModal = ({
                          : "-translate-y-full opacity-0 pointer-events-none"
                } transition-all duration-500 ease-in-out`}
                role="dialog"
-               aria-labelledby="auth-modal-title"
+               aria-labelledby={`${checkboxId}-title`}
                aria-modal="true"
+               aria-hidden={!isOpen}
           >
-               <h2 id={`${checkboxId}-title`} className="sr-only hidden">
+               <div id={`${checkboxId}-title`} className="sr-only">
                     {authMode === "signup" ? signupTitle : loginTitle}
-               </h2>
+               </div>
 
                {/* Modal container */}
                <div
@@ -451,9 +452,9 @@ const AuthModal = ({
                                                   <Lock size={22} />
                                              </div>
                                              <div>
-                                                  <h3 className={`font-oswald text-[26px] md:text-[32px] font-bold uppercase tracking-tight leading-tight ${titleColor}`}>
+                                                  <p className={`font-oswald text-[26px] md:text-[32px] font-bold uppercase tracking-tight leading-tight ${titleColor}`}>
                                                        Course Access Required
-                                                  </h3>
+                                                  </p>
                                                   <p className="text-xs md:text-sm text-zinc-600 mt-1 leading-relaxed">
                                                        LMS Portal login is only available for students with a purchased &amp; unlocked course.
                                                   </p>
@@ -535,11 +536,11 @@ const AuthModal = ({
                                    </div>
                               ) : (
                                    <>
-                                        <h3
+                                        <p
                                              className={`font-oswald ${titleTextSize} font-bold mb-4.5 uppercase tracking-tight leading-tight ${titleColor}`}
                                         >
                                              {authMode === "signup" ? signupTitle : loginTitle}
-                                        </h3>
+                                        </p>
                                         <p className="hidden md:block text-base font-normal text-zinc-500 mt-1 mb-5 font-sans">
                                              {authMode === "signup" ? signupSubtitle : loginSubtitle}
                                         </p>

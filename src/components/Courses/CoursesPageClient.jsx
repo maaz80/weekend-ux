@@ -505,7 +505,10 @@ export default function CoursesPageClient({ coursesData }) {
 
                               <div className="md:col-span-5 lg:col-span-6 xl:col-span-6 flex items-center justify-start md:justify-end">
 
-                                   <div className="relative w-full max-w-55 sm:max-w-70 md:max-w-95 lg:max-w-120 xl:max-w-140 flex items-center justify-start md:justify-end">
+                                   <div
+                                        style={{ aspectRatio: "740 / 488" }}
+                                        className="relative w-full max-w-55 sm:max-w-70 md:max-w-95 lg:max-w-120 xl:max-w-140 max-h-35 sm:max-h-45 md:max-h-65 lg:max-h-62.5 xl:max-h-62.5 flex items-center justify-start md:justify-end"
+                                   >
 
                                         <OptimizedImage
 
@@ -521,7 +524,7 @@ export default function CoursesPageClient({ coursesData }) {
 
                                              crop="fit"
 
-                                             className="w-full h-auto max-h-35 sm:max-h-45 md:max-h-65 lg:max-h-62.5 xl:max-h-62.5 object-contain object-left md:object-right drop-shadow-2xl transition-all duration-300"
+                                             className="w-full h-full max-h-35 sm:max-h-45 md:max-h-65 lg:max-h-62.5 xl:max-h-62.5 object-contain object-left md:object-right drop-shadow-2xl transition-all duration-300"
 
                                              priority={true}
 

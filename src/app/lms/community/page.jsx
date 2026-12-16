@@ -7,6 +7,7 @@ import {
      BookOpen,
      Flame,
      MessageCircle,
+     Pencil,
      Pin,
      Send,
      Sparkles,
@@ -22,6 +23,7 @@ import {
      deleteLmsPost,
      fetchLmsPosts,
      toggleLmsPostLike,
+     updateLmsPost,
 } from "@/utils/lmsApi";
 
 const CATEGORIES = ["All", "Announcements", "Queries", "Wins!", "LIVE Calls", "Updates", "Resources"];
@@ -69,6 +71,13 @@ export default function LmsCommunityPage() {
      const [openComments, setOpenComments] = useState({});
      const [commentDrafts, setCommentDrafts] = useState({});
      const [commentLoading, setCommentLoading] = useState({});
+
+     // Inline post editing (for post owner or LMS admin)
+     const [editingPostId, setEditingPostId] = useState(null);
+     const [editTitle, setEditTitle] = useState("");
+     const [editContent, setEditContent] = useState("");
+     const [editCategory, setEditCategory] = useState("Queries");
+     const [savingEdit, setSavingEdit] = useState(false);
 
      const loadPosts = useCallback(async () => {
           setLoading(true);
@@ -176,7 +185,48 @@ export default function LmsCommunityPage() {
           }
      };
 
+     const startEditPost = (post) => {
+          setEditingPostId(post._id);
+          setEditTitle(post.title || "");
+          setEditContent(post.content || "");
+          setEditCategory(post.category || "Queries");
+     };
+
+     const handleSaveEditPost = async (e, postId) => {
+          e.preventDefault();
+          if (!editTitle.trim() || !editContent.trim()) return;
+          setSavingEdit(true);
+          setError("");
+          try {
+               const res = await updateLmsPost(postId, {
+                    title: editTitle.trim(),
+                    content: editContent.trim(),
+                    category: editCategory,
+               });
+               if (res.post) {
+                    setPosts((prev) => prev.map((p) => (p._id === postId ? res.post : p)));
+               }
+               setEditingPostId(null);
+          } catch (err) {
+               setError(err.message || "Failed to update post");
+          } finally {
+               setSavingEdit(false);
+          }
+     };
+
+     const handleTogglePinPost = async (post) => {
+          try {
+               const res = await updateLmsPost(post._id, { isPinned: !post.isPinned });
+               if (res.post) {
+                    await loadPosts();
+               }
+          } catch (err) {
+               setError(err.message || "Failed to update pin status");
+          }
+     };
+
      const currentUserId = String(lmsUser?.id || lmsUser?._id || "");
+     const isLmsAdmin = lmsUser?.role === "admin";
 
      return (
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
@@ -356,6 +406,8 @@ export default function LmsCommunityPage() {
                                         const comments = Array.isArray(post.comments) ? post.comments : [];
                                         const hasLiked = currentUserId && likes.some((id) => String(id) === currentUserId);
                                         const isOwner = currentUserId && String(post.authorId) === currentUserId;
+                                        const canModerate = isOwner || isLmsAdmin;
+                                        const isEditing = isLmsAdmin && editingPostId === post._id;
                                         const isCommentsOpen = Boolean(openComments[post._id]);
                                         const latestComment = comments.length > 0 ? comments[comments.length - 1] : null;
 
@@ -396,13 +448,37 @@ export default function LmsCommunityPage() {
                                                             </div>
                                                        </div>
 
-                                                       <div className="flex items-center gap-2 shrink-0">
+                                                       <div className="flex items-center gap-1.5 shrink-0">
                                                             {post.isPinned && (
                                                                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1C1C1C] bg-[#F7C600]/40 px-2.5 py-1 rounded-full">
                                                                       <Pin className="w-3 h-3" /> Pinned
                                                                  </span>
                                                             )}
-                                                            {isOwner && (
+                                                            {isLmsAdmin && (
+                                                                 <button
+                                                                      type="button"
+                                                                      onClick={() => handleTogglePinPost(post)}
+                                                                      title={post.isPinned ? "Unpin post" : "Pin post"}
+                                                                      className={`p-1.5 rounded-lg transition cursor-pointer ${
+                                                                           post.isPinned
+                                                                                ? "text-[#1C1C1C] bg-[#F7C600]/30 hover:bg-[#F7C600]/50"
+                                                                                : "text-zinc-400 hover:text-[#1C1C1C] hover:bg-zinc-100"
+                                                                      }`}
+                                                                 >
+                                                                      <Pin className="w-4 h-4" />
+                                                                 </button>
+                                                            )}
+                                                            {isLmsAdmin && (
+                                                                 <button
+                                                                      type="button"
+                                                                      onClick={() => (isEditing ? setEditingPostId(null) : startEditPost(post))}
+                                                                      title="Edit post"
+                                                                      className="p-1.5 rounded-lg text-zinc-400 hover:text-[#1C1C1C] hover:bg-zinc-100 transition cursor-pointer"
+                                                                 >
+                                                                      <Pencil className="w-4 h-4" />
+                                                                 </button>
+                                                            )}
+                                                            {canModerate && (
                                                                  <button
                                                                       type="button"
                                                                       onClick={() => handleDeletePost(post._id)}
@@ -415,15 +491,63 @@ export default function LmsCommunityPage() {
                                                        </div>
                                                   </div>
 
-                                                  {/* Title & Body */}
-                                                  <div className="mt-3.5 space-y-1.5">
-                                                       <h2 className="text-base sm:text-[17px] font-bold text-[#1C1C1C] leading-snug">
-                                                            {post.title}
-                                                       </h2>
-                                                       <p className="text-sm text-zinc-700 leading-relaxed whitespace-pre-line">
-                                                            {post.content}
-                                                       </p>
-                                                  </div>
+                                                  {/* Title & Body (or Inline Edit Form) */}
+                                                  {isEditing ? (
+                                                       <form onSubmit={(e) => handleSaveEditPost(e, post._id)} className="mt-3.5 space-y-3">
+                                                            <input
+                                                                 type="text"
+                                                                 value={editTitle}
+                                                                 onChange={(e) => setEditTitle(e.target.value)}
+                                                                 placeholder="Post title"
+                                                                 className="w-full px-3.5 py-2 rounded-xl border border-zinc-200 text-sm font-semibold text-[#1C1C1C] focus:outline-none focus:border-[#F7C600]"
+                                                                 required
+                                                            />
+                                                            <textarea
+                                                                 rows={3}
+                                                                 value={editContent}
+                                                                 onChange={(e) => setEditContent(e.target.value)}
+                                                                 placeholder="Post content"
+                                                                 className="w-full px-3.5 py-2 rounded-xl border border-zinc-200 text-sm text-[#1C1C1C] focus:outline-none focus:border-[#F7C600]"
+                                                                 required
+                                                            />
+                                                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                                                 <select
+                                                                      value={editCategory}
+                                                                      onChange={(e) => setEditCategory(e.target.value)}
+                                                                      className="px-3 py-1.5 rounded-lg border border-zinc-200 bg-[#F7F6F2] text-xs font-semibold text-[#1C1C1C] focus:outline-none focus:border-[#F7C600]"
+                                                                 >
+                                                                      {COMPOSER_CATEGORIES.map((cat) => (
+                                                                           <option key={cat} value={cat}>{cat}</option>
+                                                                      ))}
+                                                                 </select>
+                                                                 <div className="flex items-center gap-2">
+                                                                      <button
+                                                                           type="button"
+                                                                           onClick={() => setEditingPostId(null)}
+                                                                           className="px-3.5 py-1.5 rounded-xl border border-zinc-200 text-xs font-semibold text-zinc-600 hover:bg-zinc-50 cursor-pointer"
+                                                                      >
+                                                                           Cancel
+                                                                      </button>
+                                                                      <button
+                                                                           type="submit"
+                                                                           disabled={savingEdit}
+                                                                           className="px-4 py-1.5 rounded-xl bg-[#F7C600] hover:bg-[#e5b800] text-[#1C1C1C] text-xs font-bold cursor-pointer disabled:opacity-60"
+                                                                      >
+                                                                           {savingEdit ? "Saving..." : "Save"}
+                                                                      </button>
+                                                                 </div>
+                                                            </div>
+                                                       </form>
+                                                  ) : (
+                                                       <div className="mt-3.5 space-y-1.5">
+                                                            <h2 className="text-base sm:text-[17px] font-bold text-[#1C1C1C] leading-snug">
+                                                                 {post.title}
+                                                            </h2>
+                                                            <p className="text-sm text-zinc-700 leading-relaxed whitespace-pre-line">
+                                                                 {post.content}
+                                                            </p>
+                                                       </div>
+                                                  )}
 
                                                   {/* Action Bar */}
                                                   <div className="mt-4 pt-3 border-t border-zinc-100 flex flex-wrap items-center justify-between gap-3">

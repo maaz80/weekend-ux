@@ -1,17 +1,16 @@
 "use client";
 
-import Image from "next/image";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import Breadcrumb from "@/components/Breadcrumb";
 import LocationHero from "./LocationHero";
-import HomeFeature from "@/components/Home/Features/Feature";
-import Link from "next/link";
+// import HomeFeature from "@/components/Home/Features/Feature";
+// import Link from "next/link";
 import HomeWhyChoose from "@/components/Home/Details/Details";
-import HomePhilosophy from "@/components/Home/Philosophy/Philosophy";
+// import HomePhilosophy from "@/components/Home/Philosophy/Philosophy";
 import HomeTestimonials from "@/components/Home/Testimonials/Testimonials";
 import RelatedBlogs from "@/components/RelatedBlogs";
 import FAQ from "@/components/FAQ";
-import Button from "@/components/ui/Button";
+// import Button from "@/components/ui/Button";
 import MoreLocationLinks from "./MoreLocationLinks";
 
 export default function LocationDetailsView({ data }) {
@@ -50,7 +49,7 @@ export default function LocationDetailsView({ data }) {
                <HomeWhyChoose />
 
                {/* 5. PHILOSOPHY (FROM HOME DATA) */}
-               <HomePhilosophy />
+               {/* <HomePhilosophy /> */}
 
                {/* 6. TESTIMONIALS (FROM HOME DATA) */}
                <HomeTestimonials />

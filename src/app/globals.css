@@ -191,12 +191,12 @@ body {
   line-height: 1.45;
 }
 
-button,
-button *,
-[role="button"],
-[role="button"] *,
-a[class*="bg-"][class*="px-"][class*="rounded"],
-a[class*="bg-"][class*="px-"][class*="rounded"] * {
+button:not(.normal-case),
+button:not(.normal-case) *,
+[role="button"]:not(.normal-case),
+[role="button"]:not(.normal-case) *,
+a[class*="bg-"][class*="px-"][class*="rounded"]:not(.normal-case),
+a[class*="bg-"][class*="px-"][class*="rounded"]:not(.normal-case) * {
   text-transform: uppercase !important;
 }
 

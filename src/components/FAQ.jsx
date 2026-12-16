@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useHomeData } from "@/context/HomeDataContext";
 import { HiMinus, HiPlus } from "react-icons/hi";
 import { getApiUrl } from "@/utils/api";
+import styles from "./FAQ.module.css";
 
 const faqCache = {};
 const FAQ = ({
@@ -161,12 +162,13 @@ const FAQ = ({
                                         {/* Question */}
 
                                         <button
+                                             type="button"
                                              onClick={() => toggleFaq(index)}
-                                             className="w-full flex justify-between items-start text-left gap-4"
+                                             className={`normal-case w-full flex justify-between items-start text-left gap-4 ${styles.questionBtn}`}
                                         >
 
                                              <span
-                                                  className={`cursor-pointer transition-all duration-300 ${isOpen
+                                                  className={`cursor-pointer transition-all duration-300 ${styles.questionText} ${isOpen
                                                        ? `text-[20px] md:text-[24px] font-semibold ${questionOpenColor}`
                                                        : `text-[19px] md:text-[23px] font-medium ${questionClosedColor}`
                                                        }`}

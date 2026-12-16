@@ -123,6 +123,14 @@ export const addLmsPostComment = async (postId, text) => {
      });
 };
 
+export const updateLmsPost = async (postId, updates) => {
+     return apiRequest(`/lms/posts/${postId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(updates),
+     });
+};
+
 export const deleteLmsPost = async (postId) => {
      return apiRequest(`/lms/posts/${postId}`, { method: "DELETE" });
 };
@@ -143,6 +151,45 @@ export const toggleLmsLessonProgress = async (courseId, lessonId, mode = "toggle
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ mode }),
      });
+};
+
+// ==================== MEMBERS & DIRECT CHAT ====================
+
+export const updateLmsUserProfile = async ({ bio }) => {
+     return apiRequest("/lms/auth/profile", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ bio }),
+     });
+};
+
+export const fetchLmsMembers = async ({ filter = "all", search = "" } = {}) => {
+     const params = new URLSearchParams();
+     if (filter) params.set("filter", filter);
+     if (search) params.set("search", search);
+     return apiRequest(`/lms/members?${params.toString()}`, { method: "GET" });
+};
+
+export const fetchLmsConversations = async () => {
+     return apiRequest("/lms/messages/conversations", { method: "GET" });
+};
+
+export const fetchLmsDirectMessages = async (memberId) => {
+     return apiRequest(`/lms/messages/${encodeURIComponent(memberId)}`, { method: "GET" });
+};
+
+export const sendLmsDirectMessage = async (memberId, text) => {
+     return apiRequest(`/lms/messages/${encodeURIComponent(memberId)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text }),
+     });
+};
+
+// ==================== ABOUT ====================
+
+export const fetchLmsAbout = async () => {
+     return apiRequest("/lms/about", { method: "GET" });
 };
 
 export const extractYouTubeVideoId = (rawUrl = "") => {

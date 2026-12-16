@@ -2,6 +2,7 @@
 
 import LmsNavbar from "@/components/Lms/LmsNavbar";
 import LmsFooter from "@/components/Lms/LmsFooter";
+import LmsDirectChatModal from "@/components/Lms/LmsDirectChatModal";
 
 export default function LmsLayout({ children }) {
      return (
@@ -9,6 +10,7 @@ export default function LmsLayout({ children }) {
                <LmsNavbar />
                <main className="flex-1 w-full">{children}</main>
                <LmsFooter />
+               <LmsDirectChatModal />
           </div>
      );
 }

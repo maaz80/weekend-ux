@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
-import { HiChevronDown, HiChevronUp } from "react-icons/hi2";
 import { useHomeData } from "@/context/HomeDataContext";
+import styles from "./MoreLocationLinks.module.css";
 
 const DEFAULT_LOCATIONS = [
   {
@@ -46,7 +46,6 @@ function getCityFromLocation(item) {
 
 export default function MoreLocationLinks({ currentSlug = "" }) {
   const { locationsData } = useHomeData() || {};
-  const [showAll, setShowAll] = useState(false);
 
   // Extract cities exclusively from location pages configured for the site / footer
   const cityLinks = useMemo(() => {
@@ -75,69 +74,52 @@ export default function MoreLocationLinks({ currentSlug = "" }) {
     return Array.from(mergedMap.values()).filter((c) => c.slug !== cleanCurrent);
   }, [locationsData, currentSlug]);
 
-  const initialVisibleCount = 8;
-  const visibleItems = showAll ? cityLinks : cityLinks.slice(0, initialVisibleCount);
-  const remainingCount = cityLinks.length - initialVisibleCount;
-
   if (!cityLinks || cityLinks.length === 0) {
     return null;
   }
 
   return (
     <section className="bg-[#FAF8F2]/60 px-4 pt-10 pb-35 sm:px-6 md:px-3 md:pt-14 md:pb-70 font-urbanist border-t border-[#EDE9DC]/80">
-      <div className="max-w-310 mx-auto">
-        {/* Main Heading */}
-        <h2 className="text-xl sm:text-2xl md:text-[26px] font-bold text-[#1C1C1C] mb-5 tracking-tight font-urbanist">
-          More UI UX courses by Locations
+      <div className="custom-width mx-auto text-left">
+        {/* Multicolor Heading */}
+        <h2 className="font-Oswald h2-section-title text-neutral font-medium text-left">
+          Explore More{" "}
+          <span className="italic text-official font-semibold">
+            UI UX Courses
+          </span>{" "}
+          by Locations
         </h2>
 
-        {/* Clean Rounded Card matching screenshot */}
-        <div className="bg-white rounded-xl border border-gray-200/90 shadow-[0_1px_4px_rgba(0,0,0,0.03)] overflow-hidden">
-          {/* Tabs Bar: Showing Cities with official brand bottom border indicator */}
-          <div className="flex items-center gap-6 sm:gap-8 px-5 sm:px-6 pt-3.5 border-b border-gray-200 overflow-x-auto scrollbar-none">
-            <div className="text-xs sm:text-sm pb-3 font-bold text-[#1C1C1C] relative inline-block whitespace-nowrap cursor-default">
-              Cities
-              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-official rounded-full" />
-            </div>
-          </div>
+        {/* Subheading */}
+        <p className={styles.subheading}>
+          Browse city-wise UI/UX design training programs with live mentorship, real projects, and placement support.
+        </p>
 
-          {/* Links Grid: 4 columns matching screenshot */}
-          <div className="p-5 sm:p-6">
-            <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-6 gap-y-3.5 sm:gap-y-4">
-              {visibleItems.map((item, idx) => (
-                <li key={item.url + idx} className="min-w-0">
+        {/* Left-aligned Grid (6 per line on desktop) with Clean Gaps & Dividers */}
+        <nav aria-label="Explore More UI UX Courses by Locations" className={styles.nav}>
+          <ul className={styles.grid}>
+            {cityLinks.map((item, idx) => {
+              const isLastItem = idx === cityLinks.length - 1;
+              return (
+                <li key={item.url + idx} className={styles.item}>
                   <Link
                     href={item.url}
-                    className="block truncate text-xs sm:text-sm text-gray-700 underline decoration-gray-300 underline-offset-2 hover:text-[#1C1C1C] hover:decoration-official transition-colors"
                     title={item.name}
+                    className={styles.link}
                   >
                     {item.name}
                   </Link>
+                  {!isLastItem && (
+                    <span
+                      aria-hidden="true"
+                      className={styles.divider}
+                    />
+                  )}
                 </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Show More / Show Less Toggle matching screenshot */}
-          {remainingCount > 0 && (
-            <div className="border-t border-gray-100 px-5 py-3.5 sm:px-6 bg-gray-50/40">
-              <button
-                type="button"
-                onClick={() => setShowAll((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#1C1C1C] hover:text-official transition-colors cursor-pointer group"
-              >
-                <span>
-                  {showAll ? "Show Less" : `Show More (${remainingCount})`}
-                </span>
-                {showAll ? (
-                  <HiChevronUp className="w-4 h-4 text-gray-500 group-hover:text-official transition-colors" />
-                ) : (
-                  <HiChevronDown className="w-4 h-4 text-gray-500 group-hover:text-official transition-colors" />
-                )}
-              </button>
-            </div>
-          )}
-        </div>
+              );
+            })}
+          </ul>
+        </nav>
       </div>
     </section>
   );

@@ -814,7 +814,7 @@ export default function Details({ data }) {
                               <div className="flex items-center justify-center gap-6 py-1">
                                    <button
                                         onClick={handleCaseStudyPrev}
-                                        className="w-12 h-12 rounded-full border border-zinc-300 hover:border-official text-zinc-600 hover:text-official flex items-center justify-center transition cursor-pointer hover:shadow-md bg-white"
+                                        className="w-12 h-12 rounded-full border border-zinc-300 hover:border-[#0B0B0D] text-zinc-600 hover:text-white flex items-center justify-center transition cursor-pointer hover:shadow-md hover:bg-[#0B0B0D] bg-white"
                                         aria-label="Previous Case Study"
                                    >
                                         <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
@@ -823,7 +823,7 @@ export default function Details({ data }) {
                                    </button>
                                    <button
                                         onClick={handleCaseStudyNext}
-                                        className="w-12 h-12 rounded-full border border-zinc-300 hover:border-official text-zinc-600 hover:text-official flex items-center justify-center transition cursor-pointer hover:shadow-md bg-white"
+                                        className="w-12 h-12 rounded-full border border-zinc-300 hover:border-[#0B0B0D] text-zinc-600 hover:text-white flex items-center justify-center transition cursor-pointer hover:shadow-md hover:bg-[#0B0B0D] bg-white"
                                         aria-label="Next Case Study"
                                    >
                                         <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
