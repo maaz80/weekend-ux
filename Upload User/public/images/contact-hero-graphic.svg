@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 240" width="540" height="240" fill="none">
+  <defs>
+    <filter id="planeShadow" x="-30%" y="-30%" width="170%" height="170%">
+      <feDropShadow dx="-6" dy="12" stdDeviation="10" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <!-- Flight Path Dashed Trail -->
+  <path d="M 30 180 C 110 185, 160 115, 235 120 C 310 125, 345 170, 415 152 C 445 145, 465 120, 470 95"
+        stroke="rgba(255, 255, 255, 0.42)"
+        stroke-width="3"
+        stroke-dasharray="6 8"
+        stroke-linecap="round" />
+
+  <!-- Origami Paper Airplane -->
+  <g filter="url(#planeShadow)">
+    <!-- Right wing fold (underside) -->
+    <polygon points="518,22 468,108 498,118" fill="#C89600" />
+    <!-- Center under fold -->
+    <polygon points="518,22 468,108 466,75" fill="#E5A800" />
+    <!-- Main left wing (bright primary yellow) -->
+    <polygon points="518,22 425,72 468,108" fill="#F7D10A" />
+    <!-- Crease highlight line -->
+    <line x1="518" y1="22" x2="468" y2="108" stroke="#FFE866" stroke-width="1.5" />
+  </g>
+</svg>

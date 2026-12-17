@@ -1,350 +1,419 @@
 "use client";
 
-import Map from '@/app/assets/weekend-ux-testimonials-bg.webp';
-import { useEffect, useRef, useState, useMemo } from "react";
-import comma from '@/app/assets/weekend-ux-testimonials-decoratice-comma.webp';
-import testiImage from '@/app/assets/weekend-ux-testimonials-user-default-icon.webp';
+import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
-import Image from 'next/image';
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
+import { FaQuoteLeft, FaRegStar, FaStar, FaStarHalfStroke } from "react-icons/fa6";
+import { FiArrowUpRight, FiX } from "react-icons/fi";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { useHomeData } from "@/context/HomeDataContext";
+
+const DEFAULT_GOOGLE_REVIEW_URL = "https://www.google.com/search?q=Weekend+UX+New+Delhi+Reviews";
 
 const DEFAULT_TESTIMONIALS = [
      {
-          name: "Kathy Sullivan",
-          image: testiImage,
-          text: `"I had an amazing experience! The training was top-notch, and the mentors were incredibly helpful. I highly recommend them to anyone looking to level up!"`,
+          name: "Aastha Sharma",
+          avatar: "",
+          rating: 5,
+          text: `"I'm writing this review while pursuing the course. Piyush is an industry expert who can teach every aspect of design. I highly recommend to anyone looking to embark on a career in UI/UX design or enhance their existing skill set."`,
+          dateLabel: "4 months ago",
      },
      {
-          name: "Alex Carter",
-          image: testiImage,
-          text: `"The curriculum is highly industry-relevant. The hands-on projects and community support helped me gain real confidence in web development."`,
+          name: "Anas Warsi",
+          avatar: "",
+          rating: 5,
+          text: `"I recommend learning UI/UX Design Course, UX Design Course, UI Design Course, Product Design Course from here. The teachers are really good. I believe it's the best online institute."`,
+          dateLabel: "4 months ago",
      },
      {
-          name: "Sophia Martinez",
-          image: testiImage,
-          text: `"Mentorship here is outstanding. The guidance on design systems and portfolio reviews completely changed my approach to product design."`,
+          name: "Shikhar Raman",
+          avatar: "",
+          rating: 5,
+          text: `"Pursued my product design course from Weekend UX, and found the trainers very helpful and professional. Thank You Piyush sir for your guidance."`,
+          dateLabel: "6 months ago",
      },
      {
           name: "David Kim",
-          image: testiImage,
-          text: `"Extremely well-structured courses with deep insights into modern AI. The labs and practical exercises made complex concepts easy to grasp."`,
+          avatar: "",
+          rating: 4.5,
+          text: `"Extremely well-structured courses with deep insights into modern design workflows. The live critiques and practical exercises made complex UX concepts easy to grasp."`,
+          dateLabel: "7 months ago",
      },
      {
           name: "Aisha Patel",
-          image: testiImage,
-          text: `"Great learning environment and superb support team. The interactive sessions and alumni network added immense value to my career."`,
-     }
+          avatar: "",
+          rating: 5,
+          text: `"Great learning environment and superb mentorship team. The interactive sessions and portfolio feedback added immense value to my career."`,
+          dateLabel: "8 months ago",
+     },
 ];
 
-import { useHomeData } from "@/context/HomeDataContext";
-
-const getInitials = (nameStr) => {
-     if (!nameStr) return "";
-     const parts = nameStr.trim().split(/\s+/);
+function getInitials(nameStr = "") {
+     const parts = nameStr.trim().split(/\s+/).filter(Boolean);
+     if (parts.length === 0) return "UX";
      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-};
+}
+
+function normalizeRating(rawRating) {
+     const parsed = Number(rawRating);
+     if (!Number.isFinite(parsed) || parsed <= 0) return 5;
+     return Math.min(5, Math.max(1, parsed));
+}
+
+function formatRelativeDate(dateInput) {
+     if (!dateInput) return "";
+     const date = new Date(dateInput);
+     if (Number.isNaN(date.getTime())) return "";
+     const diffMs = Date.now() - date.getTime();
+     if (diffMs < 0) return "Recently";
+     const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+     if (days < 1) return "Today";
+     if (days < 7) return `${days} ${days === 1 ? "day" : "days"} ago`;
+     const weeks = Math.floor(days / 7);
+     if (days < 30) return `${weeks} ${weeks === 1 ? "week" : "weeks"} ago`;
+     const months = Math.floor(days / 30);
+     if (months < 12) return `${months} ${months === 1 ? "month" : "months"} ago`;
+     const years = Math.floor(months / 12);
+     return `${years} ${years === 1 ? "year" : "years"} ago`;
+}
+
+function StarRating({ rating = 5 }) {
+     const safeRating = normalizeRating(rating);
+     return (
+          <div className="flex items-center gap-1" aria-label={`${safeRating} out of 5 stars`}>
+               {[1, 2, 3, 4, 5].map((pos) => {
+                    if (safeRating >= pos) {
+                         return <FaStar key={pos} aria-hidden="true" className="text-official text-sm" />;
+                    }
+                    if (safeRating >= pos - 0.5) {
+                         return <FaStarHalfStroke key={pos} aria-hidden="true" className="text-official text-sm" />;
+                    }
+                    return <FaRegStar key={pos} aria-hidden="true" className="text-[#1C1C1C]/25 text-sm" />;
+               })}
+          </div>
+     );
+}
+
+function AvatarBadge({ avatar, name }) {
+     if (avatar) {
+          return (
+               <div className="w-10 h-10 rounded-full overflow-hidden bg-official/20 ring-1 ring-[#1C1C1C]/10 shrink-0">
+                    <OptimizedImage
+                         src={avatar}
+                         alt={`${name} review`}
+                         width={80}
+                         height={80}
+                         className="w-full h-full object-cover object-top"
+                         sizes="40px"
+                    />
+               </div>
+          );
+     }
+     return (
+          <div
+               aria-hidden="true"
+               className="w-10 h-10 rounded-full bg-official text-[#1C1C1C] font-bold text-xs flex items-center justify-center shrink-0 select-none ring-1 ring-[#1C1C1C]/10"
+          >
+               {getInitials(name)}
+          </div>
+     );
+}
 
 const Testimonials = ({ data }) => {
      const { homeData, testimonialsData } = useHomeData();
-     const sliderRef = useRef();
+     const pathname = usePathname();
+     const sliderRef = useRef(null);
      const [currentIndex, setCurrentIndex] = useState(0);
      const [maxIndex, setMaxIndex] = useState(0);
+     const [activeReview, setActiveReview] = useState(null);
+
+     const isLocation = Boolean(pathname && pathname.startsWith("/location"));
+
      const testimonialsList = useMemo(() => {
           if (testimonialsData && Array.isArray(testimonialsData) && testimonialsData.length > 0) {
                return testimonialsData.map((review) => ({
                     name: review.name,
                     avatar: review.avatar || "",
-                    text: review.quote
+                    rating: normalizeRating(review.rating),
+                    text: review.quote || "",
+                    dateLabel: formatRelativeDate(review.createdAt) || "Verified review",
                }));
           }
           return DEFAULT_TESTIMONIALS;
      }, [testimonialsData]);
-     const pathname = usePathname();
 
-     const pathnames = pathname.split("/").filter((x) => x);
-     const isLocation = pathname.startsWith("/location");
-
-
-     const testimonialsConf = homeData?.testimonials;
-     const startTitle = (testimonialsConf?.startheading && testimonialsConf.startheading.trim())
-          ? testimonialsConf.startheading
-          : (data?.startTitle || "What Our");
-
-     const midTitle = (testimonialsConf?.midheading && testimonialsConf.midheading.trim())
-          ? testimonialsConf.midheading
-          : (data?.midTitle || "Students");
-
-     const endTitle = (testimonialsConf?.endheading && testimonialsConf.endheading.trim())
-          ? testimonialsConf.endheading
-          : (data?.endTitle || "Say About Us");
-
-     const testimonialsDescription = (testimonialsConf?.description && testimonialsConf.description.trim())
-          ? testimonialsConf.description
-          : (data?.description || "Our students have gone on to build successful careers with leading organizations across diverse industries, showcasing the skills, knowledge, and confidence they gained through our programs.");
-     // ✅ Card width
-     const cardWidthRef = useRef(0);
-
-     const calculateCardWidth = () => {
-          const slider = sliderRef.current;
-          const card = slider?.children[0];
-
-          if (!slider || !card) return;
-
-          const gap = window.innerWidth >= 768 ? 44 : 20;
-
-          // ✅ ONE TIME READ
-          cardWidthRef.current = card.getBoundingClientRect().width + gap;
-     };
-
-     // ✅ Visible cards
-     const visibleCardsRef = useRef(1);
-
-     const calculateVisibleCards = () => {
-          const slider = sliderRef.current;
-          if (!slider || !cardWidthRef.current) return;
-
-          visibleCardsRef.current = Math.max(
-               Math.floor(slider.offsetWidth / cardWidthRef.current),
-               1
-          );
-     };
-
-
-
-     // ✅ Calculate maxIndex
-     useEffect(() => {
-          setMaxIndex(Math.max(testimonialsList.length - 1, 0));
+     const { averageRating, totalReviews } = useMemo(() => {
+          const count = testimonialsList.length;
+          if (count === 0) return { averageRating: "5.0", totalReviews: 0 };
+          const sum = testimonialsList.reduce((acc, item) => acc + normalizeRating(item.rating), 0);
+          return {
+               averageRating: (sum / count).toFixed(1),
+               totalReviews: count,
+          };
      }, [testimonialsList]);
 
-     const isProgrammaticScrollRef = useRef(false);
-     const scrollTimeoutRef = useRef(null);
+     const testimonialsConf = homeData?.testimonials;
+     const badgeText = testimonialsConf?.badgeText?.trim() || "STUDENT REVIEWS";
+     const startTitle = testimonialsConf?.startheading?.trim() || data?.startTitle || "What Our";
+     const midTitle = testimonialsConf?.midheading?.trim() || data?.midTitle || "Students";
+     const endTitle = testimonialsConf?.endheading?.trim() || data?.endTitle || "Say About Us";
+     const testimonialsDescription = isLocation
+          ? "Our students have gone on to build successful careers with leading organizations across diverse industries, showcasing the skills, knowledge, and confidence they gained through our programs."
+          : testimonialsConf?.description?.trim() ||
+            data?.description ||
+            "Our students have gone on to build successful careers with leading organizations across diverse industries, showcasing the skills, knowledge, and confidence they gained through our programs.";
 
-     // ✅ Scroll to exact card offset
-     const scrollToIndex = (index) => {
-          const slider = sliderRef.current;
-          if (!slider || !slider.children[index]) return;
+     const googleReviewHref = testimonialsConf?.googleReviewUrl?.trim() || DEFAULT_GOOGLE_REVIEW_URL;
 
-          const firstCard = slider.children[0];
-          const targetCard = slider.children[index];
-
-          if (firstCard && targetCard) {
-               const targetLeft = targetCard.offsetLeft - firstCard.offsetLeft;
-
-               isProgrammaticScrollRef.current = true;
-               setCurrentIndex(index);
-
-               if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
-
-               slider.scrollTo({
-                    left: targetLeft,
-                    behavior: "smooth",
-               });
-
-               scrollTimeoutRef.current = setTimeout(() => {
-                    isProgrammaticScrollRef.current = false;
-               }, 450);
-          }
+     const getVisibleCount = () => {
+          if (typeof window === "undefined") return 3;
+          if (window.innerWidth >= 1024) return 3;
+          if (window.innerWidth >= 640) return 2;
+          return 1;
      };
 
-     // ✅ Arrow scroll
-     const scroll = (direction) => {
-          let newIndex =
-               direction === "left"
-                    ? Math.max(currentIndex - 1, 0)
-                    : Math.min(currentIndex + 1, maxIndex);
-
-          scrollToIndex(newIndex);
-     };
-
-     // ✅ Sync scroll → dots using exact element offset
      useEffect(() => {
+          const updateBounds = () => {
+               const visible = getVisibleCount();
+               setMaxIndex(Math.max(testimonialsList.length - visible, 0));
+          };
+          updateBounds();
+          window.addEventListener("resize", updateBounds);
+          return () => window.removeEventListener("resize", updateBounds);
+     }, [testimonialsList.length]);
+
+     useEffect(() => {
+          if (!activeReview) return;
+          const handleKeyDown = (e) => {
+               if (e.key === "Escape") setActiveReview(null);
+          };
+          document.addEventListener("keydown", handleKeyDown);
+          return () => document.removeEventListener("keydown", handleKeyDown);
+     }, [activeReview]);
+
+     const scrollToCard = (targetIndex) => {
           const slider = sliderRef.current;
-          if (!slider) return;
+          if (!slider || !slider.children[targetIndex]) return;
+          const clamped = Math.max(0, Math.min(targetIndex, maxIndex));
+          setCurrentIndex(clamped);
+          const firstLeft = slider.children[0].offsetLeft;
+          const cardLeft = slider.children[clamped].offsetLeft;
+          slider.scrollTo({
+               left: cardLeft - firstLeft,
+               behavior: "smooth",
+          });
+     };
 
-          let ticking = false;
-
-          const handleScroll = () => {
-               if (isProgrammaticScrollRef.current) return;
-
-               if (!ticking) {
-                    requestAnimationFrame(() => {
-                         if (!slider || !slider.children.length) return;
-
-                         const firstCardLeft = slider.children[0].offsetLeft;
-                         const scrollLeft = slider.scrollLeft;
-
-                         let closestIndex = 0;
-                         let minDistance = Infinity;
-
-                         Array.from(slider.children).forEach((child, idx) => {
-                              const childLeft = child.offsetLeft - firstCardLeft;
-                              const distance = Math.abs(scrollLeft - childLeft);
-                              if (distance < minDistance) {
-                                   minDistance = distance;
-                                   closestIndex = idx;
-                              }
-                         });
-
-                         setCurrentIndex(Math.max(0, Math.min(closestIndex, maxIndex)));
-                         ticking = false;
-                    });
-                    ticking = true;
+     const handleSliderScroll = () => {
+          const slider = sliderRef.current;
+          if (!slider || !slider.children.length) return;
+          const firstLeft = slider.children[0].offsetLeft;
+          const currentLeft = slider.scrollLeft;
+          let closest = 0;
+          let minDiff = Infinity;
+          Array.from(slider.children).forEach((child, idx) => {
+               const diff = Math.abs(currentLeft - (child.offsetLeft - firstLeft));
+               if (diff < minDiff) {
+                    minDiff = diff;
+                    closest = idx;
                }
-          };
-
-          slider.addEventListener("scroll", handleScroll);
-
-          return () => {
-               slider.removeEventListener("scroll", handleScroll);
-               if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
-          };
-     }, [maxIndex]);
+          });
+          setCurrentIndex(Math.min(closest, maxIndex));
+     };
 
      return (
-          <div className='button-neutral relative min-h-185 md:min-h-180.25 mx-auto w-full px-4 sm:px-6 lg:px-17 pt-10 lg:pt-16 pb-8 overflow-hidden'>
-               <Image src={Map} alt="weekend-ux-testimonials-bg" loading="lazy" decoding="async" className='absolute top-0 inset-0 w-full min-h-[124vh] md:h-[110vh] z-10 object-cover' />
+          <section className="w-full bg-white py-14 md:py-20 px-4 sm:px-6 lg:px-10 font-Barlow border-t border-[#1C1C1C]/6">
+               <div className="max-w-300 mx-auto">
+                    {/* Header Row: Left-Aligned Title, Auto-Calculated Rating Pill + Right-Aligned Slider Arrows */}
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                         <div className="max-w-3xl text-left">
+                              {/* <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-official/25 text-[#1C1C1C] text-[11px] font-bold tracking-widest uppercase mb-3">
+                                   {badgeText}
+                              </span> */}
 
-               {/* Heading */}
+                              <h2 className="h2-section-title text-left font-Oswald text-neutral">
+                                   {startTitle}{" "}
+                                   <span className="text-[#f36600] italic font-semibold">
+                                        {midTitle}
+                                   </span>{" "}
+                                   {endTitle}
+                              </h2>
 
-               <h2 className="h2-section-title text-left md:text-left w-[99%] md:w-full mx-auto z-20 relative font-Oswald text-neutral max-w-300">
-                    {startTitle}{" "}
-                    <span className="relative inline-block text-[#f36600] italic font-semibold">
-                         {midTitle}
-                    </span>{' '}
-                    {endTitle}
-               </h2>
-               {/* Description */}
-               <p className={`text-neutral font-medium para text-left md:text-left ${isLocation ? 'max-w-3xl' : 'max-w-300'}  mx-auto mt-6 z-20 relative`}>
-                    {isLocation ? "Our students have gone on to build successful careers with leading organizations across diverse industries, showcasing the skills, knowledge, and confidence they gained through our programs." : testimonialsDescription}
-               </p>
+                              {testimonialsDescription && (
+                                   <p className="para text-left text-neutral/75 mt-2.5">
+                                        {testimonialsDescription}
+                                   </p>
+                              )}
 
-
-               <div className="relative z-20 w-full pl-0 md:pl-16">
-
-                    {/* Slider */}
-                    <div
-                         ref={sliderRef}
-                         className="flex gap-4 md:gap-7 overflow-x-auto scroll-smooth hide-scrollbar pt-8 md:pt-10 pl-0 md:pl-9"
-                    >
-                         {testimonialsList.map((item, i) => (
-                              <div
-                                   key={i}
-                                   className="relative flex w-[89vw] shrink-0 flex-col justify-between rounded-2xl border border-[#D9D6CE] bg-white/10 p-5 backdrop-blur-sm shadow-2xs sm:w-85 md:w-100 md:p-7"
-                              >
-                                   <div>
-                                        {/* Stars */}
-                                        <div className="flex items-center gap-1 mb-6">
-                                             {[...Array(5)].map((_, idx) => (
-                                                  <span key={idx} className="text-official text-2xl">
-                                                       ★
-                                                  </span>
-                                             ))}
-                                        </div>
-
-                                        {/* Quote Icon */}
-                                        <Image
-                                             src={comma}
-                                             alt="weekend-ux-testimonials-decoratice-comma"
-                                             className="absolute top-6 right-6 w-18  -scale-x-100"
-                                        />
-
-                                        {/* Testimonial */}
-                                        <p className="para mb-8 max-w-[95%] font-semibold">
-                                             {item.text}
-                                        </p>
-                                   </div>
-                                   {/* User */}
-                                   <div className="flex items-center gap-4">
-                                        <div className="w-15 h-15 rounded-full bg-official text-neutral flex items-center justify-center font-bold text-lg border border-official/20 shrink-0 select-none overflow-hidden">
-                                             {item.avatar ? (
-                                                  <OptimizedImage
-                                                       src={item.avatar}
-                                                       alt={`${item.name} testimonial`}
-                                                       width={120}
-                                                       height={120}
-                                                       className="w-full h-full object-cover"
-                                                       sizes="60px"
-                                                  />
-                                             ) : getInitials(item.name)}
-                                        </div>
-
-                                        <div>
-                                             <h3 className="text-[24px] font-bold leading-none text-[#1F1F1F]">
-                                                  {item.name}
-                                             </h3>
-                                        </div>
-                                   </div>
+                              <div className="mt-4 inline-flex flex-wrap items-center gap-1.5 rounded-full border border-[#1C1C1C]/12 bg-white px-4 py-1.5 text-xs sm:text-[13px] text-[#1C1C1C]/75">
+                                   <span>Rated</span>
+                                   <strong className="font-bold text-[#1C1C1C]">{averageRating}/5</strong>
+                                   <span>on</span>
+                                   <span className="font-semibold text-[#1C1C1C]">Google</span>
+                                   <span>by</span>
+                                   <strong className="font-bold text-[#1C1C1C]">
+                                        {totalReviews} {totalReviews === 1 ? "review" : "reviews"}
+                                   </strong>
                               </div>
-                         ))}
+                         </div>
+
+                         {/* Slider Navigation Arrows */}
+                         {testimonialsList.length > 1 && (
+                              <div className="flex items-center gap-2.5 shrink-0 self-start md:self-end">
+                                   <button
+                                        type="button"
+                                        onClick={() => scrollToCard(currentIndex - 1)}
+                                        disabled={currentIndex === 0}
+                                        aria-label="Previous Testimonial"
+                                        className="w-10 h-10 rounded-full border border-[#1C1C1C]/15 bg-white text-[#1C1C1C] flex items-center justify-center hover:bg-[#1C1C1C] hover:text-white transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+                                   >
+                                        <IoIosArrowBack size={16} />
+                                   </button>
+                                   <button
+                                        type="button"
+                                        onClick={() => scrollToCard(currentIndex + 1)}
+                                        disabled={currentIndex >= maxIndex}
+                                        aria-label="Next Testimonial"
+                                        className="w-10 h-10 rounded-full border border-[#1C1C1C]/15 bg-white text-[#1C1C1C] flex items-center justify-center hover:bg-[#1C1C1C] hover:text-white transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+                                   >
+                                        <IoIosArrowForward size={16} />
+                                   </button>
+                              </div>
+                         )}
                     </div>
 
-                    {/* Controls */}
-                    <div className="flex items-center justify-between md:justify-end gap-1.5 sm:gap-3 mt-6 md:mt-8 px-1 sm:px-2 md:px-0 max-w-full overflow-hidden shrink-0">
-
-                         {/* Slide Counter on Mobile */}
-                         <div className="text-[14px] sm:text-xs font-bold text-neutral/70 md:hidden bg-white/70 backdrop-blur-md px-2.5 py-3 md:py-1 rounded-full border border-zinc-200/80 shadow-2xs shrink-0">
-                              {currentIndex + 1} / {maxIndex + 1}
-                         </div>
-
-                         {/* DOTS WINDOW (Fixed 5 Dots, Cyclic Highlight 1 -> 5 -> 1) */}
-                         <div className="flex items-center gap-0 sm:gap-1.5 bg-white/70 backdrop-blur-md px-2 sm:px-3 py-0 sm:py-1.5 rounded-full border border-zinc-200/80 shadow-2xs shrink-0 overflow-hidden">
-                              {Array.from({ length: Math.min(maxIndex + 1, 5) }).map((_, dotIdx) => {
-                                   const activeDotIdx = currentIndex % 5;
-                                   const isActive = activeDotIdx === dotIdx;
-
-                                   return (
-                                        <button
-                                             key={dotIdx}
-                                             onClick={() => {
-                                                  const currentGroup = Math.floor(currentIndex / 5);
-                                                  let targetIndex = (currentGroup * 5) + dotIdx;
-                                                  if (targetIndex > maxIndex) {
-                                                       targetIndex = dotIdx;
-                                                  }
-                                                  scrollToIndex(targetIndex);
-                                             }}
-                                             aria-label={`Go to slide ${dotIdx + 1}`}
-                                             aria-current={isActive ? "true" : undefined}
-                                             className=" min-h-11 w-7 md:w-11 h-11 flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-110 p-0"
-                                        >
-                                             <span className={`block rounded-full transition-all duration-300 ${isActive
-                                                  ? "w-4 sm:w-5 md:w-6 h-1.5 md:h-2 bg-neutral"
-                                                  : "w-1.5 md:w-2 h-1.5 md:h-2 bg-zinc-300 hover:bg-zinc-500"
-                                                  }`}
+                    {/* Reviews Slider */}
+                    <div
+                         ref={sliderRef}
+                         onScroll={handleSliderScroll}
+                         className="mt-8 md:mt-10 flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory hide-scrollbar pb-2"
+                    >
+                         {testimonialsList.map((item, idx) => {
+                              const isLong = item.text && item.text.length > 165;
+                              return (
+                                   <article
+                                        key={`${item.name}-${idx}`}
+                                        className="snap-start shrink-0 w-[86vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-13.5px)] rounded-2xl bg-white p-6 border border-[#1C1C1C]/10 flex flex-col justify-between min-h-[285px]"
+                                   >
+                                        <div>
+                                             {/* Opening Quote Icon */}
+                                             <FaQuoteLeft
+                                                  aria-hidden="true"
+                                                  className="text-xl text-official mb-3"
                                              />
-                                        </button>
-                                   );
-                              })}
-                         </div>
 
-                         {/* Navigation Arrows */}
-                         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                              <button
-                                   onClick={() => scroll("left")}
-                                   disabled={currentIndex === 0}
-                                   aria-label="Go to Previous Testimonial"
-                                   className="min-w-11 min-h-11 w-11 h-11 rounded-full border border-zinc-200/80 bg-white/80 flex items-center justify-center text-neutral hover:bg-neutral hover:text-white transition-all duration-200 cursor-pointer shadow-2xs disabled:opacity-30 disabled:cursor-not-allowed"
-                              >
-                                   <IoIosArrowBack size={15} />
-                              </button>
+                                             {/* Star Rating */}
+                                             <div className="mb-3.5">
+                                                  <StarRating rating={item.rating} />
+                                             </div>
 
-                              <button
-                                   onClick={() => scroll("right")}
-                                   disabled={currentIndex >= maxIndex}
-                                   aria-label="Go to Next Testimonial"
-                                   className="min-w-11 min-h-11 w-11 h-11 rounded-full border border-zinc-200/80 bg-white/80 flex items-center justify-center text-neutral hover:bg-neutral hover:text-white transition-all duration-200 cursor-pointer shadow-2xs disabled:opacity-30 disabled:cursor-not-allowed"
-                              >
-                                   <IoIosArrowForward size={15} />
-                              </button>
-                         </div>
+                                             {/* Review Text */}
+                                             <p className="text-sm sm:text-[15px] leading-relaxed text-[#1C1C1C]/80 line-clamp-5">
+                                                  {item.text}
+                                             </p>
+
+                                             {isLong && (
+                                                  <button
+                                                       type="button"
+                                                       onClick={() => setActiveReview(item)}
+                                                       className="normal-case mt-2 text-xs font-semibold text-[#1C1C1C] underline decoration-official decoration-2 underline-offset-4 hover:text-official cursor-pointer transition-colors"
+                                                  >
+                                                       View more
+                                                  </button>
+                                             )}
+                                        </div>
+
+                                        {/* Card Footer */}
+                                        <div className="mt-5 pt-4 border-t border-[#1C1C1C]/10 flex items-center justify-between gap-3">
+                                             <div className="flex items-center gap-3 min-w-0">
+                                                  <AvatarBadge avatar={item.avatar} name={item.name} />
+                                                  <div className="min-w-0">
+                                                       <h3 className="text-sm font-bold text-[#1C1C1C] leading-tight truncate">
+                                                            {item.name}
+                                                       </h3>
+                                                       <span className="block text-[11px] text-[#1C1C1C]/50 leading-tight mt-0.5 truncate">
+                                                            {item.dateLabel}
+                                                       </span>
+                                                  </div>
+                                             </div>
+
+                                             <span className="text-[11px] font-medium text-[#1C1C1C]/55 shrink-0">
+                                                  Google review
+                                             </span>
+                                        </div>
+                                   </article>
+                              );
+                         })}
+                    </div>
+
+                    {/* Google Action Buttons */}
+                    <div className="mt-8 md:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center sm:justify-start gap-3 sm:gap-4">
+                         <a
+                              href={googleReviewHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="w-full sm:w-auto normal-case inline-flex items-center justify-center gap-2 h-12 rounded-[6px] bg-official text-neutral hover:bg-official/80 font-bold text-sm px-6 transition-all duration-300"
+                         >
+                              <span>Rate us on Google</span>
+                              <FiArrowUpRight size={16} aria-hidden="true" />
+                         </a>
+
+                         <a
+                              href={googleReviewHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="w-full sm:w-auto normal-case inline-flex items-center justify-center gap-2 h-12 rounded-[6px] border border-[#1C1C1C]/25 bg-white text-[#1C1C1C] hover:border-transparent hover:bg-official hover:text-neutral font-semibold text-sm px-6 transition-all duration-300"
+                         >
+                              <span>Read all reviews on Google</span>
+                              <FiArrowUpRight size={16} aria-hidden="true" />
+                         </a>
                     </div>
                </div>
 
+               {/* Full Review Modal for "View more" */}
+               {activeReview && (
+                    <div
+                         role="dialog"
+                         aria-modal="true"
+                         aria-label={`Review by ${activeReview.name}`}
+                         onClick={() => setActiveReview(null)}
+                         className="fixed inset-0 z-1002 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4"
+                    >
+                         <div
+                              onClick={(e) => e.stopPropagation()}
+                              className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative space-y-4"
+                         >
+                              <button
+                                   type="button"
+                                   onClick={() => setActiveReview(null)}
+                                   aria-label="Close review"
+                                   className="w-8 h-8 rounded-full bg-[#FAF8F2] text-[#1C1C1C] flex items-center justify-center hover:bg-[#1C1C1C] hover:text-official transition-colors cursor-pointer absolute top-4 right-4"
+                              >
+                                   <FiX size={16} />
+                              </button>
 
-          </div>
-     )
-}
+                              <StarRating rating={activeReview.rating} />
 
-export default Testimonials
+                              <p className="text-sm sm:text-base leading-relaxed text-[#1C1C1C]/85">
+                                   {activeReview.text}
+                              </p>
+
+                              <div className="pt-4 border-t border-[#1C1C1C]/10 flex items-center justify-between gap-3">
+                                   <div className="flex items-center gap-3">
+                                        <AvatarBadge avatar={activeReview.avatar} name={activeReview.name} />
+                                        <div>
+                                             <p className="text-sm font-bold text-[#1C1C1C]">{activeReview.name}</p>
+                                             <span className="text-xs text-[#1C1C1C]/50">{activeReview.dateLabel}</span>
+                                        </div>
+                                   </div>
+                                   <span className="text-xs font-medium text-[#1C1C1C]/55">Google review</span>
+                              </div>
+                         </div>
+                    </div>
+               )}
+          </section>
+     );
+};
+
+export default Testimonials;

@@ -46,7 +46,8 @@ const homeSchema = new mongoose.Schema({
                type: [{
                     value: String,
                     valueName: String,
-                    description: String
+                    description: String,
+                    icon: { type: String, default: "" }
                }],
                default: []
           }
@@ -56,10 +57,14 @@ const homeSchema = new mongoose.Schema({
           description: String
      },
      testimonials: {
+          badgeText: String,
           startheading: String,
           midheading: String,
           endheading: String,
-          description: String
+          description: String,
+          ratingScore: String,
+          ratingCountText: String,
+          googleReviewUrl: String
      },
      relatedBlogs: {
           title: String,

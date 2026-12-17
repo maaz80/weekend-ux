@@ -733,7 +733,7 @@ export default function Chatbot({
                                                        key={oIdx}
                                                        type="button"
                                                        onClick={() => handleOptionClick(m, opt)}
-                                                       className={`${quickQuestionClass} transition-all duration-200 text-[11px] font-semibold px-3 py-1.5 rounded-full text-left cursor-pointer shadow-xs border inline-flex items-center gap-1 hover:scale-[1.02]`}
+                                                       className={`${quickQuestionClass} normal-case transition-all duration-200 text-[11px] font-semibold px-3 py-1.5 rounded-full text-left cursor-pointer shadow-xs border inline-flex items-center gap-1 hover:scale-[1.02]`}
                                                   >
                                                        <span>{opt}</span>
                                                   </button>

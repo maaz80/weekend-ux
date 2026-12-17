@@ -17,7 +17,7 @@ export default function Location() {
       <Philosophy />
       <Testimonials />
       <RelatedBlogs />
-      <FAQ />
+      <FAQ bottomPadding="pb-14 md:pb-20" />
     </main>
   );
 }

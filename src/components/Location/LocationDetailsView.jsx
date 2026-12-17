@@ -3,17 +3,28 @@
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import Breadcrumb from "@/components/Breadcrumb";
 import LocationHero from "./LocationHero";
+import LocationHighlightsStrip from "./LocationHighlightsStrip";
 // import HomeFeature from "@/components/Home/Features/Feature";
 // import Link from "next/link";
 import HomeWhyChoose from "@/components/Home/Details/Details";
 // import HomePhilosophy from "@/components/Home/Philosophy/Philosophy";
 import HomeTestimonials from "@/components/Home/Testimonials/Testimonials";
+import LocationTrainerSection from "./LocationTrainerSection";
+import LocationCurriculumSection from "./LocationCurriculumSection";
+import LocationKeyDetailsSection from "./LocationKeyDetailsSection";
+import LocationEditorialSection from "./LocationEditorialSection";
 import RelatedBlogs from "@/components/RelatedBlogs";
 import FAQ from "@/components/FAQ";
 // import Button from "@/components/ui/Button";
 import MoreLocationLinks from "./MoreLocationLinks";
 
-export default function LocationDetailsView({ data }) {
+export default function LocationDetailsView({
+     data,
+     trainerSection = null,
+     curriculum = null,
+     keyDetails = null,
+     editorial = null,
+}) {
      const heroTitle = data?.hero?.[0]?.heading || data?.hero?.[0]?.title || data?.title || "";
 
      return (
@@ -24,12 +35,15 @@ export default function LocationDetailsView({ data }) {
                     <LocationHero data={data} heroTitle={heroTitle} />
                </div>
 
+               {/* 2. THREE INFO CARDS STRIP BELOW HERO */}
+               <LocationHighlightsStrip data={data} />
+
                {/* 2. FEATURES STRIP (FROM HOME DATA) */}
                {/* <HomeFeature /> */}
 
                {/* 3. CONTENT SECTION (DYNAMIC EDITOR CONTENT + IMAGE WITH FLOAT WRAPPING) */}
                {data?.content ? (
-                    <div className="custom-width px-2.5 py-5 md:py-15 text-neutral font-urbanist min-h-60 overflow-hidden">
+                    <div className="custom-width px-2.5 pt-8 pb-5 md:py-15 text-neutral font-urbanist min-h-60 overflow-hidden">
                          {data?.image?.imageurl && (
                               <OptimizedImage
                                    src={data.image.imageurl}
@@ -54,6 +68,15 @@ export default function LocationDetailsView({ data }) {
                {/* 6. TESTIMONIALS (FROM HOME DATA) */}
                <HomeTestimonials />
 
+               {/* 6B. TRAINER TEMPLATE CARD (BELOW TESTIMONIALS) */}
+               <LocationTrainerSection trainerSection={trainerSection} />
+
+               {/* 6C. CURRICULUM SECTION (AFTER TRAINER, ABOVE KEY DETAILS) */}
+               <LocationCurriculumSection curriculum={curriculum} />
+
+               {/* 6D. KEY DETAILS TEMPLATE CARD (BELOW CURRICULUM) */}
+               <LocationKeyDetailsSection keyDetails={keyDetails} />
+
                {/* 7. RELATED BLOGS */}
                <RelatedBlogs data={data?.relatedBlogs} />
 
@@ -69,6 +92,9 @@ export default function LocationDetailsView({ data }) {
 
                {/* 9. MORE LOCATION COURSE LINKS */}
                <MoreLocationLinks currentSlug={data?.hero?.[0]?.slug || data?.slug} />
+
+               {/* 10. WRITTEN BY & REVIEWED BY CREDITS */}
+               <LocationEditorialSection editorial={editorial} />
           </main>
      );
 }

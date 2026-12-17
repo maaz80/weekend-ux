@@ -5,12 +5,10 @@ import { useRouter, usePathname } from "next/navigation";
 import { FiSearch, FiChevronDown, FiMenu, FiX } from "react-icons/fi";
 import Image from "next/image";
 import dynamic from "next/dynamic";
-const ProgramModalContent = dynamic(
-     () => import("./Home/OurPrograms/ProgramModalContent"),
-     { ssr: false }
-);
+import ProgramModalContent from "./Home/OurPrograms/ProgramModalContent";
 import Link from "next/link";
 import Button from "./ui/Button";
+import ComingSoonBadge, { isComingSoonPath } from "@/components/ui/ComingSoonBadge";
 import OptimizedImage, { getOptimizedCloudinaryUrl } from "@/components/ui/OptimizedImage";
 import Logo from "@/app/assets/weekend-ux-logo.webp";
 const AuthModal = dynamic(
@@ -750,15 +748,30 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                                                            {cat.title}
                                                                       </span>
                                                                       <div className="flex flex-col gap-2.5">
-                                                                           {cat.items && cat.items.map((subItem, subIdx) => (
-                                                                                <NavbarDestinationLink
-                                                                                     key={subIdx}
-                                                                                     href={subItem.link}
-                                                                                     className="text-[15px] text-zinc-600 hover:text-[#000] transition-colors font-medium leading-snug"
-                                                                                >
-                                                                                     {subItem.name}
-                                                                                </NavbarDestinationLink>
-                                                                           ))}
+                                                                           {cat.items && cat.items.map((subItem, subIdx) => {
+                                                                                const isSoon = isComingSoonPath(subItem.link);
+                                                                                if (isSoon) {
+                                                                                     return (
+                                                                                          <span
+                                                                                               key={subIdx}
+                                                                                               aria-disabled="true"
+                                                                                               className="block text-[15px] text-zinc-400 font-medium leading-snug cursor-not-allowed select-none"
+                                                                                          >
+                                                                                               {subItem.name}{" "}
+                                                                                               <ComingSoonBadge className="ml-1 align-middle" />
+                                                                                          </span>
+                                                                                     );
+                                                                                }
+                                                                                return (
+                                                                                     <NavbarDestinationLink
+                                                                                          key={subIdx}
+                                                                                          href={subItem.link}
+                                                                                          className="text-[15px] text-zinc-600 hover:text-[#000] transition-colors font-medium leading-snug"
+                                                                                     >
+                                                                                          {subItem.name}
+                                                                                     </NavbarDestinationLink>
+                                                                                );
+                                                                           })}
                                                                       </div>
                                                                  </div>
                                                             ))
@@ -1053,16 +1066,31 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                                        <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wide">
                                                             {cat.title}
                                                        </span>
-                                                       {cat.items && cat.items.map((subItem, subIdx) => (
-                                                            <NavbarDestinationLink
-                                                                 key={subIdx}
-                                                                 href={subItem.link}
-                                                                 className="text-sm text-zinc-300 hover:text-official/80 transition pl-2"
-                                                                 onClick={() => setIsMenuOpen(false)}
-                                                            >
-                                                                 {subItem.name}
-                                                            </NavbarDestinationLink>
-                                                       ))}
+                                                       {cat.items && cat.items.map((subItem, subIdx) => {
+                                                            const isSoon = isComingSoonPath(subItem.link);
+                                                            if (isSoon) {
+                                                                 return (
+                                                                      <span
+                                                                           key={subIdx}
+                                                                           aria-disabled="true"
+                                                                           className="block text-sm text-zinc-500 pl-2 cursor-not-allowed select-none"
+                                                                      >
+                                                                           {subItem.name}{" "}
+                                                                           <ComingSoonBadge dark className="ml-1 align-middle" />
+                                                                      </span>
+                                                                 );
+                                                            }
+                                                            return (
+                                                                 <NavbarDestinationLink
+                                                                      key={subIdx}
+                                                                      href={subItem.link}
+                                                                      className="text-sm text-zinc-300 hover:text-official/80 transition pl-2"
+                                                                      onClick={() => setIsMenuOpen(false)}
+                                                                 >
+                                                                      {subItem.name}
+                                                                 </NavbarDestinationLink>
+                                                            );
+                                                       })}
                                                   </div>
                                              ))}
                                         </div>
@@ -1075,7 +1103,9 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                {/* ALL COURSES MODAL */}
                <div
                     onClick={() => setIsCoursesModalOpen(false)}
-                    className={`w-full fixed left-0 right-0 bottom-0 top-0 md:top-12 z-9999 bg-neutral/20 backdrop-blur-lg flex items-center justify-center p-4 md:p-6 transition-all duration-400 ease-in-out ${isCoursesModalOpen ? "translate-y-0 opacity-100 pointer-events-auto" : "-translate-y-full pointer-events-none"
+                    aria-hidden={!isCoursesModalOpen}
+                    inert={!isCoursesModalOpen}
+                    className={`w-full fixed left-0 right-0 bottom-0 top-0 md:top-12 z-9999 bg-neutral/20 backdrop-blur-lg flex items-center justify-center p-4 md:p-6 transition-all duration-400 ease-in-out ${isCoursesModalOpen ? "translate-y-0 opacity-100 pointer-events-auto" : "-translate-y-full opacity-0 pointer-events-none"
                          }`}
                >
                     {/* Modal Content container */}
@@ -1096,7 +1126,7 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
 
                          {/* Modal Body */}
                          <div className="w-full h-full overflow-y-auto hide-scrollbar overscroll-contain">
-                              {isCoursesModalOpen && <ProgramModalContent setIsModal={setIsCoursesModalOpen} />}
+                              <ProgramModalContent setIsModal={setIsCoursesModalOpen} />
                          </div>
                     </div>
                </div>

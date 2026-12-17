@@ -1,9 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import ProgramsSidebar from './ProgramSidebar';
 import CourseCard from './CourseCard';
+import LocationCitiesPanel from './LocationCitiesPanel';
 import { useHomeData } from "@/context/HomeDataContext";
+import { extractLocationCities } from "@/utils/locations";
+
+const LOCATION_CATEGORY = "UI UX Design By Location";
 
 const staticCourses = [
      {
@@ -141,7 +145,7 @@ const staticCourses = [
 ];
 
 const ProgramModalContent = ({ setIsModal }) => {
-     const { coursesData } = useHomeData();
+     const { coursesData, locationsData } = useHomeData() || {};
      const [activeMobileIndex, setActiveMobileIndex] = useState(null);
      
      const courses = Array.isArray(coursesData?.course)
@@ -157,11 +161,13 @@ const ProgramModalContent = ({ setIsModal }) => {
                }))
           : staticCourses;
 
-     const categories = [...new Set(courses.map(c => c.category).filter(Boolean))];
+     const categories = [...new Set(courses.map(c => c.category).filter((cat) => Boolean(cat) && cat !== LOCATION_CATEGORY))];
+     const locationCities = useMemo(() => extractLocationCities(locationsData), [locationsData]);
      const [activeCategory, setActiveCategory] = useState(null);
+     const isLocationSelected = activeCategory === LOCATION_CATEGORY;
 
      const filteredCourses =
-          !activeCategory
+          !activeCategory || isLocationSelected
                ? courses
                : courses.filter(c => c.category === activeCategory);
 
@@ -185,10 +191,25 @@ const ProgramModalContent = ({ setIsModal }) => {
                                         onClick={() => setActiveCategory(activeCategory === cat ? null : cat)}
                                    />
                               ))}
+                              {locationCities.length > 0 && (
+                                   <ProgramsSidebar
+                                        category={LOCATION_CATEGORY}
+                                        isActive={isLocationSelected}
+                                        onClick={() => setActiveCategory(isLocationSelected ? null : LOCATION_CATEGORY)}
+                                   />
+                              )}
                          </div>
 
-                         {/* Course Cards Grid */}
-                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 w-[70%] xl:w-[75%] pb-4">
+                         {/* Right Side Content: Location Cities or Course Cards (always mounted for SSR/SEO) */}
+                         {locationCities.length > 0 && (
+                              <div className={isLocationSelected ? "w-[70%] xl:w-[75%]" : "hidden"} aria-hidden={!isLocationSelected}>
+                                   <LocationCitiesPanel
+                                        cities={locationCities}
+                                        onSelectCity={() => setIsModal?.(false)}
+                                   />
+                              </div>
+                         )}
+                         <div className={isLocationSelected ? "hidden" : "grid grid-cols-1 lg:grid-cols-2 gap-6 w-[70%] xl:w-[75%] pb-4"} aria-hidden={isLocationSelected}>
                               {filteredCourses.map((course) => (
                                    <CourseCard key={course._id} course={course} setIsModal={setIsModal} />
                               ))}
@@ -262,6 +283,39 @@ const ProgramModalContent = ({ setIsModal }) => {
                                    </div>
                               );
                          })}
+
+                         {locationCities.length > 0 && (() => {
+                              const locationIndex = categories.length;
+                              const isLocationOpen = activeMobileIndex === locationIndex;
+                              return (
+                                   <div className="overflow-hidden">
+                                        <div
+                                             onClick={() => setActiveMobileIndex(isLocationOpen ? null : locationIndex)}
+                                             className="cursor-pointer"
+                                        >
+                                             <ProgramsSidebar
+                                                  category={LOCATION_CATEGORY}
+                                                  isActive={isLocationOpen}
+                                             />
+                                        </div>
+
+                                        <div
+                                             aria-hidden={!isLocationOpen}
+                                             inert={!isLocationOpen}
+                                             className={`
+                                                  overflow-hidden transition-all duration-500 ease-in-out
+                                                  ${isLocationOpen ? 'max-h-[2000px] opacity-100 mt-3' : 'max-h-0 opacity-0'}
+                                             `}
+                                        >
+                                             <LocationCitiesPanel
+                                                  cities={locationCities}
+                                                  onSelectCity={() => setIsModal?.(false)}
+                                                  isMobile
+                                             />
+                                        </div>
+                                   </div>
+                              );
+                         })()}
                     </div>
 
                </div>

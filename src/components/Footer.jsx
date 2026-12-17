@@ -4,8 +4,10 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import ComingSoonBadge, { isComingSoonPath } from '@/components/ui/ComingSoonBadge';
 import Button from './ui/Button';
 import { useHomeData } from "@/context/HomeDataContext";
+import { DEFAULT_LOCATIONS, getCityFromLocation } from "@/utils/locations";
 import Logo from "@/app/assets/weekend-ux-logo.webp";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import { CiYoutube } from "react-icons/ci";
@@ -122,21 +124,6 @@ const DEFAULT_SETTINGS = {
      ]
 };
 
-const DEFAULT_LOCATIONS = [
-     {
-          _id: "loc-1",
-          title: "Explore UI UX Course by Location",
-          slug: "ui-ux-design-course-locations",
-          items: [
-               { _id: "l-1", title: "UI UX Design Course in Bangalore", slug: "ui-ux-design-course-in-bangalore", hero: { title: "UI UX Design Course in Bangalore" } },
-               { _id: "l-2", title: "UI UX Design Course in Mumbai", slug: "ui-ux-design-course-in-mumbai", hero: { title: "UI UX Design Course in Mumbai" } },
-               { _id: "l-3", title: "UI UX Design Course in Delhi", slug: "ui-ux-design-course-in-delhi", hero: { title: "UI UX Design Course in Delhi" } },
-               { _id: "l-4", title: "UI UX Design Course in Pune", slug: "ui-ux-design-course-in-pune", hero: { title: "UI UX Design Course in Pune" } },
-               { _id: "l-5", title: "UI UX Design Course in Hyderabad", slug: "ui-ux-design-course-in-hyderabad", hero: { title: "UI UX Design Course in Hyderabad" } }
-          ]
-     }
-];
-
 export default function Footer({
      footerGlobalData: initialGlobalData,
      footerColumnsData: initialColumnsData,
@@ -161,12 +148,13 @@ export default function Footer({
      ) {
           return null;
      }
+     const isLocationPage = Boolean(pathname && (pathname === "/location" || pathname.startsWith("/location/")));
      const faqPageSlug = pathname === "/"
           ? "home"
           : pathname === "/blog"
                ? "category-blogs"
                : pathname.replace(/^\/|\/$/g, "").replace(/\//g, "-");
-     const hideFooterCta = faqVisibility?.slug === faqPageSlug && !faqVisibility.hasFaq;
+     const hideFooterCta = isLocationPage || (faqVisibility?.slug === faqPageSlug && !faqVisibility.hasFaq);
      const hasLogoImage = navbarData?.logo?.image && navbarData.logo.image.trim();
 
      // locationsData is fetched at BUILD TIME via layout.js — no runtime API call needed
@@ -232,7 +220,7 @@ export default function Footer({
           .some((value) => typeof value === "string" && value.trim());
 
      return (
-          <footer data-navbar-light="true" className={`w-full -mt-10 relative z-1000 pb-16 ${bgColor} ${textColor}`}>
+          <footer data-navbar-light="true" className={`w-full ${isLocationPage ? "mt-0" : "-mt-10"} relative z-1000 pb-16 ${bgColor} ${textColor}`}>
                {!hideFooterCta && (
                <div className="absolute -top-20 sm:-top-28 md:-top-36 lg:-top-44 left-0 right-0 mx-auto w-[92%] sm:w-[88%] md:w-[85%] lg:w-[80%] max-w-6xl h-33 sm:h-42 md:h-54 lg:h-60 xl:h-66 z-20 flex flex-col items-start justify-center px-6 sm:px-10 md:px-14 lg:px-20 rounded-2xl md:rounded-2xl overflow-hidden shadow-xl">
                     {/* Desktop Footer Decorative Background Image */}
@@ -500,11 +488,25 @@ function FooterColumn({ title, links }) {
           <div>
                <h3 className="text-[20px] mb-5">{title}</h3>
                <div className="space-y-3 text-[14px] text-white/95 leading-none flex flex-col">
-                    {links.map((link, index) => (
-                         <Link href={link.key} key={index} prefetch={false} className="hover:text-white transition cursor-pointer">
-                              {link.value}
-                         </Link>
-                    ))}
+                    {links.map((link, index) => {
+                         if (isComingSoonPath(link.key)) {
+                              return (
+                                   <span
+                                        key={index}
+                                        aria-disabled="true"
+                                        className="block leading-snug text-white/45 cursor-not-allowed select-none"
+                                   >
+                                        {link.value}{" "}
+                                        <ComingSoonBadge dark className="ml-1 align-middle" />
+                                   </span>
+                              );
+                         }
+                         return (
+                              <Link href={link.key} key={index} prefetch={false} className="hover:text-white transition cursor-pointer">
+                                   {link.value}
+                              </Link>
+                         );
+                    })}
                </div>
           </div>
      );
@@ -525,30 +527,6 @@ function AppButton({ icon, text }) {
                {text}
           </button>
      );
-}
-
-function getCityFromLocation(item) {
-     const hero0 = Array.isArray(item?.hero) ? item.hero[0] : (item?.hero || {});
-     const directCity = item?.city || item?.cityname || hero0?.city || hero0?.cityname;
-     if (directCity && typeof directCity === "string" && directCity.trim() && !directCity.toLowerCase().includes("course")) {
-          return directCity.trim();
-     }
-     const title = hero0?.title || hero0?.heading || item?.title || "";
-     const fromTitle = title
-          .replace(/^(?:best\s+)?(?:ui\s*\/?\s*ux)\s*(?:design)?\s*(?:course)?\s*(?:training)?\s*(?:institute\s+)?(?:in\s+)?/i, "")
-          .replace(/^in\s+/i, "")
-          .trim();
-     if (fromTitle && fromTitle.length < 30 && !fromTitle.toLowerCase().includes("course") && !fromTitle.toLowerCase().includes("training")) {
-          return fromTitle;
-     }
-     const slug = hero0?.slug || item?.slug || "";
-     const rawCity = slug.includes("-in-")
-          ? slug.split("-in-").pop()
-          : slug.replace(/^(?:ui-ux)?(?:-design)?(?:-course)?(?:-training)?(?:-in)?-?/, "");
-     return rawCity
-          .split("-")
-          .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
-          .join(" ");
 }
 
 function FooterTextBlock({ title, slug, items }) {
@@ -599,9 +577,19 @@ function FooterNav({ title, items }) {
                <div className="flex justify-start items-center gap-3 text-[14px] text-white/95 flex-wrap">
                     {items?.map((item, index) => (
                          <div key={index} className="flex items-center gap-3">
-                              <Link href={item.to} prefetch={false} className="hover:text-white transition-all duration-300 ease-in-out">
-                                   {item.title}
-                              </Link>
+                              {isComingSoonPath(item.to) ? (
+                                   <span
+                                        aria-disabled="true"
+                                        className="inline text-white/45 cursor-not-allowed select-none"
+                                   >
+                                        {item.title}{" "}
+                                        <ComingSoonBadge dark className="ml-1 align-middle" />
+                                   </span>
+                              ) : (
+                                   <Link href={item.to} prefetch={false} className="hover:text-white transition-all duration-300 ease-in-out">
+                                        {item.title}
+                                   </Link>
+                              )}
                               {index !== items.length - 1 && (
                                    <span className="text-white/30">|</span>
                               )}

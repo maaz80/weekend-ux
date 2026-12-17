@@ -2,6 +2,12 @@ import { cache } from "react";
 import Link from "next/link";
 import LocationDetailsView from "@/components/Location/LocationDetailsView";
 import Location from "@/models/Location";
+import LocationTrainer from "@/models/LocationTrainer";
+import LocationTrainerConfig from "@/models/LocationTrainerConfig";
+import LocationKeyDetails from "@/models/LocationKeyDetails";
+import LocationCurriculum from "@/models/LocationCurriculum";
+import LocationEditorial from "@/models/LocationEditorial";
+import { getCityFromLocation } from "@/utils/locations";
 import connectDB from "@/config/db";
 import { generatePageMetadata, getPageSEOData } from "@/utils/seo";
 import { buildCanonicalUrl, getSiteUrl } from "@/utils/siteUrl";
@@ -174,6 +180,89 @@ export async function generateMetadata({ params }) {
      };
 }
 
+const getTrainerSection = cache(async (trainerTemplateId) => {
+     if (!trainerTemplateId || !/^[0-9a-fA-F]{24}$/.test(String(trainerTemplateId))) {
+          return null;
+     }
+     try {
+          await connectDB();
+          const [trainer, config] = await Promise.all([
+               LocationTrainer.findById(trainerTemplateId).lean(),
+               LocationTrainerConfig.findOne().lean(),
+          ]);
+          if (!trainer) return null;
+          return JSON.parse(JSON.stringify({
+               heading: config?.heading || "",
+               subheading: config?.subheading || "",
+               trainer,
+          }));
+     } catch (error) {
+          console.error("Error fetching location trainer section:", error);
+          return null;
+     }
+});
+
+const getKeyDetailsSection = cache(async (keyDetailsTemplateId, locationItem) => {
+     if (!keyDetailsTemplateId || !/^[0-9a-fA-F]{24}$/.test(String(keyDetailsTemplateId))) {
+          return null;
+     }
+     try {
+          await connectDB();
+          const tpl = await LocationKeyDetails.findById(keyDetailsTemplateId).lean();
+          if (!tpl) return null;
+          const cityName = getCityFromLocation(locationItem) || "";
+          const serialized = JSON.parse(JSON.stringify(tpl));
+          if (cityName && typeof serialized.heading === "string") {
+               serialized.heading = serialized.heading.replace(/\{city\}/gi, cityName);
+          }
+          if (cityName && typeof serialized.description === "string") {
+               serialized.description = serialized.description.replace(/\{city\}/gi, cityName);
+          }
+          return serialized;
+     } catch (error) {
+          console.error("Error fetching location key details section:", error);
+          return null;
+     }
+});
+
+const getCurriculumSection = cache(async (curriculumTemplateId, locationItem) => {
+     if (!curriculumTemplateId || !/^[0-9a-fA-F]{24}$/.test(String(curriculumTemplateId))) {
+          return null;
+     }
+     try {
+          await connectDB();
+          const tpl = await LocationCurriculum.findById(curriculumTemplateId).lean();
+          if (!tpl) return null;
+          const cityName = getCityFromLocation(locationItem) || "";
+          const serialized = JSON.parse(JSON.stringify(tpl));
+          if (cityName && typeof serialized.heading === "string") {
+               serialized.heading = serialized.heading.replace(/\{city\}/gi, cityName);
+          }
+          if (cityName && typeof serialized.description === "string") {
+               serialized.description = serialized.description.replace(/\{city\}/gi, cityName);
+          }
+          return serialized;
+     } catch (error) {
+          console.error("Error fetching location curriculum section:", error);
+          return null;
+     }
+});
+
+const getEditorialSection = cache(async (editorialTemplateId) => {
+     if (!editorialTemplateId || !/^[0-9a-fA-F]{24}$/.test(String(editorialTemplateId))) {
+          return null;
+     }
+     try {
+          await connectDB();
+          const tpl = await LocationEditorial.findById(editorialTemplateId).lean();
+          if (!tpl) return null;
+          return JSON.parse(JSON.stringify(tpl));
+     } catch (error) {
+          console.error("Error fetching location editorial section:", error);
+          return null;
+     }
+});
+
 export default async function LocationSlugPage({ params }) {
      const { slug } = await params;
      const data = await getLocationData(slug);
@@ -196,6 +285,13 @@ export default async function LocationSlugPage({ params }) {
                </div>
           );
      }
+
+     const [trainerSection, curriculum, keyDetails, editorial] = await Promise.all([
+          data?.trainerTemplateId ? getTrainerSection(data.trainerTemplateId) : Promise.resolve(null),
+          data?.curriculumTemplateId ? getCurriculumSection(data.curriculumTemplateId, data) : Promise.resolve(null),
+          data?.keyDetailsTemplateId ? getKeyDetailsSection(data.keyDetailsTemplateId, data) : Promise.resolve(null),
+          data?.editorialTemplateId ? getEditorialSection(data.editorialTemplateId) : Promise.resolve(null),
+     ]);
 
      return (
           <>
@@ -240,7 +336,13 @@ export default async function LocationSlugPage({ params }) {
                     />
                )}
 
-               <LocationDetailsView data={data} />
+               <LocationDetailsView
+                    data={data}
+                    trainerSection={trainerSection}
+                    curriculum={curriculum}
+                    keyDetails={keyDetails}
+                    editorial={editorial}
+               />
           </>
      );
 }

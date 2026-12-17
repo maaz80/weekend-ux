@@ -259,7 +259,7 @@ const OurPrograms = ({ data }) => {
                                    </>
                               )}
                          </h2>
-                         <p className="mt-4 mr-auto max-w-205 text-left text-zinc-500 para font-Barlow">
+                         <p className="mt-4 w-full text-left text-zinc-500 para font-Barlow">
                               {description}
                          </p>
                     </div>
