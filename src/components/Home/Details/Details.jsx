@@ -61,7 +61,7 @@ function getBentoConfig(index, total) {
                {
                     span: "md:col-span-4",
                     variant: "stacked",
-                    cardClass: "bg-white/30 backdrop-blur-md border border-white/50 text-[#1B1B1B] shadow-[0_14px_32px_rgba(0,0,0,0.2),0_4px_10px_rgba(0,0,0,0.1)] hover:bg-white/40 hover:shadow-[0_20px_40px_rgba(0,0,0,0.26),0_8px_16px_rgba(0,0,0,0.14)]",
+                    cardClass: "bg-white/30 backdrop-blur-md text-[#1B1B1B] shadow-[0_14px_32px_rgba(0,0,0,0.2),0_4px_10px_rgba(0,0,0,0.1)] hover:bg-white/40 hover:shadow-[0_20px_40px_rgba(0,0,0,0.26),0_8px_16px_rgba(0,0,0,0.14)]",
                     iconWrapClass: "h-11 w-11 rounded-xl md:rounded-full bg-[#1B1B1B] text-[#F7D10A] shadow-[0_6px_14px_rgba(0,0,0,0.22)]",
                     titleClass: "text-[19px] md:text-[20px] text-[#1B1B1B]",
                     descClass: "text-[#1B1B1B]/80 text-[14px]",

@@ -729,7 +729,7 @@ const Navbar = ({ initialMenuOpen = false, initialSearchOpen = false }) => {
                                                   <FiChevronDown className={`text-base transition-all duration-300 group-hover:rotate-180 ${!isCompleteProfile && isMoreButtonLight ? "text-white" : "text-neutral"} group-hover:text-neutral!`} />
                                              </button>
                                              {/* DROPDOWN */}
-                                             <div className="absolute top-17 right-0 w-250 max-w-[88vw] p-6 bg-white border border-zinc-100/90 shadow-2xl opacity-0 invisible -translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 z-99999 rounded-b-xl before:absolute before:-top-3 before:left-0 before:w-full before:h-3">
+                                             <div className="absolute top-17 right-0 w-[1200px] max-w-[min(90vw,calc(100vw-8rem))] p-6 bg-white border border-zinc-100/90 shadow-2xl opacity-0 invisible -translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 z-99999 rounded-b-xl before:absolute before:-top-3 before:left-0 before:w-full before:h-3">
                                                   <div
                                                        className={`grid gap-6 text-left ${
                                                             moreItemsDropdownList.length === 1

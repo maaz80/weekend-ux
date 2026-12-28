@@ -1,9 +1,20 @@
 import DecorativeImage from "@/app/assets/weekend-ux-contact-decorative-image.webp";
-import Map from "@/app/assets/weekend-ux-contact-map.webp";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import Form from "./Form";
+import InteractiveMap from "./InteractiveMap";
 import ObfuscatedEmail from "@/components/ui/ObfuscatedEmail";
 import { MapPin, Phone, TrainFront, Send } from "lucide-react";
+
+function extractCoordsFromGoogleMapsUrl(url) {
+     if (typeof url !== "string" || !url.trim()) return null;
+     const atMatch = /@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(url);
+     if (atMatch) return { lat: Number(atMatch[1]), lng: Number(atMatch[2]) };
+     const dMatch = /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/.exec(url);
+     if (dMatch) return { lat: Number(dMatch[1]), lng: Number(dMatch[2]) };
+     const qMatch = /[?&](?:q|query|ll)=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(url);
+     if (qMatch) return { lat: Number(qMatch[1]), lng: Number(qMatch[2]) };
+     return null;
+}
 
 const Content = ({
      data,
@@ -61,10 +72,6 @@ const Content = ({
                { label: "Dribbble", url: "#" }
           ];
 
-     const mapImageSrc = data?.mapimage && data.mapimage.trim()
-          ? data.mapimage.trim()
-          : Map.src || Map;
-
      const rawMapCard = data?.mapCard;
      const hasCustomMapCard = Boolean(
           rawMapCard && (
@@ -88,7 +95,22 @@ const Content = ({
           ? (rawMapCard.nearestMetro?.trim() || "")
           : "Naraina Vihar Metro Station - Pink Line";
      const mapCardLink = rawMapCard?.mapLink?.trim() || "";
-     const directionsHref = mapCardLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapCardAddress || mapCardTitle)}`;
+     const parsedLinkCoords = extractCoordsFromGoogleMapsUrl(mapCardLink);
+     const hasSavedCoords =
+          rawMapCard?.latitude !== undefined &&
+          rawMapCard?.latitude !== null &&
+          rawMapCard?.latitude !== "" &&
+          rawMapCard?.longitude !== undefined &&
+          rawMapCard?.longitude !== null &&
+          rawMapCard?.longitude !== "" &&
+          Number.isFinite(Number(rawMapCard.latitude)) &&
+          Number.isFinite(Number(rawMapCard.longitude));
+     const mapLat = hasSavedCoords ? Number(rawMapCard.latitude) : parsedLinkCoords?.lat;
+     const mapLng = hasSavedCoords ? Number(rawMapCard.longitude) : parsedLinkCoords?.lng;
+     const hasCoords = Number.isFinite(mapLat) && Number.isFinite(mapLng);
+     const directionsHref = mapCardLink || (hasCoords
+          ? `https://www.google.com/maps/search/?api=1&query=${mapLat},${mapLng}`
+          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapCardAddress || mapCardTitle)}`);
 
      return (
           <section className={`pt-10 pb-0 md:py-16 font-Barlow ${bgColor} px-2 button-neutral`}>
@@ -178,20 +200,24 @@ const Content = ({
 
                     {/* ================= MAP SECTION ================= */}
 
-                    <div className="pt-3 md:pt-10 overflow-hidden">
+                    <div className="pt-3 md:pt-10">
 
-                         <div className={`relative overflow-hidden ${mapRounded}`}>
+                         <div className="relative">
 
-                              <OptimizedImage
-                                   src={mapImageSrc}
-                                   alt="weekend-ux-contact-map"
-                                   className={`w-full h-55 md:h-112.5 lg:h-130 object-cover ${mapRounded}`}
-                                   sizes="100vw"
-                              />
+                              {/* Interactive Real Map Box (Full-bleed responsive across Mobile & Desktop) */}
+                              <div className={`relative w-full h-80 sm:h-90 md:h-120 lg:h-138 overflow-hidden ${mapRounded} border border-neutral-200/80 bg-neutral-100`}>
+                                   <InteractiveMap
+                                        latitude={mapLat}
+                                        longitude={mapLng}
+                                        address={mapCardAddress}
+                                        markerTitle={mapCardTitle || "Our Classroom"}
+                                        directionsHref={directionsHref}
+                                   />
+                              </div>
 
                               {/* Dynamic Floating Card */}
                               {showMapCard && (mapCardTitle || mapCardAddress || mapCardMobile || mapCardMetro) && (
-                                   <div className="mt-8 md:mt-0 md:absolute md:top-6 md:left-6 lg:top-10 lg:left-10 md:w-90 lg:w-100 z-10">
+                                   <div className="mt-5 md:mt-0 md:absolute md:top-6 md:left-6 lg:top-8 lg:left-8 md:w-82 lg:w-96 z-10">
                                         <div className="bg-white text-[#141414] rounded-2xl p-5 sm:p-6 shadow-[0_16px_40px_rgba(0,0,0,0.14)] border border-neutral-200/80">
                                              <div className="flex items-center gap-3.5 pb-4 border-b border-neutral-200">
                                                   <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-[10px] bg-[#111111] flex items-center justify-center shrink-0">

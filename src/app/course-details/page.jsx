@@ -10,7 +10,7 @@ import CourseHero from "@/components/Course Details/CourseHero";
 
 export default function CoursesPage() {
      return (
-          <div className="min-h-screen bg-neutral text-white font-Barlow flex flex-col relative pt-15 md:pt-11">
+          <div className="min-h-screen bg-neutral text-white font-Barlow flex flex-col relative">
                <Breadcrumb />
 
                {/* Hero Header Section */}

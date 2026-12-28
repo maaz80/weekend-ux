@@ -26,6 +26,94 @@ export const metadata = {
   },
 };
 
+function serializeSlimCourses(coursesDoc) {
+  if (!coursesDoc) return null;
+  const serialized = JSON.parse(JSON.stringify(coursesDoc));
+  if (Array.isArray(serialized.course)) {
+    serialized.course = serialized.course
+      .filter((c) => c?.enabled !== false)
+      .map((c) => {
+        if (!c || typeof c !== "object") return c;
+        const {
+          promoSocialBottomContent,
+          curriculum,
+          skillsYouWillLearn,
+          whoShouldEnroll,
+          meetTheTrainer,
+          courseCertification,
+          courseBenefits,
+          jobRoles,
+          hiringPartners,
+          caseStudies,
+          socialProof,
+          whyChooseUs,
+          readyToStart,
+          faq,
+          schemas,
+          ...summary
+        } = c;
+        return summary;
+      });
+  }
+  return serialized;
+}
+
+function serializeSlimBlogs(blogDoc) {
+  if (!blogDoc) return null;
+  const serialized = JSON.parse(JSON.stringify(blogDoc));
+  delete serialized.authorTemplates;
+  delete serialized.reviewerTemplates;
+  delete serialized.hero;
+  delete serialized.featuredblogs;
+  if (Array.isArray(serialized.blogs)) {
+    serialized.blogs = serialized.blogs.map((blog) => {
+      if (!blog || typeof blog !== "object") return blog;
+      const { schemas, authorId, reviewerId, content, ...rest } = blog;
+      const trimmedContent = Array.isArray(content)
+        ? content
+            .slice(0, 6)
+            .map((item) => ({
+              data: typeof item?.data === "string" ? item.data.replace(/<[^>]+>/g, " ").slice(0, 240) : "",
+            }))
+        : undefined;
+      return trimmedContent ? { ...rest, content: trimmedContent } : rest;
+    });
+  }
+  return serialized;
+}
+
+function serializeSlimLocations(locationDocs) {
+  if (!Array.isArray(locationDocs)) return null;
+  return locationDocs.map((group) => ({
+    _id: group?._id ? String(group._id) : undefined,
+    title: group?.title,
+    slug: group?.slug,
+    items: Array.isArray(group?.items)
+      ? group.items.map((item) => {
+          const hero0 = Array.isArray(item?.hero) ? item.hero[0] : item?.hero;
+          return {
+            _id: item?._id ? String(item._id) : undefined,
+            title: item?.title,
+            slug: item?.slug,
+            city: item?.city,
+            cityname: item?.cityname,
+            hero: hero0
+              ? [
+                  {
+                    title: hero0.title,
+                    heading: hero0.heading,
+                    slug: hero0.slug,
+                    city: hero0.city,
+                    cityname: hero0.cityname,
+                  },
+                ]
+              : [],
+          };
+        })
+      : [],
+  }));
+}
+
 // Prefetch all global and page data on the server during build/SSR so static HTML has live database data without fallback
 async function getLayoutInitialData() {
   try {
@@ -51,20 +139,16 @@ async function getLayoutInitialData() {
       FaqModel.findOne({ pageSlug: "home" }).lean(),
       LocationModel.find().lean()
     ]);
-    const serializedCourses = coursesDoc ? JSON.parse(JSON.stringify(coursesDoc)) : null;
-    if (serializedCourses && Array.isArray(serializedCourses.course)) {
-      serializedCourses.course = serializedCourses.course.filter((c) => c?.enabled !== false);
-    }
     return {
       navbarData: navbarDoc ? JSON.parse(JSON.stringify(navbarDoc)) : null,
       footerGlobalData: footerGlobalDoc ? JSON.parse(JSON.stringify(footerGlobalDoc)) : null,
       footerColumnsData: footerColumnsDocs ? JSON.parse(JSON.stringify(footerColumnsDocs)) : null,
       homeData: homeDoc ? JSON.parse(JSON.stringify(homeDoc)) : null,
-      blogsData: blogDoc ? JSON.parse(JSON.stringify(blogDoc)) : null,
-      coursesData: serializedCourses,
+      blogsData: serializeSlimBlogs(blogDoc),
+      coursesData: serializeSlimCourses(coursesDoc),
       testimonialsData: testimonialDocs ? JSON.parse(JSON.stringify(testimonialDocs)) : null,
       faqData: faqDoc ? JSON.parse(JSON.stringify(faqDoc)) : null,
-      locationsData: locationDocs ? JSON.parse(JSON.stringify(locationDocs)) : null,
+      locationsData: serializeSlimLocations(locationDocs),
     };
   } catch (e) {
     console.error("Failed to prefetch layout data on server:", e);
@@ -73,7 +157,6 @@ async function getLayoutInitialData() {
 }
 
 import StaticPageSchemaRenderer from "@/components/StaticPageSchemaRenderer";
-import { getOptimizedCloudinaryUrl } from "@/utils/cloudinary";
 
 // Cache rendered pages and regenerate them periodically; admin edits can also
 // invalidate this cache through /api/revalidate.
@@ -81,15 +164,6 @@ export const revalidate = 3600;
 
 export default async function RootLayout({ children }) {
   const initialData = await getLayoutInitialData();
-  const rawHeroImg = initialData?.homeData?.hero?.[0]?.image || initialData?.homeData?.hero?.[0]?.bgImage || "/images/home-hero-slide-1.png";
-  const heroPreloadUrl = rawHeroImg.includes("cloudinary.com")
-    ? getOptimizedCloudinaryUrl(rawHeroImg, { width: 768, quality: "50", format: "auto", crop: "fill" })
-    : rawHeroImg;
-  const heroSrcSet = rawHeroImg.includes("cloudinary.com")
-    ? [160, 240, 320, 380, 420, 480, 540, 600, 680, 768, 900, 1080, 1280]
-      .map((w) => `${getOptimizedCloudinaryUrl(rawHeroImg, { width: w, height: Math.round(w * 0.5625), quality: "50", format: "auto", crop: "fill" })} ${w}w`)
-      .join(", ")
-    : null;
 
   return (
     <html
@@ -103,11 +177,6 @@ export default async function RootLayout({ children }) {
         <meta name="google-site-verification" content="ZLmPVw4g_R1qW8RG-gKME8X1dzCVMFXrLK2thxvD2rY" />
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
-        {heroSrcSet ? (
-          <link rel="preload" as="image" imageSrcSet={heroSrcSet} imageSizes="100vw" fetchPriority="high" suppressHydrationWarning />
-        ) : (
-          <link rel="preload" as="image" href={heroPreloadUrl} fetchPriority="high" suppressHydrationWarning />
-        )}
         {/* Global WebSite Schema */}
         <script
           type="application/ld+json"

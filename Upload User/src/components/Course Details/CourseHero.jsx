@@ -64,10 +64,10 @@ export default function CourseHero({
           <section
                id="course-details-hero"
                data-navbar-light="true"
-               className={`relative overflow-hidden text-white select-none ${bgColor} min-h-145 md:min-h-170 md:h-170 flex items-center pt-34 md:pt-46`}
+               className={`relative overflow-hidden text-white select-none ${bgColor} min-h-145 lg:min-h-160 flex items-center`}
           >
-               <div className="relative w-full custom-width mx-auto py-12 md:pt-0">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+               <div className="relative w-full custom-width mx-auto px-4 sm:px-10 lg:px-16 pt-46 pb-12 lg:pt-48 lg:pb-16">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-center">
                          {/* Left Column: Text & Content */}
                          <div className="lg:col-span-6 xl:col-span-7 flex flex-col justify-center">
                               {/* Circle Badge + Subheading (Category) */}
@@ -89,13 +89,14 @@ export default function CourseHero({
                               {/* Heading: Oswald 76px Bold */}
                               <h1
                                    style={{ fontFamily: "'Oswald', serif" }}
-                                   className="font-Oswald font-bold text-[38px] lg:text-[54px] leading-[1.03] tracking-tight uppercase"
+                                   className="font-Oswald font-bold text-[34px] sm:text-[38px] lg:text-[54px] leading-[1.03] tracking-tight uppercase"
                               >
                                    {startheading && (
                                         <span style={{ fontFamily: "'Oswald', serif" }} className="block text-white">
                                              {startheading}
                                         </span>
                                    )}
+                                   {startheading && midheading ? " " : null}
                                    {midheading && (
                                         <span style={{ fontFamily: "'Oswald', serif" }} className="block text-official">
                                              {midheading}
@@ -109,7 +110,7 @@ export default function CourseHero({
                               {/* Paragraph Description: Barlow 20px Regular #C9CAD0 */}
                               <p
                                    style={{ fontFamily: "'Barlow', sans-serif" }}
-                                   className="font-Barlow font-normal text-base sm:text-lg md:text-[19px] text-[#C9CAD0] leading-relaxed max-w-xl mb-8"
+                                   className="font-Barlow font-normal text-base sm:text-lg md:text-[19px] text-[#C9CAD0] leading-relaxed max-w-xl mb-5 md:mb-8"
                               >
                                    {cleanOverview}
                               </p>
@@ -138,7 +139,7 @@ export default function CourseHero({
                                         height={500}
                                         objectFit="contain"
                                         crop="fit"
-                                        className="w-full h-auto max-h-85 md:max-h-95 lg:max-h-105 object-contain object-center drop-shadow-2xl transition-transform duration-700 ease-out"
+                                        className="w-full h-auto max-h-60 sm:max-h-72 md:max-h-95 lg:max-h-105 object-contain object-center drop-shadow-2xl transition-transform duration-700 ease-out"
                                         priority={true}
                                         fetchPriority="high"
                                         fallbackSrc="/images/course-details-hero-graphic.png"

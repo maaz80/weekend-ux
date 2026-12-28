@@ -1,17 +1,17 @@
 import React from "react";
 import CorporateHero from "@/components/CorporateTraining/CorporateHero";
-import CorporateStatsBanner from "@/components/CorporateTraining/CorporateStatsBanner";
-import CorporateTrustedBy from "@/components/CorporateTraining/CorporateTrustedBy";
+// import CorporateStatsBanner from "@/components/CorporateTraining/CorporateStatsBanner";
+// import CorporateTrustedBy from "@/components/CorporateTraining/CorporateTrustedBy";
 import CorporateWhyUs from "@/components/CorporateTraining/CorporateWhyUs";
 import CorporateLearningModel from "@/components/CorporateTraining/CorporateLearningModel";
 import CorporateOutcomes from "@/components/CorporateTraining/CorporateOutcomes";
 import TalkToExpert from "@/components/CorporateTraining/TalkToExpert";
 import Testimonials from "@/components/Home/Testimonials/Testimonials";
-import Philosophy from "@/components/Home/Philosophy/Philosophy";
+// import Philosophy from "@/components/Home/Philosophy/Philosophy";
 import FAQ from "@/components/FAQ";
 import RelatedBlogs from "@/components/RelatedBlogs.jsx";
 // import Testimonials from "@/components/Home/Testimonials/Testimonials.jsx";
-import FeatureStrip from "@/components/About/FeatureStrip.jsx";
+// import FeatureStrip from "@/components/About/FeatureStrip.jsx";
 import connectDB from "@/config/db";
 import CorporateTrainingModel from "@/models/CorporateTraining";
 import FaqModel from "@/models/Faq";
@@ -49,10 +49,10 @@ export default async function CorporateTrainingPage() {
 
       {/* 2. Stats & Mission Banner (image-6.png) */}
       {/* <CorporateStatsBanner /> */}
-      <FeatureStrip />
+      {/* <FeatureStrip /> */}
       {/* 3. Trusted By Organizations (image.png) */}
-      <CorporateTrustedBy data={corporateTraining?.trustedBy} />
-<Philosophy />
+      {/* <CorporateTrustedBy data={corporateTraining?.trustedBy} /> */}
+{/* <Philosophy /> */}
       {/* 4. Why Top Companies Prefer WeekendUX (image-1.png) */}
       <CorporateWhyUs data={corporateTraining?.whyUs} />
 

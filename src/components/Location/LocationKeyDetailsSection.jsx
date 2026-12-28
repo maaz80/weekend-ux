@@ -16,8 +16,6 @@ export default function LocationKeyDetailsSection({ keyDetails }) {
           : [];
 
      const hasCtaRow = Boolean(
-          keyDetails.ctaTitle?.trim() ||
-          keyDetails.ctaSubtitle?.trim() ||
           keyDetails.ctaButtonText?.trim() ||
           keyDetails.phoneButtonText?.trim()
      );
@@ -163,23 +161,8 @@ export default function LocationKeyDetailsSection({ keyDetails }) {
 
                          {/* Row 3: Bottom Action Bar */}
                          {hasCtaRow && (
-                              <div className="bg-white px-5 sm:px-7 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 sm:gap-5">
-                                   {(keyDetails.ctaTitle || keyDetails.ctaSubtitle) && (
-                                        <div className="text-left">
-                                             {keyDetails.ctaTitle && (
-                                                  <p className="font-Barlow text-[16px] sm:text-[17px] font-bold text-[#1C1C1C] leading-snug">
-                                                       {keyDetails.ctaTitle}
-                                                  </p>
-                                             )}
-                                             {keyDetails.ctaSubtitle && (
-                                                  <p className="mt-0.5 font-Barlow text-[13px] sm:text-[14px] font-medium text-[#1C1C1C]/65">
-                                                       {keyDetails.ctaSubtitle}
-                                                  </p>
-                                             )}
-                                        </div>
-                                   )}
-
-                                   <div className="grid grid-cols-1 sm:flex sm:items-center gap-3 shrink-0">
+                              <div className="bg-white px-5 sm:px-7 py-5">
+                                   <div className="grid grid-cols-1 sm:flex sm:items-center sm:justify-end gap-3">
                                         {keyDetails.ctaButtonText && (
                                              ctaHref ? (
                                                   /^https?:\/\//i.test(ctaHref) ? (

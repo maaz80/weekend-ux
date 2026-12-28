@@ -33,7 +33,9 @@ const contactSchema = new mongoose.Schema({
           address: String,
           mobile: String,
           nearestMetro: String,
-          mapLink: String
+          mapLink: String,
+          latitude: { type: Number, default: null },
+          longitude: { type: Number, default: null }
      },
      relatedBlogs: {
           title: String,

@@ -1,6 +1,8 @@
 "use client";
 
 import { ChevronRight } from "lucide-react";
+import LinkedinProfileLink from "./LinkedinProfileLink";
+import { getReviewerLinkedinUrl, getReviewerProfileUrl } from "@/utils/blogAuthorLinks";
 
 export default function ReviewedByCard({ reviewer = null }) {
     const name = reviewer?.name?.trim();
@@ -9,8 +11,8 @@ export default function ReviewedByCard({ reviewer = null }) {
     const designation = reviewer?.designation?.trim() || "";
     const bio = reviewer?.bio?.trim() || "";
     const avatarUrl = reviewer?.avatar?.trim() || "";
-    const rawLink = reviewer?.profileLink?.trim() || "";
-    const profileLink = rawLink && /^(https?:\/\/|\/)/i.test(rawLink) ? rawLink : (rawLink ? `https://${rawLink}` : "");
+    const profileLink = getReviewerProfileUrl(reviewer);
+    const linkedinUrl = getReviewerLinkedinUrl(reviewer);
     const isExternal = /^https?:\/\//i.test(profileLink);
 
     return (
@@ -34,34 +36,40 @@ export default function ReviewedByCard({ reviewer = null }) {
                 </div>
 
                 {/* Reviewer Details */}
-                <div className="min-w-0 flex-1">
-                    <span className="block font-Barlow text-xs font-semibold uppercase tracking-[0.06em] text-neutral-500">
-                        REVIEWED BY
-                    </span>
+                <div className="min-w-0 flex-1 w-full">
+                    <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0 flex-1">
+                            <span className="block font-Barlow text-xs font-semibold uppercase tracking-[0.06em] text-neutral-500">
+                                REVIEWED BY
+                            </span>
 
-                    <div className="mt-1">
-                        {profileLink ? (
-                            <a
-                                href={profileLink}
-                                target={isExternal ? "_blank" : undefined}
-                                rel={isExternal ? "noopener noreferrer" : undefined}
-                                className="inline-flex items-center gap-1 font-Barlow font-bold text-lg text-[#1C1C1C] hover:text-orange-600 transition-colors leading-snug"
-                            >
-                                <span>{name}</span>
-                                <ChevronRight className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                            </a>
-                        ) : (
-                            <h4 className="font-Barlow font-bold text-lg text-[#1C1C1C] leading-snug">
-                                {name}
-                            </h4>
-                        )}
+                            <div className="mt-1">
+                                {profileLink ? (
+                                    <a
+                                        href={profileLink}
+                                        target={isExternal ? "_blank" : undefined}
+                                        rel={isExternal ? "noopener noreferrer" : undefined}
+                                        className="inline-flex items-center gap-1 font-Barlow font-bold text-lg text-[#1C1C1C] hover:text-orange-600 transition-colors leading-snug"
+                                    >
+                                        <span>{name}</span>
+                                        <ChevronRight className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                                    </a>
+                                ) : (
+                                    <h4 className="font-Barlow font-bold text-lg text-[#1C1C1C] leading-snug">
+                                        {name}
+                                    </h4>
+                                )}
+                            </div>
+
+                            {designation && (
+                                <p className="mt-0.5 text-sm text-neutral-500 font-normal leading-snug">
+                                    {designation}
+                                </p>
+                            )}
+                        </div>
+
+                        <LinkedinProfileLink href={linkedinUrl} name={name} />
                     </div>
-
-                    {designation && (
-                        <p className="mt-0.5 text-sm text-neutral-500 font-normal leading-snug">
-                            {designation}
-                        </p>
-                    )}
 
                     {bio && (
                         <p className="mt-3 text-sm sm:text-[14.5px] text-neutral-600 leading-relaxed font-normal">

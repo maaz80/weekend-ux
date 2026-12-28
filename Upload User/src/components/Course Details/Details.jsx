@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import { Lock, Unlock, Play, X, Film, ArrowRight } from "lucide-react";
 import { useUserAuth } from "@/context/UserAuthContext";
 import Link from "next/link";
@@ -10,16 +11,17 @@ import OptimizedImage from "@/components/ui/OptimizedImage";
 import Form from "./Form";
 import CallCard from "./CallCard";
 import Curriculum from "./Curriculum";
-import SkillsYouWillLearn from "./SkillsYouWillLearn";
-import WhoShouldEnroll from "./WhoShouldEnroll";
-// import TrustedByLearners from "./TrustedByLearners";
-import MeetTheTrainer from "./MeetTheTrainer";
-// import DemoClass from "./DemoClass";
-import CourseCertification from "./CourseCertification";
-import CourseBenefits from "./CourseBenefits";
-import JobRoles from "./JobRoles";
-import HiringPartners from "./HiringPartners";
-// import ChooseYourLearning from "./ChooseYourLearning";
+
+// Code-split lower sections inside CourseDetailsView while preserving full SSR HTML
+const SkillsYouWillLearn = dynamic(() => import("./SkillsYouWillLearn"));
+const WhoShouldEnroll = dynamic(() => import("./WhoShouldEnroll"));
+// const MeetTheTrainer = dynamic(() => import("./MeetTheTrainer"));
+const LocationTrainerSection = dynamic(() => import("@/components/Location/LocationTrainerSection"));
+const LocationKeyDetailsSection = dynamic(() => import("@/components/Location/LocationKeyDetailsSection"));
+const CourseCertification = dynamic(() => import("./CourseCertification"));
+const CourseBenefits = dynamic(() => import("./CourseBenefits"));
+const JobRoles = dynamic(() => import("./JobRoles"));
+const HiringPartners = dynamic(() => import("./HiringPartners"));
 
 const getEmbedUrl = (url) => {
      if (!url) return "";
@@ -63,7 +65,11 @@ const isIframeVideo = (url) => {
      return u.includes("youtube.com") || u.includes("youtu.be") || u.includes("vimeo.com") || u.includes("drive.google.com");
 };
 
-export default function Details({ data }) {
+export default function Details({
+     data,
+     trainerSection = null,
+     keyDetails = null,
+}) {
      const router = useRouter();
      const { isCourseUnlocked, loading: authLoading } = useUserAuth();
      const [openChapter, setOpenChapter] = useState(1);
@@ -637,7 +643,11 @@ export default function Details({ data }) {
                {/* <TrustedByLearners /> */}
 
                {/* Meet The Trainer Section */}
-               <MeetTheTrainer data={data} />
+               {/* <MeetTheTrainer data={data} /> */}
+               <LocationTrainerSection trainerSection={trainerSection} />
+
+               {/* Key Details Template Section */}
+               <LocationKeyDetailsSection keyDetails={keyDetails} />
 
                {/* Free Demo Class Section */}
                {/* <DemoClass data={data} /> */}
@@ -750,7 +760,11 @@ export default function Details({ data }) {
                </section> */}
 
                {/* Fourth Section: Student Case Studies Slider Section */}
-               <section className="bg-[#FAF9F5] py-8 md:py-24 font-Barlow w-full button-neutral">
+               <section
+                    className={`bg-[#FAF9F5] pt-8 md:pt-24 font-Barlow w-full button-neutral ${
+                         caseStudiesItems.length > visibleCards ? "pb-8 md:pb-12" : "pb-8 md:pb-24"
+                    }`}
+               >
                     <div className="custom-width px-4 sm:px-6 lg:px-16 mx-auto overflow-hidden">
                          <div className="text-left md:text-center space-y-4 mb-5 md:mb-12">
                               <h2 className="h2-section-title font-Oswald text-neutral">
@@ -762,9 +776,9 @@ export default function Details({ data }) {
                          </div>
 
                          {/* Case Studies Carousel Layout */}
-                         <div ref={caseStudyViewportRef} className="overflow-hidden relative w-full">
+                         <div ref={caseStudyViewportRef} className="overflow-hidden relative w-full py-1">
                               <div
-                                   className="flex transition-transform duration-500 ease-in-out min-h-50 md:min-h-100"
+                                   className="flex transition-transform duration-500 ease-in-out"
                                    style={{
                                         columnGap: `${caseStudyGap}px`,
                                         transform: caseStudyCardWidth
@@ -811,7 +825,7 @@ export default function Details({ data }) {
 
                          {/* Bottom Navigation controls */}
                          {caseStudiesItems.length > visibleCards && (
-                              <div className="flex items-center justify-center gap-6 py-1">
+                              <div className="flex items-center justify-center gap-6 mt-7 md:mt-11">
                                    <button
                                         onClick={handleCaseStudyPrev}
                                         className="w-12 h-12 rounded-full border border-zinc-300 hover:border-[#0B0B0D] text-zinc-600 hover:text-white flex items-center justify-center transition cursor-pointer hover:shadow-md hover:bg-[#0B0B0D] bg-white"

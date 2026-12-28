@@ -7,7 +7,7 @@ import LocationCitiesPanel from './LocationCitiesPanel';
 import { useHomeData } from "@/context/HomeDataContext";
 import { extractLocationCities } from "@/utils/locations";
 
-const LOCATION_CATEGORY = "UI UX Design By Location";
+const LOCATION_CATEGORY = "UI UX Courses By Location";
 
 const staticCourses = [
      {
@@ -211,7 +211,7 @@ const ProgramModalContent = ({ setIsModal }) => {
                          )}
                          <div className={isLocationSelected ? "hidden" : "grid grid-cols-1 lg:grid-cols-2 gap-6 w-[70%] xl:w-[75%] pb-4"} aria-hidden={isLocationSelected}>
                               {filteredCourses.map((course) => (
-                                   <CourseCard key={course._id} course={course} setIsModal={setIsModal} />
+                                   <CourseCard key={course._id} course={course} setIsModal={setIsModal} titleTag="div" />
                               ))}
                          </div>
                     </div>
@@ -226,11 +226,11 @@ const ProgramModalContent = ({ setIsModal }) => {
                          {/* All Courses shown initially when no category is active/open */}
                          {activeMobileIndex === null && (
                               <div className="mb-6">
-                                   <h3 className="text-[14px] font-bold text-zinc-800 mb-3 pl-2">All Courses</h3>
+                                   <p className="text-[14px] font-bold text-zinc-800 mb-3 pl-2">All Courses</p>
                                    <div className="flex gap-4 overflow-x-auto hide-scrollbar pb-2 snap-x snap-mandatory scroll-smooth">
                                         {courses.map((course) => (
                                              <div key={course._id} className="w-[82vw] sm:w-85 shrink-0 snap-start">
-                                                  <CourseCard course={course} setIsModal={setIsModal} widthClass="w-full" />
+                                                  <CourseCard course={course} setIsModal={setIsModal} widthClass="w-full" titleTag="div" />
                                              </div>
                                         ))}
                                    </div>
@@ -275,7 +275,7 @@ const ProgramModalContent = ({ setIsModal }) => {
                                                             key={course._id}
                                                             className="w-[82vw] sm:w-85 shrink-0 snap-start"
                                                        >
-                                                            <CourseCard course={course} setIsModal={setIsModal} widthClass="w-full" />
+                                                            <CourseCard course={course} setIsModal={setIsModal} widthClass="w-full" titleTag="div" />
                                                        </div>
                                                   ))}
                                              </div>

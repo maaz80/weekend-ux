@@ -263,6 +263,73 @@ const getEditorialSection = cache(async (editorialTemplateId) => {
      }
 });
 
+const EXPLICIT_NONE_TEMPLATE = "__none__";
+const isValidTemplateObjectId = (id) => /^[0-9a-fA-F]{24}$/.test(String(id || "").trim());
+
+const getFallbackTemplateIds = cache(async () => {
+     try {
+          await connectDB();
+          const [locations, trainers, curriculums, keyDetailsList, editorials] = await Promise.all([
+               Location.find()
+                    .select("items.trainerTemplateId items.curriculumTemplateId items.keyDetailsTemplateId items.editorialTemplateId")
+                    .lean(),
+               LocationTrainer.find().select("_id").lean(),
+               LocationCurriculum.find().select("_id").lean(),
+               LocationKeyDetails.find().select("_id").lean(),
+               LocationEditorial.find().select("_id").lean(),
+          ]);
+
+          const validSets = {
+               trainerTemplateId: new Set((trainers || []).map((doc) => String(doc._id))),
+               curriculumTemplateId: new Set((curriculums || []).map((doc) => String(doc._id))),
+               keyDetailsTemplateId: new Set((keyDetailsList || []).map((doc) => String(doc._id))),
+               editorialTemplateId: new Set((editorials || []).map((doc) => String(doc._id))),
+          };
+
+          const usageCounts = {
+               trainerTemplateId: new Map(),
+               curriculumTemplateId: new Map(),
+               keyDetailsTemplateId: new Map(),
+               editorialTemplateId: new Map(),
+          };
+
+          for (const group of locations || []) {
+               for (const item of group.items || []) {
+                    for (const field of Object.keys(validSets)) {
+                         const val = String(item?.[field] || "").trim();
+                         if (val && val !== EXPLICIT_NONE_TEMPLATE && validSets[field].has(val)) {
+                              usageCounts[field].set(val, (usageCounts[field].get(val) || 0) + 1);
+                         }
+                    }
+               }
+          }
+
+          const resolved = {};
+          for (const field of Object.keys(usageCounts)) {
+               let bestId = "";
+               let bestCount = 0;
+               for (const [tplId, count] of usageCounts[field].entries()) {
+                    if (count > bestCount) {
+                         bestCount = count;
+                         bestId = tplId;
+                    }
+               }
+               resolved[field] = bestId;
+          }
+          return resolved;
+     } catch (error) {
+          console.error("Error resolving fallback location templates:", error);
+          return {};
+     }
+});
+
+const resolveTemplateId = (rawValue, fallbackId) => {
+     const trimmed = String(rawValue || "").trim();
+     if (trimmed === EXPLICIT_NONE_TEMPLATE) return "";
+     if (isValidTemplateObjectId(trimmed)) return trimmed;
+     return fallbackId || "";
+};
+
 export default async function LocationSlugPage({ params }) {
      const { slug } = await params;
      const data = await getLocationData(slug);
@@ -286,11 +353,27 @@ export default async function LocationSlugPage({ params }) {
           );
      }
 
+     const needsTemplateFallback = [
+          data?.trainerTemplateId,
+          data?.curriculumTemplateId,
+          data?.keyDetailsTemplateId,
+          data?.editorialTemplateId,
+     ].some((val) => {
+          const trimmed = String(val || "").trim();
+          return trimmed !== EXPLICIT_NONE_TEMPLATE && !isValidTemplateObjectId(trimmed);
+     });
+
+     const fallbackIds = needsTemplateFallback ? await getFallbackTemplateIds() : {};
+     const effectiveTrainerId = resolveTemplateId(data?.trainerTemplateId, fallbackIds.trainerTemplateId);
+     const effectiveCurriculumId = resolveTemplateId(data?.curriculumTemplateId, fallbackIds.curriculumTemplateId);
+     const effectiveKeyDetailsId = resolveTemplateId(data?.keyDetailsTemplateId, fallbackIds.keyDetailsTemplateId);
+     const effectiveEditorialId = resolveTemplateId(data?.editorialTemplateId, fallbackIds.editorialTemplateId);
+
      const [trainerSection, curriculum, keyDetails, editorial] = await Promise.all([
-          data?.trainerTemplateId ? getTrainerSection(data.trainerTemplateId) : Promise.resolve(null),
-          data?.curriculumTemplateId ? getCurriculumSection(data.curriculumTemplateId, data) : Promise.resolve(null),
-          data?.keyDetailsTemplateId ? getKeyDetailsSection(data.keyDetailsTemplateId, data) : Promise.resolve(null),
-          data?.editorialTemplateId ? getEditorialSection(data.editorialTemplateId) : Promise.resolve(null),
+          effectiveTrainerId ? getTrainerSection(effectiveTrainerId) : Promise.resolve(null),
+          effectiveCurriculumId ? getCurriculumSection(effectiveCurriculumId, data) : Promise.resolve(null),
+          effectiveKeyDetailsId ? getKeyDetailsSection(effectiveKeyDetailsId, data) : Promise.resolve(null),
+          effectiveEditorialId ? getEditorialSection(effectiveEditorialId) : Promise.resolve(null),
      ]);
 
      return (

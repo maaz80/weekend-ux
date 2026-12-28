@@ -7,7 +7,7 @@ import { useUserAuth } from "@/context/UserAuthContext";
 
 const CourseImage = '/images/weekend-ux-program-image-template.webp';
 
-export default function CourseCard({ course, setIsModal = false, priority = false, fetchPriority = undefined, className = "", widthClass = "w-full" }) {
+export default function CourseCard({ course, setIsModal = false, priority = false, fetchPriority = undefined, className = "", widthClass = "w-full", titleTag: TitleTag = "h2" }) {
      const { isLoggedIn, isCourseUnlocked } = useUserAuth();
 
      const unlocked = isLoggedIn && isCourseUnlocked(course);
@@ -52,9 +52,9 @@ export default function CourseCard({ course, setIsModal = false, priority = fals
                <div className="px-3 md:px-4 pb-3 md:pb-4 pt-2 md:pt-4 flex flex-col grow justify-between">
                     <div>
                          {/* Title */}
-                         <h2 className="font-Barlow text-[19px] md:text-[23px] lg:text-[25px] font-medium leading-8 md:leading-9 text-zinc-900 min-h-10 md:min-h-14 flex items-center group-hover:text-[20px] md:group-hover:text-[24px] lg:group-hover:text-[26px] group-hover:font-semibold transition-all duration-300">
+                         <TitleTag className="font-Barlow text-[19px] md:text-[23px] lg:text-[25px] font-medium leading-8 md:leading-9 text-zinc-900 min-h-10 md:min-h-14 flex items-center group-hover:text-[20px] md:group-hover:text-[24px] lg:group-hover:text-[26px] group-hover:font-semibold transition-all duration-300">
                               {course?.title}
-                         </h2>
+                         </TitleTag>
 
                          {/* Description */}
                          <p className="mt-0 md:mt-2 para text-zinc-500 font-Barlow line-clamp-2">

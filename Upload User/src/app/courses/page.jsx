@@ -21,5 +21,10 @@ async function getCoursesData() {
 
 export default async function CoursesPage() {
      const coursesData = await getCoursesData();
-     return <CoursesPageClient coursesData={coursesData} />;
+     return (
+          <>
+               <link rel="preload" as="image" href="/images/weekend-ux-courses-hero-bg.webp" fetchPriority="high" />
+               <CoursesPageClient coursesData={coursesData} />
+          </>
+     );
 }

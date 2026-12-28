@@ -19,9 +19,9 @@ export default function LocationCitiesPanel({ cities = [], onSelectCity, isMobil
                <div className={`flex flex-col ${isMobile ? "gap-3 mb-3.5" : "sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 pb-4 border-b border-zinc-200/80"}`}>
                     <div>
                          <div className="flex items-center gap-2.5">
-                              <h3 className="font-Oswald text-xl md:text-2xl font-medium text-zinc-900 tracking-tight">
-                                   UI UX Design By Location
-                              </h3>
+                              <p className="font-Oswald text-xl md:text-2xl font-medium text-zinc-900 tracking-tight">
+                                   UI UX Courses By Location
+                              </p>
                               <span className="inline-flex items-center rounded-full bg-official/25 px-2.5 py-0.5 text-xs font-bold text-zinc-900">
                                    {cities.length} {cities.length === 1 ? "City" : "Cities"}
                               </span>

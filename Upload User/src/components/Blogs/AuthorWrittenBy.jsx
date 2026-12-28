@@ -1,12 +1,17 @@
 "use client";
 
+import LinkedinProfileLink from "./LinkedinProfileLink";
+import { getAuthorLinkedinUrl, getReviewerLinkedinUrl } from "@/utils/blogAuthorLinks";
+
 export default function AuthorWrittenBy({ author = {}, reviewer = null }) {
     const name = author?.name || "Weekend UX";
     const avatarUrl = author?.avatar || null;
+    const authorLinkedinUrl = getAuthorLinkedinUrl(author);
 
     const hasReviewer = Boolean(reviewer && reviewer.name && reviewer.name.trim());
     const reviewerName = reviewer?.name?.trim();
     const reviewerAvatarUrl = reviewer?.avatar || null;
+    const reviewerLinkedinUrl = getReviewerLinkedinUrl(reviewer);
 
     return (
         <div className="flex flex-wrap items-center gap-x-8 sm:gap-x-12 gap-y-4 py-2">
@@ -34,6 +39,7 @@ export default function AuthorWrittenBy({ author = {}, reviewer = null }) {
                     <span className="font-Barlow font-bold text-[#1C1C1C]">
                         {name}
                     </span>
+                    <LinkedinProfileLink href={authorLinkedinUrl} name={name} size="sm" />
                 </div>
             </div>
 
@@ -62,6 +68,7 @@ export default function AuthorWrittenBy({ author = {}, reviewer = null }) {
                         <span className="font-Barlow font-bold text-[#1C1C1C]">
                             {reviewerName}
                         </span>
+                        <LinkedinProfileLink href={reviewerLinkedinUrl} name={reviewerName} size="sm" />
                     </div>
                 </div>
             )}

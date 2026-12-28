@@ -149,12 +149,18 @@ export default function Footer({
           return null;
      }
      const isLocationPage = Boolean(pathname && (pathname === "/location" || pathname.startsWith("/location/")));
+     const isCourseDetailsPage = Boolean(pathname && pathname.startsWith("/courses/"));
      const faqPageSlug = pathname === "/"
           ? "home"
           : pathname === "/blog"
                ? "category-blogs"
                : pathname.replace(/^\/|\/$/g, "").replace(/\//g, "-");
      const hideFooterCta = isLocationPage || (faqVisibility?.slug === faqPageSlug && !faqVisibility.hasFaq);
+     const footerTopMarginClass = isLocationPage
+          ? "mt-0"
+          : isCourseDetailsPage && !hideFooterCta
+               ? "mt-24 sm:mt-32 md:mt-44 lg:mt-52"
+               : "-mt-10";
      const hasLogoImage = navbarData?.logo?.image && navbarData.logo.image.trim();
 
      // locationsData is fetched at BUILD TIME via layout.js — no runtime API call needed
@@ -220,7 +226,7 @@ export default function Footer({
           .some((value) => typeof value === "string" && value.trim());
 
      return (
-          <footer data-navbar-light="true" className={`w-full ${isLocationPage ? "mt-0" : "-mt-10"} relative z-1000 pb-16 ${bgColor} ${textColor}`}>
+          <footer data-navbar-light="true" className={`w-full ${footerTopMarginClass} relative z-1000 pb-16 ${bgColor} ${textColor}`}>
                {!hideFooterCta && (
                <div className="absolute -top-20 sm:-top-28 md:-top-36 lg:-top-44 left-0 right-0 mx-auto w-[92%] sm:w-[88%] md:w-[85%] lg:w-[80%] max-w-6xl h-33 sm:h-42 md:h-54 lg:h-60 xl:h-66 z-20 flex flex-col items-start justify-center px-6 sm:px-10 md:px-14 lg:px-20 rounded-2xl md:rounded-2xl overflow-hidden shadow-xl">
                     {/* Desktop Footer Decorative Background Image */}

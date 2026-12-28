@@ -81,7 +81,7 @@ function formatRelativeDate(dateInput) {
 function StarRating({ rating = 5 }) {
      const safeRating = normalizeRating(rating);
      return (
-          <div className="flex items-center gap-1" aria-label={`${safeRating} out of 5 stars`}>
+          <div role="img" className="flex items-center gap-1" aria-label={`${safeRating} out of 5 stars`}>
                {[1, 2, 3, 4, 5].map((pos) => {
                     if (safeRating >= pos) {
                          return <FaStar key={pos} aria-hidden="true" className="text-official text-sm" />;
@@ -143,18 +143,19 @@ const Testimonials = ({ data }) => {
           return DEFAULT_TESTIMONIALS;
      }, [testimonialsData]);
 
-     const { averageRating, totalReviews } = useMemo(() => {
+     const averageRating = useMemo(() => {
           const count = testimonialsList.length;
-          if (count === 0) return { averageRating: "5.0", totalReviews: 0 };
+          if (count === 0) return "5.0";
           const sum = testimonialsList.reduce((acc, item) => acc + normalizeRating(item.rating), 0);
-          return {
-               averageRating: (sum / count).toFixed(1),
-               totalReviews: count,
-          };
+          return (sum / count).toFixed(1);
      }, [testimonialsList]);
 
      const testimonialsConf = homeData?.testimonials;
      const badgeText = testimonialsConf?.badgeText?.trim() || "STUDENT REVIEWS";
+     const rawCount = testimonialsConf?.ratingCountText?.trim();
+     const reviewCountLabel = rawCount
+          ? (/^\d+\+?$/.test(rawCount) ? `${rawCount} reviews` : rawCount)
+          : "55+ reviews";
      const startTitle = testimonialsConf?.startheading?.trim() || data?.startTitle || "What Our";
      const midTitle = testimonialsConf?.midheading?.trim() || data?.midTitle || "Students";
      const endTitle = testimonialsConf?.endheading?.trim() || data?.endTitle || "Say About Us";
@@ -223,7 +224,7 @@ const Testimonials = ({ data }) => {
      };
 
      return (
-          <section className="w-full bg-white py-14 md:py-20 px-4 sm:px-6 lg:px-10 font-Barlow border-t border-[#1C1C1C]/6">
+          <section className="w-full bg-white py-14 md:py-20 px-4 sm:px-6 lg:px-10 font-Barlow ">
                <div className="max-w-300 mx-auto">
                     {/* Header Row: Left-Aligned Title, Auto-Calculated Rating Pill + Right-Aligned Slider Arrows */}
                     <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -253,7 +254,7 @@ const Testimonials = ({ data }) => {
                                    <span className="font-semibold text-[#1C1C1C]">Google</span>
                                    <span>by</span>
                                    <strong className="font-bold text-[#1C1C1C]">
-                                        {totalReviews} {totalReviews === 1 ? "review" : "reviews"}
+                                        {reviewCountLabel}
                                    </strong>
                               </div>
                          </div>
@@ -348,7 +349,7 @@ const Testimonials = ({ data }) => {
                     </div>
 
                     {/* Google Action Buttons */}
-                    <div className="mt-8 md:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center sm:justify-start gap-3 sm:gap-4">
+                    <div className="mt-8 md:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4">
                          <a
                               href={googleReviewHref}
                               target="_blank"

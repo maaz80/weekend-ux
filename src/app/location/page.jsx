@@ -2,7 +2,7 @@ import FAQ from "@/components/FAQ";
 import Details from "@/components/Location/Details/Details";
 import Feature from "@/components/Location/Features/Feature";
 import Hero from "@/components/Location/Hero/Hero";
-import Philosophy from "@/components/Location/Philosophy/Philosophy";
+// import Philosophy from "@/components/Location/Philosophy/Philosophy";
 import Testimonials from "@/components/Location/Testimonials/Testimonials";
 import RelatedBlogs from "@/components/RelatedBlogs";
 import Content from "@/components/Location/Content/Content";
@@ -14,7 +14,7 @@ export default function Location() {
       <Feature />
       <Content />
       <Details />
-      <Philosophy />
+      {/* <Philosophy /> */}
       <Testimonials />
       <RelatedBlogs />
       <FAQ bottomPadding="pb-14 md:pb-20" />

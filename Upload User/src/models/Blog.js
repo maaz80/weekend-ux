@@ -30,6 +30,7 @@ const blogSchema = new mongoose.Schema({
           designation: String,
           bio: String,
           avatar: String,
+          linkedin: String,
           profileLink: String
      }],
      blogs: [{
@@ -81,6 +82,7 @@ const blogSchema = new mongoose.Schema({
                designation: String,
                bio: String,
                avatar: String,
+               linkedin: String,
                profileLink: String
           }
      }]

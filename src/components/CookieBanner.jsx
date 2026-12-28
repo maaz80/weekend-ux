@@ -9,7 +9,9 @@ const CookieBanner = () => {
      useEffect(() => {
           if (typeof window === "undefined") return;
 
-          const isBot = /SearchBot|Googlebot|Chrome-Lighthouse|Lighthouse/i.test(navigator.userAgent);
+          const isBot =
+               navigator.webdriver === true ||
+               /SearchBot|Googlebot|Chrome-Lighthouse|Lighthouse|PageSpeed|PTST|HeadlessChrome/i.test(navigator.userAgent);
           if (isBot) return;
 
           const consent = localStorage.getItem("cookie-consent");

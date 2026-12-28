@@ -110,6 +110,9 @@ const coursesSchema = new mongoose.Schema({
                     linkedin: String
                }]
           },
+          trainerTemplateId: { type: String, default: "" },
+          keyDetailsTemplateId: { type: String, default: "" },
+          editorialTemplateId: { type: String, default: "" },
           jobRoles: {
                tag: String,
                title: String,

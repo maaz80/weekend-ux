@@ -91,9 +91,9 @@ export default function LocationHero({
           <section
                id="location-hero"
                data-navbar-light="true"
-               className={`relative overflow-hidden text-white select-none ${bgColor} min-h-145 md:min-h-170 md:h-170 flex items-center pt-34 md:pt-46`}
+               className={`relative overflow-hidden text-white select-none ${bgColor} min-h-145 lg:min-h-160 flex items-center`}
           >
-               <div className="relative w-full custom-width mx-auto py-12 md:pt-0">
+               <div className="relative w-full custom-width mx-auto px-4 sm:px-10 lg:px-16 pt-46 pb-12 lg:pt-48 lg:pb-16">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                          {/* Left Column: Text & Content */}
                          <div className="lg:col-span-6 xl:col-span-7 flex flex-col justify-center">
@@ -123,6 +123,7 @@ export default function LocationHero({
                                              {startheading}
                                         </span>
                                    )}
+                                   {startheading && midheading ? " " : null}
                                    {midheading && (
                                         <span style={{ fontFamily: "'Oswald', serif" }} className="block text-official">
                                              {midheading}

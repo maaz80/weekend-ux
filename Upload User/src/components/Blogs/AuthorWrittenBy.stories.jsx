@@ -14,6 +14,7 @@ export const Default = {
                name: "Rameshwar Yashwanth",
                designation: "Senior SEO Manager",
                avatar: "/images/hero-bg.webp",
+               linkedin: "https://www.linkedin.com/in/example-author",
           },
      },
 };
@@ -24,11 +25,13 @@ export const WithReviewer = {
                name: "Rameshwar Yashwanth",
                designation: "Senior SEO Manager",
                avatar: "/images/hero-bg.webp",
+               linkedin: "https://www.linkedin.com/in/example-author",
           },
           reviewer: {
                name: "CA Sandesh C H",
                designation: "Faculty of ArivuPro",
                avatar: "/images/hero-bg.webp",
+               linkedin: "https://www.linkedin.com/in/example-reviewer",
           },
      },
 };

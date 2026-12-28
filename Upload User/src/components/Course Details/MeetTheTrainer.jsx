@@ -197,12 +197,12 @@ export default function MeetTheTrainer({ data }) {
           {/* Carousel Slider */}
           <div
             ref={sliderRef}
-            className="flex gap-6 lg:gap-8 overflow-x-auto hide-scrollbar scroll-smooth snap-x snap-mandatory py-4 -my-3 px-1"
+            className="flex gap-6 lg:gap-8 overflow-x-auto hide-scrollbar py-4 -my-3 px-1"
           >
             {trainersList.map((trainer, idx) => (
               <div
                 key={idx}
-                className="w-[90vw] sm:w-[340px] md:w-[calc((100%-24px)/2)] lg:w-[calc((100%-64px)/3)] shrink-0 snap-start bg-white rounded-2xl overflow-hidden border border-zinc-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
+                className="w-[90vw] sm:w-[340px] md:w-[calc((100%-24px)/2)] lg:w-[calc((100%-64px)/3)] shrink-0 bg-white rounded-2xl overflow-hidden border border-zinc-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
               >
                 {/* Trainer Photo Header (Blurred) */}
                 <div className="relative w-full h-64 sm:h-72 bg-zinc-100 overflow-hidden">
@@ -211,6 +211,7 @@ export default function MeetTheTrainer({ data }) {
                     alt={trainer.name || "Trainer"}
                     width="365"
                     height="288"
+                    loading="lazy"
                     draggable="false"
                     className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 scale-110 select-none pointer-events-none"
                   />
@@ -293,7 +294,7 @@ export default function MeetTheTrainer({ data }) {
             </button>
 
             {/* Dots */}
-            <div className="flex items-center gap-1.5 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full border border-zinc-200/80 shadow-xs">
+            <div className="flex items-center gap-1 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full border border-zinc-200/80 shadow-xs">
               {Array.from({ length: maxIndex + 1 }).map((_, dotIdx) => {
                 const isActive = currentIndex === dotIdx;
                 return (
@@ -303,7 +304,7 @@ export default function MeetTheTrainer({ data }) {
                     onClick={() => scrollToIndex(dotIdx)}
                     aria-label={`Go to slide ${dotIdx + 1}`}
                     aria-current={isActive ? "true" : undefined}
-                    className="p-1 cursor-pointer transition-transform duration-200 hover:scale-110"
+                    className="min-w-6 min-h-6 px-1 flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-110"
                   >
                     <span
                       className={`block rounded-full transition-all duration-300 ${

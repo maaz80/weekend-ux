@@ -43,12 +43,12 @@ const getBlogData = cache(async (slug) => {
                const blog = blogPage.blogs.find(b => b.slug === slug);
                if (blog) {
                     const blogData = JSON.parse(JSON.stringify(blog));
-                    if (!blogData.author?.avatar) {
+                    if (!blogData.author?.avatar || !blogData.author?.linkedin) {
                          const authorName = blogData.author?.name?.trim().toLowerCase();
                          const matchingTemplate = blogPage.authorTemplates?.find(
                               (template) => {
                                    const templateName = template.name?.trim().toLowerCase();
-                                   return template.avatar && authorName && templateName &&
+                                   return (template.avatar || template.linkedin) && authorName && templateName &&
                                         (templateName === authorName ||
                                              templateName.startsWith(`${authorName} `) ||
                                              authorName.startsWith(`${templateName} `));
@@ -57,7 +57,8 @@ const getBlogData = cache(async (slug) => {
                          if (matchingTemplate) {
                               blogData.author = {
                                    ...blogData.author,
-                                   avatar: matchingTemplate.avatar
+                                   avatar: blogData.author?.avatar || matchingTemplate.avatar || "",
+                                   linkedin: blogData.author?.linkedin || matchingTemplate.linkedin || ""
                               };
                          }
                     }
@@ -66,12 +67,12 @@ const getBlogData = cache(async (slug) => {
                     if (rawReviewer) {
                          blogData.reviewer = rawReviewer;
                     }
-                    if (blogData.reviewer?.name && (!blogData.reviewer?.avatar || !blogData.reviewer?.profileLink)) {
+                    if (blogData.reviewer?.name && (!blogData.reviewer?.avatar || !blogData.reviewer?.profileLink || !blogData.reviewer?.linkedin)) {
                          const reviewerName = blogData.reviewer?.name?.trim().toLowerCase();
                          const matchingReviewerTemplate = blogPage.reviewerTemplates?.find(
                               (template) => {
                                    const templateName = template.name?.trim().toLowerCase();
-                                   return (template.avatar || template.profileLink) && reviewerName && templateName &&
+                                   return (template.avatar || template.profileLink || template.linkedin) && reviewerName && templateName &&
                                         (templateName === reviewerName ||
                                              templateName.startsWith(`${reviewerName} `) ||
                                              reviewerName.startsWith(`${templateName} `));
@@ -81,6 +82,7 @@ const getBlogData = cache(async (slug) => {
                               blogData.reviewer = {
                                    ...blogData.reviewer,
                                    avatar: blogData.reviewer.avatar || matchingReviewerTemplate.avatar || "",
+                                   linkedin: blogData.reviewer.linkedin || matchingReviewerTemplate.linkedin || "",
                                    profileLink: blogData.reviewer.profileLink || matchingReviewerTemplate.profileLink || ""
                               };
                          }
