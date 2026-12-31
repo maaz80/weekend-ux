@@ -15,7 +15,7 @@ import Curriculum from "./Curriculum";
 // Code-split lower sections inside CourseDetailsView while preserving full SSR HTML
 const SkillsYouWillLearn = dynamic(() => import("./SkillsYouWillLearn"));
 const WhoShouldEnroll = dynamic(() => import("./WhoShouldEnroll"));
-// const MeetTheTrainer = dynamic(() => import("./MeetTheTrainer"));
+const MeetTheTrainer = dynamic(() => import("./MeetTheTrainer"));
 const LocationTrainerSection = dynamic(() => import("@/components/Location/LocationTrainerSection"));
 const LocationKeyDetailsSection = dynamic(() => import("@/components/Location/LocationKeyDetailsSection"));
 const CourseCertification = dynamic(() => import("./CourseCertification"));
@@ -643,7 +643,7 @@ export default function Details({
                {/* <TrustedByLearners /> */}
 
                {/* Meet The Trainer Section */}
-               {/* <MeetTheTrainer data={data} /> */}
+               <MeetTheTrainer data={data} />
                <LocationTrainerSection trainerSection={trainerSection} />
 
                {/* Key Details Template Section */}
@@ -800,7 +800,7 @@ export default function Details({
                                                        {study.image ? (
                                                             <OptimizedImage
                                                                  src={study.image}
-                                                                 alt={study.alt || "Student work mockup"}
+                                                                 alt={study.alt?.trim() ? `${study.alt.trim()} student UX case study preview` : `Case Study ${idx + 1} student UX preview`}
                                                                  width={420}
                                                                  height={315}
                                                                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"

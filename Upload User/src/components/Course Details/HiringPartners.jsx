@@ -97,6 +97,8 @@ export default function HiringPartners({ data }) {
                                              <img
                                                   src={partner.image}
                                                   alt="Hiring Partner Logo"
+                                                  width={136}
+                                                  height={28}
                                                   className="w-full h-full max-h-4.5 sm:max-h-7 object-contain transition-transform duration-300 group-hover:scale-105"
                                              />
                                         </div>
@@ -113,6 +115,8 @@ export default function HiringPartners({ data }) {
                                              <img
                                                   src={partner.image}
                                                   alt="Hiring Partner Logo"
+                                                  width={136}
+                                                  height={28}
                                                   className="w-full h-full max-h-4.5 sm:max-h-7 object-contain transition-transform duration-300 group-hover:scale-105"
                                              />
                                         </div>

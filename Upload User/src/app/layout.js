@@ -1,5 +1,20 @@
 import Footer from "@/components/Footer";
+import { Barlow, Oswald } from "next/font/google";
 import "./globals.css";
+
+const barlow = Barlow({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-barlow-next",
+  display: "swap",
+});
+
+const oswald = Oswald({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-oswald-next",
+  display: "swap",
+});
 import Navbar from "@/components/Navbar";
 import ClientWidgetsWrapper from "@/components/ClientWidgetsWrapper";
 import { HomeDataProvider } from "@/context/HomeDataContext";
@@ -168,12 +183,9 @@ export default async function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className="h-full antialiased"
+      className={`${barlow.variable} ${oswald.variable} h-full antialiased`}
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <meta name="google-site-verification" content="ZLmPVw4g_R1qW8RG-gKME8X1dzCVMFXrLK2thxvD2rY" />
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />

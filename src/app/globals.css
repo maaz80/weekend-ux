@@ -11,8 +11,8 @@
   --foreground: var(--neutral);
   --yellow-primary: #F7D10A;
 
-  --font-barlow: 'Barlow', sans-serif;
-  --font-oswald: 'Oswald', sans-serif;
+  --font-barlow: var(--font-barlow-next, 'Barlow'), sans-serif;
+  --font-oswald: var(--font-oswald-next, 'Oswald'), sans-serif;
   /* --font-orange:#FFB500; */
 
   /* Foregrounds */
@@ -142,10 +142,10 @@
   --color-black: var(--neutral);
 
   /* Register your imported fonts */
-  --font-barlow: 'Barlow', sans-serif;
-  --font-oswald: 'Oswald', sans-serif;
+  --font-barlow: var(--font-barlow-next, 'Barlow'), sans-serif;
+  --font-oswald: var(--font-oswald-next, 'Oswald'), sans-serif;
   /* Set the default sans-serif font utility (font-sans) */
-  --font-sans: 'Barlow', sans-serif;
+  --font-sans: var(--font-barlow-next, 'Barlow'), sans-serif;
 
   /* Typography Scale Overrides */
   --text-xs: 0.75rem;
@@ -187,7 +187,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: 'Barlow', sans-serif;
+  font-family: var(--font-barlow-next, 'Barlow'), sans-serif;
   line-height: 1.45;
 }
 
@@ -218,8 +218,9 @@ a[class*="bg-"][class*="px-"][class*="rounded"]:not(.normal-case) * {
 .font-oswald,
 .font-oswald *,
 .font-playfair,
-.font-playfair * {
-  font-family: 'Oswald', sans-serif !important;
+.font-playfair *,
+[style*="Oswald"] {
+  font-family: var(--font-oswald-next, 'Oswald'), sans-serif !important;
 }
 
 .font-Barlow,
@@ -227,17 +228,18 @@ a[class*="bg-"][class*="px-"][class*="rounded"]:not(.normal-case) * {
 .font-urbanist,
 .font-inter,
 [style*="Urbanist"],
-[style*="Inter"] {
-  font-family: 'Barlow', sans-serif !important;
+[style*="Inter"],
+[style*="Barlow"] {
+  font-family: var(--font-barlow-next, 'Barlow'), sans-serif !important;
 }
 
 .font-mono {
-  font-family: 'Barlow', sans-serif !important;
+  font-family: var(--font-barlow-next, 'Barlow'), sans-serif !important;
 }
 
 [style*="Playfair Display"],
 [style*="font-playfair"] {
-  font-family: 'Oswald', sans-serif !important;
+  font-family: var(--font-oswald-next, 'Oswald'), sans-serif !important;
 }
 
 :is(h1, h2, h3, h4, h5, h6),
@@ -266,7 +268,7 @@ a[class*="bg-"][class*="px-"][class*="rounded"]:not(.normal-case) * {
   font-weight: 700;
   letter-spacing: 0.25em;
   color: #f36600;
-  font-family: 'Barlow', sans-serif;
+  font-family: var(--font-barlow-next, 'Barlow'), sans-serif;
   text-transform: uppercase;
   margin-bottom: 7px;
 }
@@ -276,7 +278,7 @@ a[class*="bg-"][class*="px-"][class*="rounded"]:not(.normal-case) * {
   font-weight: 700;
   letter-spacing: 0.25em;
   color: #ffffff;
-  font-family: 'Barlow', sans-serif;
+  font-family: var(--font-barlow-next, 'Barlow'), sans-serif;
   text-transform: uppercase;
   margin-bottom: 7px;
 }
@@ -286,7 +288,7 @@ a[class*="bg-"][class*="px-"][class*="rounded"]:not(.normal-case) * {
   font-weight: 700;
   letter-spacing: 0.25em;
   color: #000;
-  font-family: 'Barlow', sans-serif;
+  font-family: var(--font-barlow-next, 'Barlow'), sans-serif;
   text-transform: uppercase;
   margin-bottom: 7px;
 }
@@ -413,7 +415,7 @@ a[class*="bg-"][class*="px-"][class*="rounded"]:not(.normal-case) * {
 
 /* Centralized Global Typography & Section Utilities */
 .eyebrow-tagline {
-  font-family: 'Barlow', sans-serif;
+  font-family: var(--font-barlow-next, 'Barlow'), sans-serif;
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
@@ -430,7 +432,7 @@ a[class*="bg-"][class*="px-"][class*="rounded"]:not(.normal-case) * {
 }
 
 .h1-hero-title {
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald-next, 'Oswald'), sans-serif;
   font-size: 22px;
   line-height: 1.104;
   color: #ffffff;
@@ -453,7 +455,7 @@ a[class*="bg-"][class*="px-"][class*="rounded"]:not(.normal-case) * {
 }
 
 .h2-section-title-lg {
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald-next, 'Oswald'), sans-serif;
   font-size: 38px;
   line-height: 1.104;
   color: var(--neutral);
@@ -474,7 +476,7 @@ a[class*="bg-"][class*="px-"][class*="rounded"]:not(.normal-case) * {
 
 
 .h3-card-title {
-  font-family: 'Barlow', sans-serif;
+  font-family: var(--font-barlow-next, 'Barlow'), sans-serif;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.104;
@@ -488,7 +490,7 @@ a[class*="bg-"][class*="px-"][class*="rounded"]:not(.normal-case) * {
 }
 
 .body-lead {
-  font-family: 'Barlow', sans-serif;
+  font-family: var(--font-barlow-next, 'Barlow'), sans-serif;
   font-size: 15px;
   line-height: 1.45;
   color: rgba(28, 28, 28, 0.8);
@@ -502,7 +504,7 @@ a[class*="bg-"][class*="px-"][class*="rounded"]:not(.normal-case) * {
 }
 
 .body-text {
-  font-family: 'Barlow', sans-serif;
+  font-family: var(--font-barlow-next, 'Barlow'), sans-serif;
   font-size: 14px;
   line-height: 1.45;
   color: #71717a;

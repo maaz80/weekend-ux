@@ -3,6 +3,7 @@ import OptimizedImage from "@/components/ui/OptimizedImage";
 import FAQ from "@/components/FAQ";
 import connectDB from "@/config/db";
 import TermsModel from "@/models/Terms";
+import { normalizeLegalHtmlLinks } from "@/utils/legalHtml";
 
 export const revalidate = 60; // Revalidate static cache every 60 seconds
 
@@ -41,9 +42,10 @@ export default async function TermsConditions() {
      const heroGraphic = termsData?.hero?.image || termsData?.hero?.heroImage || "/images/terms-hero-graphic.svg";
      const heroGraphicAlt = termsData?.hero?.alt || `${heroStart} ${heroEnd}`.trim();
 
-     const content = termsData?.content && termsData.content.trim()
+     const rawContent = termsData?.content && termsData.content.trim()
           ? termsData.content.trim()
           : "Please read these terms and conditions carefully before using our services...";
+     const content = normalizeLegalHtmlLinks(rawContent);
 
      return (
           <div className="min-h-screen bg-white text-white font-Barlow flex flex-col relative">
@@ -89,6 +91,7 @@ export default async function TermsConditions() {
                                              alt={heroGraphicAlt}
                                              width={340}
                                              height={320}
+                                             sizes="(max-width: 640px) 160px, (max-width: 1024px) 220px, 240px"
                                              objectFit="contain"
                                              crop="fit"
                                              className="w-full h-auto max-h-[140px] sm:max-h-[170px] md:max-h-[200px] lg:max-h-[240px] xl:max-h-[260px] object-contain object-left md:object-right drop-shadow-2xl transition-all duration-300"

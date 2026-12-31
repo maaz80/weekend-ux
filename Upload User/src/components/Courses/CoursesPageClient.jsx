@@ -3,26 +3,18 @@
 
 
 import { useState } from "react";
-
+import dynamic from "next/dynamic";
 import Image from "next/image";
-
 import Link from "next/link";
-
 import OptimizedImage from "@/components/ui/OptimizedImage";
-
 import CourseCard from "@/components/Courses/CourseCard";
-
-import Testimonials from "@/components/Home/Testimonials/Testimonials";
-
-import RelatedBlogs from "@/components/RelatedBlogs";
-
-import FAQ from "@/components/FAQ";
-
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
-
 import { useUserAuth } from "@/context/UserAuthContext";
-
 import { GraduationCap, BookOpen, Lock, Unlock, LayoutGrid } from "lucide-react";
+
+const Testimonials = dynamic(() => import("@/components/Home/Testimonials/Testimonials"));
+const RelatedBlogs = dynamic(() => import("@/components/RelatedBlogs"));
+const FAQ = dynamic(() => import("@/components/FAQ"));
 
 
 
@@ -511,27 +503,17 @@ export default function CoursesPageClient({ coursesData }) {
                                    >
 
                                         <OptimizedImage
-
                                              src={heroGraphic}
-
                                              alt={heroGraphicAlt}
-
                                              width={740}
-
                                              height={488}
-
+                                             sizes="(max-width: 640px) 220px, (max-width: 1024px) 380px, 450px"
                                              objectFit="contain"
-
                                              crop="fit"
-
                                              className="w-full h-full max-h-35 sm:max-h-45 md:max-h-65 lg:max-h-62.5 xl:max-h-62.5 object-contain object-left md:object-right drop-shadow-2xl transition-all duration-300"
-
                                              priority={true}
-
                                              fetchPriority="high"
-
                                              fallbackSrc="/images/courses-hero-graphic.png"
-
                                         />
 
                                    </div>

@@ -75,6 +75,7 @@ export default async function Blogs() {
                                              alt={heroGraphicAlt}
                                              width={800}
                                              height={734}
+                                             sizes="(max-width: 640px) 245px, (max-width: 1024px) 245px, 360px"
                                              objectFit="contain"
                                              crop="fit"
                                              className="w-full h-auto max-h-35 sm:max-h-45 md:max-h-65 lg:max-h-90 xl:max-h-90 object-contain object-left md:object-right drop-shadow-2xl transition-all duration-300"

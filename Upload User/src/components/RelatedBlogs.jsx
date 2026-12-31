@@ -215,6 +215,11 @@ export default function RelatedBlogs({
                          {activeBlogs.map((blog) => {
                               const slugOrId = blog.slug || blog._id || blog.id;
                               const imageSrc = blog.image && blog.image.trim() ? blog.image.trim() : "/images/hero-bg.webp";
+                              const rawAlt = blog?.alt?.trim();
+                              const titleText = blog?.title?.trim();
+                              const imageAlt = rawAlt
+                                   ? (titleText && rawAlt.toLowerCase() === titleText.toLowerCase() ? `${rawAlt} blog cover` : rawAlt)
+                                   : (titleText ? `${titleText} blog cover` : "Weekend UX blog");
                               return (
                                    <Link
                                         key={slugOrId}
@@ -225,8 +230,8 @@ export default function RelatedBlogs({
                                         <div className="overflow-hidden rounded-2xl bg-zinc-100">
                                              <OptimizedImage
                                                   src={imageSrc}
-                                                  alt={blog.alt && blog.alt.trim() !== blog.title?.trim() ? blog.alt : ""}
-                                                  className="h-55.5 w-full object-fill transition duration-700 group-hover:scale-105 md:h-60"
+                                                  alt={imageAlt}
+                                                  className="h-55.5 w-full object-cover transition duration-700 group-hover:scale-105 md:h-60"
                                                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
                                                   width={380}
                                                   height={222}

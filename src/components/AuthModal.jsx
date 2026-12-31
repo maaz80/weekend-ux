@@ -430,6 +430,8 @@ const AuthModal = ({
                                              ? "Weekend UX create account illustration"
                                              : "Weekend UX login illustration"
                                    }
+                                   width={358}
+                                   height={176}
                                    className="w-full h-full object-cover object-center block"
                               />
                          </picture>

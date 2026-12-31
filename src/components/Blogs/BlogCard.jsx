@@ -14,6 +14,11 @@ const BlogCard = ({
 }) => {
      const slugOrId = blog?.slug || blog?._id || blog?.id || "";
      const imageSrc = blog?.image && blog.image.trim() ? blog.image.trim() : "/images/hero-bg.webp";
+     const rawAlt = blog?.alt?.trim();
+     const titleText = blog?.title?.trim();
+     const imageAlt = rawAlt
+          ? (titleText && rawAlt.toLowerCase() === titleText.toLowerCase() ? `${rawAlt} blog cover` : rawAlt)
+          : (titleText ? `${titleText} blog cover` : "Weekend UX blog");
 
      return (
           <div>
@@ -25,10 +30,10 @@ const BlogCard = ({
                          <div className={`overflow-hidden rounded-2xl ${imgBgColor}`}>
                               <OptimizedImage
                                    src={imageSrc}
-                                   alt={blog?.alt && blog.alt.trim() !== blog?.title?.trim() ? blog.alt : ""}
+                                   alt={imageAlt}
                                    width={380}
                                    height={222}
-                                   className={`w-full object-fill transition duration-700 group-hover:scale-105 ${height}`}
+                                   className={`w-full object-cover transition duration-700 group-hover:scale-105 ${height}`}
                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
                                    priority={priority}
                                    fetchPriority={fetchPriority}

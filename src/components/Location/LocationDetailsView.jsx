@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import Breadcrumb from "@/components/Breadcrumb";
 import LocationHero from "./LocationHero";
@@ -11,6 +12,7 @@ import HomeWhyChoose from "@/components/Home/Details/Details";
 // import HomePhilosophy from "@/components/Home/Philosophy/Philosophy";
 import HomeTestimonials from "@/components/Home/Testimonials/Testimonials";
 import LocationTrainerSection from "./LocationTrainerSection";
+const MeetTheTrainer = dynamic(() => import("@/components/Course Details/MeetTheTrainer"));
 import LocationCurriculumSection from "./LocationCurriculumSection";
 import LocationKeyDetailsSection from "./LocationKeyDetailsSection";
 import LocationEditorialSection from "./LocationEditorialSection";
@@ -267,7 +269,8 @@ export default function LocationDetailsView({
                {/* 6. TESTIMONIALS (FROM HOME DATA) */}
                <HomeTestimonials />
 
-               {/* 6B. TRAINER TEMPLATE CARD (BELOW TESTIMONIALS) */}
+               {/* 6B. TRAINER CAROUSEL & TEMPLATE CARD (BELOW TESTIMONIALS) */}
+               <MeetTheTrainer data={data} />
                <LocationTrainerSection trainerSection={trainerSection} />
 
                {/* 6C. CURRICULUM SECTION (AFTER TRAINER, ABOVE KEY DETAILS) */}

@@ -18,6 +18,11 @@ export default function HorizontalCourseCard({ course, unlocked }) {
      const deadline = course?.startdate || course?.deadline || "Enrollment Open";
 
      const targetHref = unlocked ? "/dashboard" : `/courses/${course?.slug || course?._id}`;
+     const rawAlt = course?.alt?.trim();
+     const titleText = title.trim();
+     const imageAlt = rawAlt
+          ? (rawAlt.toLowerCase() === titleText.toLowerCase() ? `${rawAlt} course` : rawAlt)
+          : `${titleText} course`;
 
      return (
           <>
@@ -31,7 +36,7 @@ export default function HorizontalCourseCard({ course, unlocked }) {
                     <div className="relative w-full md:w-80 lg:w-110 h-50 sm:h-48 md:h-auto shrink-0 bg-zinc-100 overflow-hidden">
                          <OptimizedImage
                               src={imageSrc}
-                              alt={course?.alt && course.alt.trim() !== title.trim() ? course.alt : ""}
+                              alt={imageAlt}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                               sizes="(max-width: 768px) 340px, 320px"
                          />

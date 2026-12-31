@@ -18,6 +18,11 @@ export default function CourseCard({ course, setIsModal = false, priority = fals
      };
 
      const imageSrc = course?.image || CourseImage;
+     const rawAlt = course?.alt?.trim();
+     const titleText = course?.title?.trim();
+     const imageAlt = rawAlt
+          ? (titleText && rawAlt.toLowerCase() === titleText.toLowerCase() ? `${rawAlt} course` : rawAlt)
+          : (titleText ? `${titleText} course` : "Weekend UX course");
 
      return (
           <Link prefetch={false}
@@ -29,7 +34,7 @@ export default function CourseCard({ course, setIsModal = false, priority = fals
                <div className="relative rounded-t-2xl rounded-b-none overflow-hidden aspect-2/1 w-full shrink-0 bg-zinc-100">
                     <OptimizedImage
                          src={imageSrc}
-                         alt={course?.alt && course.alt.trim() !== course?.title?.trim() ? course.alt : ""}
+                         alt={imageAlt}
                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                          sizes="(max-width: 640px) 90vw, (max-width: 1024px) 480px, 420px"
                          width={600}

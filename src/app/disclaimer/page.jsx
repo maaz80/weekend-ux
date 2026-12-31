@@ -3,6 +3,7 @@ import OptimizedImage from "@/components/ui/OptimizedImage";
 import FAQ from "@/components/FAQ";
 import connectDB from "@/config/db";
 import DisclaimerModel from "@/models/Disclaimer";
+import { normalizeLegalHtmlLinks } from "@/utils/legalHtml";
 
 export const revalidate = 60; // Revalidate static cache every 60 seconds
 
@@ -42,9 +43,10 @@ export default async function Disclaimer() {
      const heroGraphic = disclaimerData?.hero?.image || disclaimerData?.hero?.heroImage || "/images/disclaimer-hero-graphic.svg";
      const heroGraphicAlt = disclaimerData?.hero?.alt || `${heroStart} ${heroEnd}`.trim();
 
-     const content = disclaimerData?.content && disclaimerData.content.trim()
+     const rawContent = disclaimerData?.content && disclaimerData.content.trim()
           ? disclaimerData.content.trim()
           : "We value your privacy and are committed to protecting your personal information...";
+     const content = normalizeLegalHtmlLinks(rawContent);
 
      return (
           <div className="min-h-screen bg-white text-white font-Barlow flex flex-col relative">
@@ -90,6 +92,7 @@ export default async function Disclaimer() {
                                              alt={heroGraphicAlt}
                                              width={340}
                                              height={320}
+                                             sizes="(max-width: 640px) 160px, (max-width: 1024px) 220px, 240px"
                                              objectFit="contain"
                                              crop="fit"
                                              className="w-full h-auto max-h-[140px] sm:max-h-[170px] md:max-h-[200px] lg:max-h-[240px] xl:max-h-[260px] object-contain object-left md:object-right drop-shadow-2xl transition-all duration-300"

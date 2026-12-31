@@ -137,6 +137,7 @@ export default function CourseHero({
                                         alt={`${startheading} ${midheading}`}
                                         width={700}
                                         height={500}
+                                        sizes="(max-width: 640px) 340px, (max-width: 1024px) 540px, 550px"
                                         objectFit="contain"
                                         crop="fit"
                                         className="w-full h-auto max-h-60 sm:max-h-72 md:max-h-95 lg:max-h-105 object-contain object-center drop-shadow-2xl transition-transform duration-700 ease-out"

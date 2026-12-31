@@ -1,7 +1,7 @@
 .subheading {
   margin-top: 0.95rem;
   max-width: 55rem;
-  font-family: 'Barlow', sans-serif;
+  font-family: var(--font-barlow-next, 'Barlow'), sans-serif;
   font-size: 0.9375rem;
   line-height: 1.65;
   color: rgba(28, 28, 28, 0.72);

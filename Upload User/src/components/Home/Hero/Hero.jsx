@@ -92,6 +92,7 @@ export default function Hero({
                     <div className="relative min-h-125 lg:min-h-130">
                          {slides.map((slide, index) => {
                               const isActive = index === currentSlide;
+                              const HeadingTag = index === 0 ? "h1" : "h2";
                               return (
                                    <div
                                         key={index}
@@ -120,7 +121,7 @@ export default function Hero({
                                                   </div>
 
                                                   {/* Heading: Oswald 76px Bold */}
-                                                  <h1
+                                                  <HeadingTag
                                                        style={{ fontFamily: "'Oswald', serif" }}
                                                        className="font-Oswald font-bold text-[40px] sm:text-5xl md:text-6xl lg:text-[76px] leading-[1.03] md:leading-[77.5px] tracking-tight uppercase"
                                                   >
@@ -129,17 +130,19 @@ export default function Hero({
                                                                  {slide.startheading}
                                                             </span>
                                                        )}
+                                                       {" "}
                                                        {slide.midheading && (
                                                             <span style={{ fontFamily: "'Oswald', serif" }} className="block text-official">
                                                                  {slide.midheading}
                                                             </span>
                                                        )}
+                                                       {" "}
                                                        {slide.endheading && (
                                                             <span style={{ fontFamily: "'Oswald', serif" }} className="block text-white">
                                                                  {slide.endheading}
                                                             </span>
                                                        )}
-                                                  </h1>
+                                                  </HeadingTag>
 
                                                   {/* Yellow Accent Bar */}
                                                   <div className="w-14 h-1 bg-official rounded-full mt-4 mb-5" />
