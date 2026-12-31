@@ -14,7 +14,9 @@ import OptimizedImage from "@/components/ui/OptimizedImage";
 const TABS = [
      { label: "Community", href: "/lms/community" },
      { label: "Classroom", href: "/lms/classroom" },
+     { label: "Calendar", href: "/lms/calendar" },
      { label: "Members", href: "/lms/members" },
+     { label: "Leaderboards", href: "/lms/leaderboards" },
      { label: "About", href: "/lms/about" },
 ];
 
@@ -132,7 +134,11 @@ export default function LmsNavbar() {
                                         ? "Search members..."
                                         : pathname?.includes("/classroom")
                                              ? "Search courses..."
-                                             : "Search discussions..."
+                                             : pathname?.includes("/calendar")
+                                                  ? "Search events..."
+                                                  : pathname?.includes("/leaderboards")
+                                                       ? "Search leaderboard..."
+                                                       : "Search discussions..."
                               }
                               className="w-full h-10 pl-10 pr-8 rounded-xl bg-[#F7F6F2] border border-zinc-200 text-sm text-[#1C1C1C] placeholder:text-zinc-400 focus:outline-none focus:border-[#F7C600] focus:bg-white transition"
                          />
@@ -321,7 +327,11 @@ export default function LmsNavbar() {
                                         ? "Search members..."
                                         : pathname?.includes("/classroom")
                                              ? "Search courses..."
-                                             : "Search discussions..."
+                                             : pathname?.includes("/calendar")
+                                                  ? "Search events..."
+                                                  : pathname?.includes("/leaderboards")
+                                                       ? "Search leaderboard..."
+                                                       : "Search discussions..."
                               }
                               style={{ fontSize: "14px" }}
                               className="w-full h-10 pl-9 pr-8 rounded-xl bg-[#F7F6F2] border border-zinc-200 text-sm text-[#1C1C1C] placeholder:text-zinc-400 focus:outline-none focus:border-[#F7C600] focus:bg-white"
@@ -339,14 +349,14 @@ export default function LmsNavbar() {
                </div>
 
                {/* Navigation Tabs */}
-               <nav className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-6 sm:gap-8 border-t border-zinc-100">
+               <nav className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-6 sm:gap-8 border-t border-zinc-100 overflow-x-auto hide-scrollbar">
                     {TABS.map((tab) => {
                          const isActive = pathname === tab.href || pathname?.startsWith(`${tab.href}/`);
                          return (
                               <Link
                                    key={tab.href}
                                    href={tab.href}
-                                   className={`py-3 text-sm transition border-b-2 ${
+                                   className={`py-3 text-sm whitespace-nowrap shrink-0 transition border-b-2 ${
                                         isActive
                                              ? "border-[#1C1C1C] text-[#1C1C1C] font-bold"
                                              : "border-transparent text-zinc-500 hover:text-[#1C1C1C] font-medium"

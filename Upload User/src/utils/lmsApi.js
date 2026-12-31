@@ -192,6 +192,49 @@ export const fetchLmsAbout = async () => {
      return apiRequest("/lms/about", { method: "GET" });
 };
 
+// ==================== CALENDAR EVENTS ====================
+
+export const fetchLmsEvents = async ({ start, end, search = "", category = "All" } = {}) => {
+     const params = new URLSearchParams();
+     if (start) params.set("start", start);
+     if (end) params.set("end", end);
+     if (search) params.set("search", search);
+     if (category && category !== "All") params.set("category", category);
+     const qs = params.toString();
+     return apiRequest(`/lms/events${qs ? `?${qs}` : ""}`, { method: "GET" });
+};
+
+export const createLmsEvent = async (payload) => {
+     return apiRequest("/lms/events", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+     });
+};
+
+export const updateLmsEvent = async (eventId, payload) => {
+     return apiRequest(`/lms/events/${encodeURIComponent(eventId)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+     });
+};
+
+export const deleteLmsEvent = async (eventId) => {
+     return apiRequest(`/lms/events/${encodeURIComponent(eventId)}`, {
+          method: "DELETE",
+     });
+};
+
+// ==================== LEADERBOARDS ====================
+
+export const fetchLmsLeaderboards = async ({ search = "" } = {}) => {
+     const params = new URLSearchParams();
+     if (search) params.set("search", search);
+     const qs = params.toString();
+     return apiRequest(`/lms/leaderboards${qs ? `?${qs}` : ""}`, { method: "GET" });
+};
+
 export const extractYouTubeVideoId = (rawUrl = "") => {
      const url = String(rawUrl || "").trim();
      if (!url) return "";
